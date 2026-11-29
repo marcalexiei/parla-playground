@@ -1230,7 +1230,7 @@ packages:
     os: [win32]
 
   '@parlajs/compiler@file:vendor/parla/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-uszhCyxpBWJRne5YOCib33ATNAgVEHJ6cjftBOnUYQk5WKjtbI1AU9PST5HzuvdtOHzxKhF7SCi2OHEOt/U++w==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
+    resolution: {integrity: sha512-ob3fAgr726zulz2OQ2c/qEyLK0Os8SNfC39IyK4jfLwhq7uUz7Zvr4dREWbU9CRsN/5KyAIJpUKXDAcvn3yeDg==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     hasBin: true
@@ -1241,7 +1241,7 @@ packages:
         optional: true
 
   '@parlajs/core@file:vendor/parla/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-QBmfiZZMFoLN73Zi4OaZvup4dw+Hkw9aD/9yCrrQOWlongJy2ov2VoIZYbjEebiQ7giLwsQNqLSNt/YxAfdF+A==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-pp/3PFFQ9NLaYs+Ndq8MjTM29QKMG+mweF7BOabiK851thWmaS4Hjj8ievHxGH3u/ziCCv8UORSsqfQF7XlNXQ==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 

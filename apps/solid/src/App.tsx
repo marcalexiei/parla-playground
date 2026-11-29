@@ -52,14 +52,14 @@ export function App(): Element {
         <button
           id="add"
           onClick={() => {
-            setCount(count() + 1);
+            setCount((prev) => prev + 1);
           }}>
           {t().shop.add()}
         </button>
         <button
           id="remove"
           onClick={() => {
-            setCount(Math.max(0, count() - 1));
+            setCount((prev) => Math.max(0, prev - 1));
           }}>
           {t().shop.remove()}
         </button>
