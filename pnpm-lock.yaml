@@ -1230,7 +1230,7 @@ packages:
     os: [win32]
 
   '@parlajs/compiler@file:vendor/parla/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-ob3fAgr726zulz2OQ2c/qEyLK0Os8SNfC39IyK4jfLwhq7uUz7Zvr4dREWbU9CRsN/5KyAIJpUKXDAcvn3yeDg==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
+    resolution: {integrity: sha512-92eh5WsIR63LhcfMBmsl3IS8k2xFc5xgTG+O+tELiF/Fc/T9g7iXpDlvbckc86ejGQMpJDjffG+6f43NwLtKKQ==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     hasBin: true
@@ -1241,12 +1241,12 @@ packages:
         optional: true
 
   '@parlajs/core@file:vendor/parla/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-pp/3PFFQ9NLaYs+Ndq8MjTM29QKMG+mweF7BOabiK851thWmaS4Hjj8ievHxGH3u/ziCCv8UORSsqfQF7XlNXQ==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-2nY7dabTsLW5K1tJWTMACLO0JBObO1x89eUGwbCxw7DMbGkPQRIdOnpvYUUzjvfyTm7e+PfT0g1L5noPJZjB1w==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
   '@parlajs/format-icu@file:vendor/parla/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-XJV62frAUt571aJtNoBGCauWdoeDN9gVjZfHh8f1VJ/IFvouL8kYuBXhlodQFyKYBAZH3vLhxwo6UuUQZPRexg==, tarball: file:vendor/parla/parlajs-format-icu-0.0.0.tgz}
+    resolution: {integrity: sha512-ghGwVE/2PkFn5L0umJ5y/WAVpu9shDNHp/CPoDowt3ILPs5WFesZs9kOJvgUO2vqSP3cd7+DEzMi+1/WN7Bemw==, tarball: file:vendor/parla/parlajs-format-icu-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
 
@@ -1256,35 +1256,35 @@ packages:
     engines: {node: ^24 || >=26}
 
   '@parlajs/react@file:vendor/parla/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-7nS08kDtaVN8NzJkOjNedOc8eALMU1Nzp2pQ54AnYnXAN9DA3yFUP5FRj/m/Y12zCcY+l9JMYCMeEikSClHXKA==, tarball: file:vendor/parla/parlajs-react-0.0.0.tgz}
+    resolution: {integrity: sha512-l1SVwapWngRO4zZk+9GAQFdFrng4yfYrDNUYrX5B9Jmge5O3LKm30k/Vt5T5OK5dgUehMdHjeOR1khwTc1fQsQ==, tarball: file:vendor/parla/parlajs-react-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
       react: '>=19'
 
   '@parlajs/solid@file:vendor/parla/parlajs-solid-0.0.0.tgz':
-    resolution: {integrity: sha512-Ev8UNgsKwIuQvIO/u0muzlLD9OREZNcmwhlYa9McitJBF1BBPeBTJ+nHI+Tz3OMENxQLgXOyk9G+lL1fSMdhTA==, tarball: file:vendor/parla/parlajs-solid-0.0.0.tgz}
+    resolution: {integrity: sha512-xz74QsMUONiZb6ecDEN2+eT+ZkmV39kdTtIlnVy2dwaqYYCi9dg0W3un0b0R74krFG3jTyKGRIGnSERDZBBCpA==, tarball: file:vendor/parla/parlajs-solid-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
       solid-js: '>=2'
 
   '@parlajs/svelte@file:vendor/parla/parlajs-svelte-0.0.0.tgz':
-    resolution: {integrity: sha512-m7mXfouQT1P8VnHt7HHRRNj8invERjv78OUgF1EVrZPdUnKBES0HCQXwTty1R4wW3Ok8c25At+dBPTKBOezO/w==, tarball: file:vendor/parla/parlajs-svelte-0.0.0.tgz}
+    resolution: {integrity: sha512-YTZdYFFaf0dy9dTHN5gpa+r6YhDn5kMsaDQfkehorKjmF1LWDhxVF8isTlCx3TjELzLQ/pRgN/vZsopHYX5CHA==, tarball: file:vendor/parla/parlajs-svelte-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
       svelte: '>=5.36'
 
   '@parlajs/vue@file:vendor/parla/parlajs-vue-0.0.0.tgz':
-    resolution: {integrity: sha512-EEE7/MCEE8tCAKLdzCxMmyChSptV9uUSYmx0+RekNVdLB63bBJtOKfGLw2R2oVptNVPHvfNMlUuxarBsfC4pLA==, tarball: file:vendor/parla/parlajs-vue-0.0.0.tgz}
+    resolution: {integrity: sha512-4uYBhqJQYgTcc/QIg8K4oyQTxV84RMfk9FB3i7YUiqBKOj5hoW9ytqy2HOmSaupYoH7Rj+/wAwSknLihhVkLNQ==, tarball: file:vendor/parla/parlajs-vue-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
       vue: '>=3.5'
 
   '@parlajs/x18n-plugin@file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz':
-    resolution: {integrity: sha512-9aS7CVBbqD69Zcne55Bls8nq2zr6cvuqnEnY3VFVqQT/L0g+OG94XIOPD2I8TWugayYVfrB2NDwKykJh7aRuZQ==, tarball: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz}
+    resolution: {integrity: sha512-37ld9z4JmBTy7wnZWCSvfRa2YT1eP12C2WA3Hm+rYE2WoNhcS0B9HpUG5mtYea5DNlYpUooJxjbMitb7ezpkWg==, tarball: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz}
     version: 0.0.0
     engines: {node: ^24 || >=26}
     peerDependencies:
@@ -2830,6 +2830,7 @@ snapshots:
   '@parlajs/format-icu@file:vendor/parla/parlajs-format-icu-0.0.0.tgz':
     dependencies:
       '@messageformat/icu-messageformat-1': 0.13.0
+      '@messageformat/number-skeleton': 2.0.0-0
       '@messageformat/parser': 5.2.0
       messageformat: 4.1.0
 
