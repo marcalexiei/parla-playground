@@ -30,7 +30,7 @@ t.checkout.items({ count: '2' });
 t.checkout.title({ count: 2 });
 
 // Rich text without its tag's callback.
-// @ts-expect-error Property 'link' is missing in type '{}' but required in type '{ link: (children: ReactNode) => ReactNode; }'.
+// @ts-expect-error Property 'link' is missing in type '{}' but required in type '{ link: Markup<ReactNode>; }'.
 t.checkout.terms({});
 
 // A select branch without its own param: `card` needs `last4`.

@@ -1,3 +1,3 @@
-import { config } from '../../frameworks/parla.ts';
+import { parlaConfig } from '@playground/kit/parla-config.ts';
 
-export default config('@parlajs/svelte');
+export default parlaConfig('@parlajs/svelte');

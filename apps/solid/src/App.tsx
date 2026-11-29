@@ -1,82 +1,105 @@
-import { useLocale, useParla } from '@parlajs/solid';
-import type { Translations } from '@parlajs/solid';
-import { createEffect, createSignal, For, Loading, Show } from 'solid-js';
+import { useParla } from '@parlajs/solid';
+import { adapters } from '@playground/kit/adapters.ts';
+import { lab } from '@playground/kit/lab.ts';
+import { indexHref } from '@playground/kit/links.ts';
+import { switchLocale } from '@playground/kit/locale.ts';
+import { pageHref, pageIds } from '@playground/kit/pages.ts';
+import type { PageId } from '@playground/kit/pages.ts';
+import { common } from '@playground/ui/namespaces/common.js';
+import { Footer, LocaleSwitcher } from '@playground/ui/solid';
+import { dynamic } from '@solidjs/web';
+import { createEffect, createMemo, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 
-import { reviews } from './parla/namespaces/reviews.js';
-import { shop } from './parla/namespaces/shop.js';
+import { fromStore } from './fromStore.js';
+import { LabBar } from './lab/LabBar.jsx';
+import { parla } from './parla.jsx';
+import { shell } from './parla/namespaces/shell.js';
+import { router } from './router.js';
 
-function Cart(props: { readonly t: Translations<typeof shop>; readonly count: number }): Element {
-  return <p id="items">{props.t.shop.items({ count: props.count })}</p>;
-}
-
-function Reviews(): Element {
-  const { t } = useParla([reviews]);
-  return (
-    <section id="reviews">
-      <h2>{t().reviews.heading({ count: 12 })}</h2>
-      <p>{t().reviews.note()}</p>
-      <p>{t().reviews.date({ when: new Date(2026, 10, 29) })}</p>
-    </section>
-  );
-}
+const { name } = adapters.solid;
 
 export function App(): Element {
-  const { t } = useParla([shop]);
-  const { locale, locales, setLocale } = useLocale();
-  const [count, setCount] = createSignal(1);
-  const [open, setOpen] = createSignal(false);
-  createEffect(locale, (lang) => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  });
+  const { t } = useParla([shell, common]);
+  const route = fromStore(router);
+  const state = fromStore(lab);
+  const Page = dynamic(createMemo(() => route().page.Page));
+  const labels = createMemo<Record<PageId, string>>(() => ({
+    home: t().shell.nav.home(),
+    plurals: t().shell.nav.plurals(),
+    select: t().shell.nav.select(),
+    formatting: t().shell.nav.formatting(),
+    richText: t().shell.nav.richText(),
+    lazy: t().shell.nav.lazy(),
+    fallbacks: t().shell.nav.fallbacks(),
+    typedProps: t().shell.nav.typedProps(),
+    sharedPackage: t().shell.nav.sharedPackage(),
+    typeErrors: t().shell.nav.typeErrors(),
+  }));
+  const title = (): string => `${t().common.app.title()} · ${name}`;
+
+  createEffect(
+    () => (route().id === 'home' ? title() : `${labels()[route().id]} · ${title()}`),
+    (text) => {
+      document.title = text;
+    },
+  );
+
   return (
-    <>
-      <nav>
-        <For each={locales()}>
-          {(each) => (
-            <button
-              disabled={each === locale()}
-              onClick={() => {
-                void setLocale(each);
-              }}>
-              {each}
-            </button>
-          )}
-        </For>
-      </nav>
-      <h1>{t().shop.title({ framework: 'Solid' })}</h1>
-      <p id="welcome">{t().shop.welcome({ name: 'Ada' })}</p>
-      <Cart t={t()} count={count()} />
-      <div class="actions">
-        <button
-          id="add"
-          onClick={() => {
-            setCount((prev) => prev + 1);
-          }}>
-          {t().shop.add()}
-        </button>
-        <button
-          id="remove"
-          onClick={() => {
-            setCount((prev) => Math.max(0, prev - 1));
-          }}>
-          {t().shop.remove()}
-        </button>
-        <button
-          id="toggle"
-          onClick={() => {
-            setOpen(!open());
-          }}>
-          {t().shop.reviews({ open: String(open()) })}
-        </button>
+    <div class="app">
+      <header class="header">
+        <a class="brand" href={pageHref('home')}>
+          {/* The mark only: the title beside it is translated, the logo's wordmark is not. */}
+          <img
+            class="brand-mark"
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            width={40}
+            height={40}
+          />
+          <span class="brand-text">
+            <span class="brand-title">
+              {t().common.app.title()} <span class="badge">{name}</span>
+            </span>
+            <span class="brand-tagline">{t().common.app.tagline()}</span>
+          </span>
+        </a>
+        <a class="index-link" href={indexHref}>
+          {t().shell.adapters()}
+        </a>
+        <LocaleSwitcher
+          pending={state().switching}
+          onSelect={(locale) => {
+            void switchLocale(parla, locale);
+          }}
+        />
+      </header>
+      <LabBar />
+      <div class="layout">
+        <nav class="nav" aria-label={t().shell.nav.label()}>
+          <ul>
+            <For each={pageIds}>
+              {(id) => (
+                <li>
+                  <a
+                    href={pageHref(id)}
+                    aria-current={id === route().id ? 'page' : undefined}
+                    aria-busy={id === route().pending ? 'true' : 'false'}>
+                    {labels()[id]}
+                    <Show when={id === route().pending}>
+                      <span class="spinner" role="status" aria-label={t().common.loading()} />
+                    </Show>
+                  </a>
+                </li>
+              )}
+            </For>
+          </ul>
+        </nav>
+        <main class="main" aria-busy={route().pending === null ? 'false' : 'true'}>
+          <Page />
+        </main>
       </div>
-      <p id="terms">{t().shop.terms({ terms: (children) => <a href="#terms">{children}</a> })}</p>
-      <Show when={open()}>
-        <Loading fallback={<p id="loading">…</p>}>
-          <Reviews />
-        </Loading>
-      </Show>
-    </>
+      <Footer />
+    </div>
   );
 }

@@ -7,7 +7,8 @@
   setParla(parla);
 </script>
 
+<!-- `await` needs a boundary; all is loaded, so it shows nothing meanwhile. -->
 <svelte:boundary>
   <App />
-  {#snippet pending()}<p>…</p>{/snippet}
+  {#snippet pending()}{/snippet}
 </svelte:boundary>

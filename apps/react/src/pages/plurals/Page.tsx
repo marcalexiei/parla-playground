@@ -1,7 +1,7 @@
 import { useLocale, useParla } from '@parlajs/react';
+import { catalogSources, fileSource } from '@playground/kit/sources.ts';
 import type { ReactNode } from 'react';
 
-import { catalogSources, fileSource } from '../../code/sources.js';
 import { shell } from '../../parla/namespaces/shell.js';
 import { Scenario } from '../../Scenario.js';
 

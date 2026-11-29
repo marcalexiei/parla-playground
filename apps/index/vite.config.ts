@@ -1,25 +1,39 @@
+import { adapters, INDEX_PORT } from '@playground/kit/adapters.ts';
+import type { AdapterId } from '@playground/kit/adapters.ts';
+import { publicDir } from '@playground/kit/vite.ts';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
-// Each app's dev server has its own port, set in its Vite config.
-const PORTS = { react: 5174, solid: 5175, svelte: 5176, vue: 5177 };
-
-function devLinks(): Plugin {
+/** Fills the page with the adapters: folders beside it once built, each on its own server in dev. */
+function adapterList(): Plugin {
+  let dev = false;
+  const href = (id: AdapterId): string =>
+    dev ? `http://localhost:${adapters[id].port}/` : `./${id}/`;
   return {
-    name: 'playground:dev-links',
-    apply: 'serve',
+    name: 'playground:adapter-list',
+    configResolved({ command }): void {
+      dev = command === 'serve';
+    },
     transformIndexHtml: (html) =>
-      html.replaceAll(
-        /href="\.\/(?<app>react|solid|svelte|vue)\/"/g,
-        (_, app: keyof typeof PORTS) => `href="http://localhost:${PORTS[app]}/"`,
-      ),
+      html
+        .replace(
+          '<!-- adapters -->',
+          (Object.keys(adapters) as Array<AdapterId>)
+            .map(
+              (id) =>
+                `<li><a href="${href(id)}"><strong>${adapters[id].name}</strong><span>${adapters[id].status}</span></a></li>`,
+            )
+            .join('\n        '),
+        )
+        .replace('%REACT_APP%', href('react')),
   };
 }
 
 export default defineConfig({
   base: './',
+  publicDir,
   // The other apps build into folders of it.
   build: { outDir: '../../dist', emptyOutDir: false },
-  plugins: [devLinks()],
-  server: { port: 5173, strictPort: true },
+  plugins: [adapterList()],
+  server: { port: INDEX_PORT, strictPort: true },
 });

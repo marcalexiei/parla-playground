@@ -1,47 +1,89 @@
 <script setup lang="ts">
-import { useLocale, useParla } from '@parlajs/vue';
-import { h, ref, watchEffect } from 'vue';
-import type { VNodeChild } from 'vue';
+import { useParla } from '@parlajs/vue';
+import { adapters } from '@playground/kit/adapters.ts';
+import { lab } from '@playground/kit/lab.ts';
+import { indexHref } from '@playground/kit/links.ts';
+import { switchLocale } from '@playground/kit/locale.ts';
+import { pageHref, pageIds } from '@playground/kit/pages.ts';
+import type { PageId } from '@playground/kit/pages.ts';
+import { common } from '@playground/ui/namespaces/common.js';
+import { Footer, LocaleSwitcher } from '@playground/ui/vue';
+import { computed, watchEffect } from 'vue';
 
-import Cart from './Cart.vue';
-import { shop } from './parla/namespaces/shop.js';
-import Reviews from './Reviews.vue';
+import { fromStore } from './fromStore.ts';
+import LabBar from './lab/LabBar.vue';
+import { parla } from './parla.ts';
+import { shell } from './parla/namespaces/shell.js';
+import { router } from './router.ts';
 
-const { locale, locales, setLocale } = useLocale();
-const { t } = await useParla([shop]);
-const count = ref(1);
-const open = ref(false);
-const welcome = (): VNodeChild => t.value.shop.welcome({ name: 'Ada' });
-const terms = (): VNodeChild =>
-  t.value.shop.terms({ terms: (children) => h('a', { href: '#terms' }, [children]) });
+const { name } = adapters.vue;
+const favicon = `${import.meta.env.BASE_URL}favicon.svg`;
+
+const state = fromStore(lab);
+const route = fromStore(router);
+const { t } = await useParla([shell, common]);
+const labels = computed<Record<PageId, string>>(() => ({
+  home: t.value.shell.nav.home(),
+  plurals: t.value.shell.nav.plurals(),
+  select: t.value.shell.nav.select(),
+  formatting: t.value.shell.nav.formatting(),
+  richText: t.value.shell.nav.richText(),
+  lazy: t.value.shell.nav.lazy(),
+  fallbacks: t.value.shell.nav.fallbacks(),
+  typedProps: t.value.shell.nav.typedProps(),
+  sharedPackage: t.value.shell.nav.sharedPackage(),
+  typeErrors: t.value.shell.nav.typeErrors(),
+}));
 
 watchEffect(() => {
-  document.documentElement.lang = locale.value;
-  document.documentElement.dir = locale.value === 'ar' ? 'rtl' : 'ltr';
+  const { id } = route.value;
+  const title = `${t.value.common.app.title()} · ${name}`;
+  document.title = id === 'home' ? title : `${labels.value[id]} · ${title}`;
 });
 </script>
 
 <template>
-  <nav>
-    <button
-      v-for="each in locales"
-      :key="each"
-      :disabled="each === locale"
-      @click="setLocale(each)">
-      {{ each }}
-    </button>
-  </nav>
-  <h1>{{ t.shop.title({ framework: 'Vue' }) }}</h1>
-  <p id="welcome"><component :is="welcome" /></p>
-  <Cart :t :count />
-  <div class="actions">
-    <button id="add" @click="count += 1">{{ t.shop.add() }}</button>
-    <button id="remove" @click="count = Math.max(0, count - 1)">{{ t.shop.remove() }}</button>
-    <button id="toggle" @click="open = !open">{{ t.shop.reviews({ open: String(open) }) }}</button>
+  <div class="app">
+    <header class="header">
+      <a class="brand" :href="pageHref('home')">
+        <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
+        <img class="brand-mark" :src="favicon" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-title">
+            {{ t.common.app.title() }} <span class="badge">{{ name }}</span>
+          </span>
+          <span class="brand-tagline">{{ t.common.app.tagline() }}</span>
+        </span>
+      </a>
+      <a class="index-link" :href="indexHref">{{ t.shell.adapters() }}</a>
+      <LocaleSwitcher
+        :pending="state.switching"
+        @select="(locale) => void switchLocale(parla, locale)" />
+    </header>
+    <LabBar />
+    <div class="layout">
+      <nav class="nav" :aria-label="t.shell.nav.label()">
+        <ul>
+          <li v-for="id in pageIds" :key="id">
+            <a
+              :href="pageHref(id)"
+              :aria-current="id === route.id ? 'page' : undefined"
+              :aria-busy="id === route.pending">
+              {{ labels[id] }}
+              <span
+                v-if="id === route.pending"
+                class="spinner"
+                role="status"
+                :aria-label="t.common.loading()"></span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <main class="main" :aria-busy="route.pending !== null">
+        <!-- Keeps the current page until the next one's `setup` settles. -->
+        <Suspense><component :is="route.page.default" :key="route.id" /></Suspense>
+      </main>
+    </div>
+    <Footer />
   </div>
-  <p id="terms"><component :is="terms" /></p>
-  <Suspense v-if="open">
-    <Reviews />
-    <template #fallback><p id="loading">…</p></template>
-  </Suspense>
 </template>

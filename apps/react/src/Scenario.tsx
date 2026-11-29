@@ -1,7 +1,7 @@
+import type { Source } from '@playground/kit/sources.ts';
 import type { ReactNode } from 'react';
 
 import { CodePanel } from './code/CodePanel.js';
-import type { Source } from './code/sources.js';
 
 /** One scenario page: what it shows, the live demo, and the code behind it. */
 export function Scenario({

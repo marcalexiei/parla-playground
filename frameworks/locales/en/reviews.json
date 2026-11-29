@@ -1,5 +1,0 @@
-{
-  "heading": "{count, plural, one {# review} other {# reviews}}",
-  "note": "This namespace loaded on demand.",
-  "date": "Last one on {when, date, long}"
-}

@@ -1,17 +1,22 @@
 import { useParla } from '@parlajs/react';
+import { adapters } from '@playground/kit/adapters.ts';
+import { pageHref } from '@playground/kit/pages.ts';
+import type { PageId } from '@playground/kit/pages.ts';
 import type { ReactNode } from 'react';
 
 import { shell } from '../../parla/namespaces/shell.js';
-import { href } from '../../router.js';
-import type { RouteId } from '../../routes.js';
 
 export function Page(): ReactNode {
   const { t } = useParla([shell]);
-  const cards: Array<[RouteId, string, ReactNode]> = [
+  const cards: Array<[PageId, string, ReactNode]> = [
     ['plurals', t.shell.pages.plurals.title(), t.shell.pages.plurals.intro()],
     ['select', t.shell.pages.select.title(), t.shell.pages.select.intro()],
     ['formatting', t.shell.pages.formatting.title(), t.shell.pages.formatting.intro()],
-    ['richText', t.shell.pages.richText.title(), t.shell.pages.richText.intro()],
+    [
+      'richText',
+      t.shell.pages.richText.title(),
+      t.shell.pages.richText.intro({ framework: adapters.react.name }),
+    ],
     ['lazy', t.shell.pages.lazy.title(), t.shell.pages.lazy.intro()],
     ['fallbacks', t.shell.pages.fallbacks.title(), t.shell.pages.fallbacks.intro()],
     ['typedProps', t.shell.pages.typedProps.title(), t.shell.pages.typedProps.intro()],
@@ -27,7 +32,7 @@ export function Page(): ReactNode {
       <ul className="cards">
         {cards.map(([id, title, intro]) => (
           <li key={id}>
-            <a href={href(id)}>
+            <a href={pageHref(id)}>
               <strong>{title}</strong>
               <span>{intro}</span>
             </a>

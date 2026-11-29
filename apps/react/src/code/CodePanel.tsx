@@ -1,11 +1,11 @@
 import { useParla } from '@parlajs/react';
+import type { Source } from '@playground/kit/sources.ts';
 import { useEffect, useEffectEvent, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { shell } from '../parla/namespaces/shell.js';
 
 import { Code } from './Code.js';
-import type { Source } from './sources.js';
 
 /** Tabs of source files, loaded on demand; the last one shows until the next is ready. */
 export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): ReactNode {

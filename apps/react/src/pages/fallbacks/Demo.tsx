@@ -1,27 +1,15 @@
 import { useLocale, useParla } from '@parlajs/react';
+import { sourceOf } from '@playground/kit/catalogs.ts';
+import { localeName } from '@playground/kit/locale.ts';
 import type { ReactNode } from 'react';
 
-import { fallbackChain } from '../../lab/fallbacks.js';
-import { localeName } from '../../lab/locale.js';
+import { catalog } from '../../parla/catalog.js';
 import { fallbacks } from '../../parla/namespaces/fallbacks.js';
-
-// The raw catalogs, only to tell which keys a locale has: Parla's output already filled the rest.
-const catalogs: Record<string, Record<string, unknown>> = import.meta.glob(
-  '../../../locales/*/fallbacks.json',
-  {
-    eager: true,
-    import: 'default',
-  },
-);
-
-const keysOf = (tag: string): Record<string, unknown> =>
-  Object.entries(catalogs).find(([path]) => path.includes(`/${tag}/`))?.[1] ?? {};
 
 export function FallbacksDemo(): ReactNode {
   const { t } = useParla([fallbacks]);
   const { locale } = useLocale();
-  const chain = fallbackChain(locale);
-  const sourceOf = (key: string): string => chain.find((tag) => key in keysOf(tag)) ?? 'en';
+  const chain = [locale, ...(catalog.fallbacks?.[locale] ?? [])];
   const rows: Array<[string, ReactNode]> = [
     ['welcome', t.fallbacks.welcome()],
     ['cart', t.fallbacks.cart()],
@@ -35,11 +23,11 @@ export function FallbacksDemo(): ReactNode {
         <li key={key} className="fallback-row">
           <code dir="ltr">{key}</code>
           <span>{text}</span>
-          {sourceOf(key) === locale ? (
+          {sourceOf(key, chain) === locale ? (
             <span className="badge">{t.fallbacks.legend.own()}</span>
           ) : (
             <span className="badge warn">
-              {t.fallbacks.legend.fallback({ locale: localeName(sourceOf(key), locale) })}
+              {t.fallbacks.legend.fallback({ locale: localeName(sourceOf(key, chain), locale) })}
             </span>
           )}
         </li>

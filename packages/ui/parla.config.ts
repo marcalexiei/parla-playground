@@ -6,6 +6,8 @@ export default defineConfig({
   fallbacks: { fur: ['it'] },
   sourceLocale: 'en',
   outDir: 'src/parla',
+  // No adapter's: each types the one namespace with its own rich text.
+  runtime: '@parlajs/core',
   namespaces: {
     common: { format: 'icu', path: 'locales/{locale}/common.json' },
   },

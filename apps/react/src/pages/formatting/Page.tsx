@@ -1,7 +1,7 @@
 import { useLocale, useParla } from '@parlajs/react';
+import { catalogSources, fileSource } from '@playground/kit/sources.ts';
 import type { ReactNode } from 'react';
 
-import { catalogSources, fileSource } from '../../code/sources.js';
 import { shell } from '../../parla/namespaces/shell.js';
 import { Scenario } from '../../Scenario.js';
 
@@ -17,6 +17,7 @@ export function Page(): ReactNode {
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource('parla.tsx', async () => import('../../parla.tsx?raw')),
+        fileSource('relative.ts', async () => import('@playground/kit/relative.ts?raw')),
         ...catalogSources('formatting', locale),
       ]}>
       <FormattingDemo />

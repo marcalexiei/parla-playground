@@ -6,7 +6,7 @@
     "dev": "pnpm --filter @playground/ui build && pnpm --parallel --filter './apps/*' dev",
     "build": "rm -rf dist && pnpm -r run build",
     "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.json",
-    "check": "pnpm --filter './apps/*' --filter './packages/*' --filter '!index' exec parla check && x18n check",
+    "check": "pnpm --filter './apps/*' --filter './packages/*' --filter '!index' --filter '!@playground/kit' exec parla check && x18n check",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "oxlint",
@@ -19,7 +19,6 @@
   "devDependencies": {
     "@marcalexiei/oxfmt-config": "2.0.1",
     "@marcalexiei/oxlint-config": "1.10.0",
-    "@parlajs/compiler": "0.0.0",
     "@parlajs/x18n-plugin": "0.0.0",
     "@x18n/cli": "0.1.14",
     "knip": "6.45.1",

@@ -1,0 +1,19 @@
+{
+  "name": "@playground/kit",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@parlajs/compiler": "0.0.0",
+    "@parlajs/core": "0.0.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

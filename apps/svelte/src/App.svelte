@@ -1,45 +1,89 @@
 <script lang="ts">
-  import { useLocale, useParla } from '@parlajs/svelte';
-  import type { Rich as Parts } from '@parlajs/svelte';
+  import { useParla } from '@parlajs/svelte';
+  import { adapters } from '@playground/kit/adapters.ts';
+  import { lab } from '@playground/kit/lab.ts';
+  import { indexHref } from '@playground/kit/links.ts';
+  import { switchLocale } from '@playground/kit/locale.ts';
+  import { pageHref, pageIds } from '@playground/kit/pages.ts';
+  import type { PageId } from '@playground/kit/pages.ts';
+  import { common } from '@playground/ui/namespaces/common.js';
+  import { Footer, LocaleSwitcher } from '@playground/ui/svelte';
 
-  import Cart from './Cart.svelte';
-  import { shop } from './parla/namespaces/shop.js';
-  import Reviews from './Reviews.svelte';
-  import Rich from './Rich.svelte';
+  import { fromStore } from './fromStore.ts';
+  import LabBar from './lab/LabBar.svelte';
+  import { shell } from './parla/namespaces/shell.js';
+  import { parla } from './parla.ts';
+  import { router } from './router.ts';
 
-  const locales = useLocale();
-  const messages = useParla([shop]);
+  const { name } = adapters.svelte;
+
+  const messages = useParla([shell, common]);
   const t = $derived(await messages.t);
-  let count = $state(1);
-  let open = $state(false);
-
-  $effect(() => {
-    document.documentElement.lang = locales.locale;
-    document.documentElement.dir = locales.locale === 'ar' ? 'rtl' : 'ltr';
+  const labState = fromStore(lab);
+  const route = fromStore(router);
+  const { id, page, pending } = $derived(route.current);
+  const Page = $derived(page.default);
+  const labels: Record<PageId, string> = $derived({
+    home: t.shell.nav.home(),
+    plurals: t.shell.nav.plurals(),
+    select: t.shell.nav.select(),
+    formatting: t.shell.nav.formatting(),
+    richText: t.shell.nav.richText(),
+    lazy: t.shell.nav.lazy(),
+    fallbacks: t.shell.nav.fallbacks(),
+    typedProps: t.shell.nav.typedProps(),
+    sharedPackage: t.shell.nav.sharedPackage(),
+    typeErrors: t.shell.nav.typeErrors(),
   });
+  const title = $derived(`${t.common.app.title()} · ${name}`);
 </script>
 
-{#snippet link(children: Parts)}<a href="#terms"><Rich value={children} /></a>{/snippet}
+<svelte:head>
+  <title>{id === 'home' ? title : `${labels[id]} · ${title}`}</title>
+</svelte:head>
 
-<nav>
-  {#each locales.locales as each (each)}
-    <button disabled={each === locales.locale} onclick={() => locales.setLocale(each)}>{each}</button>
-  {/each}
-</nav>
-<h1>{t.shop.title({ framework: 'Svelte' })}</h1>
-<p id="welcome"><Rich value={t.shop.welcome({ name: 'Ada' })} /></p>
-<Cart {t} {count} />
-<div class="actions">
-  <button id="add" onclick={() => (count += 1)}>{t.shop.add()}</button>
-  <button id="remove" onclick={() => (count = Math.max(0, count - 1))}>{t.shop.remove()}</button>
-  <button id="toggle" onclick={() => (open = !open)}>{t.shop.reviews({ open: String(open) })}</button>
+<div class="app">
+  <header class="header">
+    <a class="brand" href={pageHref('home')}>
+      <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
+      <img
+        class="brand-mark"
+        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        alt=""
+        width={40}
+        height={40} />
+      <span class="brand-text">
+        <span class="brand-title">{t.common.app.title()} <span class="badge">{name}</span></span>
+        <span class="brand-tagline">{t.common.app.tagline()}</span>
+      </span>
+    </a>
+    <a class="index-link" href={indexHref}>{t.shell.adapters()}</a>
+    <LocaleSwitcher
+      pending={labState.current.switching}
+      onselect={(locale) => void switchLocale(parla, locale)} />
+  </header>
+  <LabBar />
+  <div class="layout">
+    <nav class="nav" aria-label={t.shell.nav.label()}>
+      <ul>
+        {#each pageIds as each (each)}
+          <li>
+            <a
+              href={pageHref(each)}
+              aria-current={each === id ? 'page' : undefined}
+              aria-busy={each === pending}>
+              {labels[each]}
+              {#if each === pending}
+                <span class="spinner" role="status" aria-label={t.common.loading()}></span>
+              {/if}
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </nav>
+    <main class="main" aria-busy={pending !== null}>
+      <Page />
+    </main>
+  </div>
+  <Footer />
 </div>
-<p id="terms">
-  <Rich value={t.shop.terms({ terms: (children) => ({ snippet: link, children }) })} />
-</p>
-{#if open}
-  <svelte:boundary>
-    <Reviews />
-    {#snippet pending()}<p id="loading">…</p>{/snippet}
-  </svelte:boundary>
-{/if}

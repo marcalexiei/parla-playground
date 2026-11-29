@@ -1,26 +1,22 @@
 import { useLocale, useParla } from '@parlajs/react';
+import { clearChunks, lab } from '@playground/kit/lab.ts';
+import { milliseconds } from '@playground/kit/locale.ts';
 import type { ReactNode } from 'react';
 
 import { shell } from '../parla/namespaces/shell.js';
-
-import { milliseconds } from './locale.js';
-import { update, useLab } from './store.js';
+import { useStore } from '../useStore.js';
 
 /** Every chunk fetched this visit, newest first, with what asked for it. */
 export function ChunkLog({ onClose }: { onClose: () => void }): ReactNode {
   const { t } = useParla([shell]);
   const { locale } = useLocale();
-  const chunks = useLab((lab) => lab.chunks);
-  const fallbacks = useLab((lab) => lab.fallbacksWhileSwitching);
+  const chunks = useStore(lab, (state) => state.chunks);
+  const fallbacks = useStore(lab, (state) => state.fallbacksWhileSwitching);
   return (
     <section className="chunk-log" aria-label={t.shell.lab.log()} data-no-flash>
       <header>
         <h2>{t.shell.lab.log()}</h2>
-        <button
-          type="button"
-          onClick={() => {
-            update({ chunks: chunks.filter((chunk) => chunk.ms === undefined) });
-          }}>
+        <button type="button" onClick={clearChunks}>
           {t.shell.lab.clear()}
         </button>
         <button type="button" onClick={onClose}>

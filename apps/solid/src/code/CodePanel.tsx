@@ -1,0 +1,57 @@
+import { useParla } from '@parlajs/solid';
+import type { Source } from '@playground/kit/sources.ts';
+import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
+import type { Element } from 'solid-js';
+
+import { shell } from '../parla/namespaces/shell.js';
+
+import { Code } from './Code.jsx';
+
+/** Tabs of source files, loaded on demand; the last one shows until the next is ready. */
+export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): Element {
+  const { t } = useParla([shell]);
+  const [tab, setTab] = createSignal(0);
+  const [text, setText] = createSignal<string | null>(null);
+  const active = createMemo(() => props.sources[Math.min(tab(), props.sources.length - 1)], {
+    // A locale switch passes new source objects for the same files.
+    equals: (before, after) => before.label === after.label,
+  });
+
+  createEffect(active, (source) => {
+    let live = true;
+    const show = async (): Promise<void> => {
+      const loaded = await source.load();
+      if (live) {
+        setText(loaded);
+      }
+    };
+    void show();
+    return (): void => {
+      live = false;
+    };
+  });
+
+  return (
+    <section class="code-panel" aria-label={t().shell.code.label()} data-no-flash>
+      <div class="tabs" role="tablist" dir="ltr">
+        <For each={props.sources} keyed={(source) => source.label}>
+          {(source, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={source().label === active().label ? 'true' : 'false'}
+              class="tab"
+              onClick={() => {
+                setTab(index());
+              }}>
+              {source().label}
+            </button>
+          )}
+        </For>
+      </div>
+      <Show when={text()} fallback={<pre class="code" />}>
+        {(source) => <Code source={source()} />}
+      </Show>
+    </section>
+  );
+}

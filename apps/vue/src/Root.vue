@@ -7,9 +7,7 @@ import { parla } from './parla.ts';
 
 <template>
   <ParlaProvider :parla>
-    <Suspense>
-      <App />
-      <template #fallback><p>…</p></template>
-    </Suspense>
+    <!-- An async `setup` needs it; all is loaded, so it shows nothing meanwhile. -->
+    <Suspense><App /></Suspense>
   </ParlaProvider>
 </template>

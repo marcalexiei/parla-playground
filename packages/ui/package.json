@@ -3,22 +3,32 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.tsx",
+    "./react": "./src/react/index.tsx",
+    "./solid": "./src/solid/index.tsx",
+    "./svelte": "./src/svelte/index.ts",
+    "./vue": "./src/vue/index.ts",
     "./namespaces/*": "./src/parla/namespaces/*"
   },
   "scripts": {
     "build": "parla build",
-    "typecheck": "parla build && tsc"
+    "typecheck": "parla build"
   },
   "devDependencies": {
     "@parlajs/compiler": "0.0.0",
+    "@parlajs/core": "0.0.0",
     "@parlajs/react": "0.0.0",
+    "@parlajs/solid": "0.0.0",
+    "@parlajs/svelte": "0.0.0",
+    "@parlajs/vue": "0.0.0",
+    "@solidjs/web": "2.0.4",
     "@types/react": "19.3.1",
     "react": "19.3.1",
-    "typescript": "7.0.2"
+    "solid-js": "2.0.4",
+    "svelte": "5.59.2",
+    "typescript": "6.0.3",
+    "vue": "3.5.46"
   },
   "peerDependencies": {
-    "@parlajs/react": "*",
-    "react": ">=19"
+    "@parlajs/core": "*"
   }
 }

@@ -1,7 +1,7 @@
 import { useLocale, useParla } from '@parlajs/react';
+import { catalogSources, fileSource } from '@playground/kit/sources.ts';
 import type { ReactNode } from 'react';
 
-import { catalogSources, fileSource } from '../../code/sources.js';
 import { shell } from '../../parla/namespaces/shell.js';
 import { Scenario } from '../../Scenario.js';
 
@@ -17,7 +17,7 @@ export function Page(): ReactNode {
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource('routes.ts', async () => import('../../routes.ts?raw')),
-        fileSource('router.ts', async () => import('../../router.ts?raw')),
+        fileSource('router.ts', async () => import('@playground/kit/router.ts?raw')),
         ...catalogSources('lazy', locale),
         ...catalogSources('account', locale),
       ]}>

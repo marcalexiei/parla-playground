@@ -27,7 +27,7 @@ export default defineConfig({
   overrides: [
     {
       // Each line is a type error pinned with `@ts-expect-error`, so its values are error-typed.
-      files: ['apps/react/src/pages/type-errors/examples.tsx'],
+      files: ['apps/*/src/pages/type-errors/examples.{ts,tsx}'],
       rules: {
         'typescript/no-floating-promises': 'off',
         'typescript/no-unsafe-call': 'off',
@@ -36,7 +36,7 @@ export default defineConfig({
     },
     {
       // All browser code, so the hooks in `.ts` modules are checked too.
-      files: ['apps/react/src/**', 'packages/ui/src/**'],
+      files: ['apps/react/src/**', 'packages/ui/src/react/**'],
       ...reactConfig,
     },
     {
@@ -48,19 +48,22 @@ export default defineConfig({
         // A recursive component imports itself.
         'import/no-cycle': 'off',
         'import/no-self-import': 'off',
+        // One without imports is still a module.
+        'import/unambiguous': 'off',
       },
     },
     {
       // tsgolint types what they import from a component as an error.
-      files: ['apps/{svelte,vue}/src/*.ts'],
+      files: ['apps/{svelte,vue}/src/**/*.ts', 'packages/ui/src/{svelte,vue}/**/*.ts'],
       rules: {
         'typescript/no-unsafe-argument': 'off',
         'typescript/no-unsafe-assignment': 'off',
+        'typescript/no-unsafe-return': 'off',
       },
     },
     {
       // Only these run on Node; the rest runs in the browser.
-      files: ['**/*.config.{js,ts}', 'frameworks/parla.ts'],
+      files: ['**/*.config.{js,ts}', 'packages/kit/src/{parla-config,vite}.ts'],
       ...nodeConfig,
       env: { node: true },
     },

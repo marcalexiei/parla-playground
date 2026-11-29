@@ -1,26 +1,27 @@
 # parla-playground
 
-A showcase of [Parla](https://github.com/marcalexiei/parla): an index linking to one app per adapter.
-The React app has one page per scenario, each with the component and catalog that drive it.
+A showcase of [Parla](https://github.com/marcalexiei/parla): an index linking to one app per adapter,
+React, Solid, Svelte and Vue. Each has the same pages, one per scenario, with the component and
+catalog that drive it, and a link back to the index.
 
 | Page            | Shows                                                                              |
 | --------------- | ---------------------------------------------------------------------------------- |
 | Plurals         | Cardinals and ordinals in ICU and MF2, side by side                                |
 | Select          | Params typed per branch                                                            |
 | Numbers & dates | `Intl` formatting, and a custom `:relative` function                               |
-| Rich text       | Tags as React elements; default `markup` from the config                           |
-| Lazy namespaces | Loaded in a route loader versus suspending in `useParla`                           |
+| Rich text       | Tags as the framework's elements; default `markup` from the config                 |
+| Lazy namespaces | Loaded in a route loader versus waiting in `useParla`                              |
 | Partial locales | `de` falls back to English; Sappadino to German, then English; Friulian to Italian |
 | Typed props     | A child typed `Translations<typeof ns>`, fed a wider `t`                           |
 | Shared package  | `packages/ui` owns and builds `common`                                             |
-| Type errors     | Errors `tsc` really reports, pinned with `@ts-expect-error`                        |
+| Type errors     | Errors TypeScript really reports, pinned with `@ts-expect-error`                   |
 
 The header switches between `en`, `it`, `de` (partial), Sappadino (`de-IT-x-sappada`, a few texts),
 Friulian (`fur`, falling back to Italian) and `ar` (right to left). The bar below it shows `setLocale` loading, adds a chunk delay, logs every
 chunk fetched and highlights what changed.
 
-`apps/solid`, `apps/vue` and `apps/svelte` are one page each on Parla's adapter prototypes: the same
-catalogs (`frameworks/`), a lazy namespace, rich text, a typed `t` prop and a locale switch.
+What needs no framework lives in `packages/kit`: catalogs, config, router, lab, code panel logic and
+styles. To add an adapter, add its entry to `packages/kit/src/adapters.ts` and its app to `apps/`.
 
 ```sh
 pnpm dev         # the index at http://localhost:5173, the apps on 5174 to 5177

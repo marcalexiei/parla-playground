@@ -1,23 +1,22 @@
 import { useLocale, useParla } from '@parlajs/react';
+import { DELAYS, lab, updateLab } from '@playground/kit/lab.ts';
+import { localeName, milliseconds } from '@playground/kit/locale.ts';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { shell } from '../parla/namespaces/shell.js';
+import { useStore } from '../useStore.js';
 
 import { ChunkLog } from './ChunkLog.js';
-import { localeName, milliseconds } from './locale.js';
-import { update, useLab } from './store.js';
-
-const DELAYS = [0, 300, 1000, 3000];
 
 /** The locale switch, made visible: its status, a chunk delay, and the chunk log. */
 export function LabBar(): ReactNode {
   const { t } = useParla([shell]);
   const { locale } = useLocale();
-  const switching = useLab((lab) => lab.switching);
-  const delay = useLab((lab) => lab.delay);
-  const highlight = useLab((lab) => lab.highlight);
-  const chunks = useLab((lab) => lab.chunks);
+  const switching = useStore(lab, (state) => state.switching);
+  const delay = useStore(lab, (state) => state.delay);
+  const highlight = useStore(lab, (state) => state.highlight);
+  const chunks = useStore(lab, (state) => state.chunks);
   const [open, setOpen] = useState(false);
   const loading = chunks.filter((chunk) => chunk.ms === undefined).length;
 
@@ -42,7 +41,7 @@ export function LabBar(): ReactNode {
           <select
             value={delay}
             onChange={(event) => {
-              update({ delay: Number(event.target.value) });
+              updateLab({ delay: Number(event.target.value) });
             }}>
             {DELAYS.map((ms) => (
               <option key={ms} value={ms}>
@@ -56,7 +55,7 @@ export function LabBar(): ReactNode {
             type="checkbox"
             checked={highlight}
             onChange={(event) => {
-              update({ highlight: event.target.checked });
+              updateLab({ highlight: event.target.checked });
             }}
           />
           {t.shell.lab.highlight()}

@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/react';
+import { fileSource } from '@playground/kit/sources.ts';
 import type { ReactNode } from 'react';
 
-import { fileSource } from '../../code/sources.js';
 import { shell } from '../../parla/namespaces/shell.js';
 import { Scenario } from '../../Scenario.js';
 
