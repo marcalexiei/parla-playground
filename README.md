@@ -1,7 +1,7 @@
 # parla-playground
 
-A showcase of [Parla](https://github.com/marcalexiei/parla): one page per scenario, each with the
-component and catalog that drive it.
+A showcase of [Parla](https://github.com/marcalexiei/parla): an index linking to one app per adapter.
+The React app has one page per scenario, each with the component and catalog that drive it.
 
 | Page            | Shows                                                                              |
 | --------------- | ---------------------------------------------------------------------------------- |
@@ -19,19 +19,22 @@ The header switches between `en`, `it`, `de` (partial), Sappadino (`de-IT-x-sapp
 Friulian (`fur`, falling back to Italian) and `ar` (right to left). The bar below it shows `setLocale` loading, adds a chunk delay, logs every
 chunk fetched and highlights what changed.
 
+`apps/solid`, `apps/vue` and `apps/svelte` are one page each on Parla's adapter prototypes: the same
+catalogs (`frameworks/`), a lazy namespace, rich text, a typed `t` prop and a locale switch.
+
 ```sh
-pnpm dev         # http://localhost:5173
+pnpm dev         # the index at http://localhost:5173, the apps on 5174 to 5177
 pnpm typecheck   # parla build, then tsc, in each package
 pnpm check       # parla check, then x18n check
 pnpm lint        # oxlint, type-aware; lint:fix fixes what it can
 pnpm format      # oxfmt; format:check only checks
-pnpm build       # apps/web/dist, with a relative base for any Pages path
+pnpm build       # dist/, with a relative base for any Pages path
 ```
 
 ## Parla
 
 Parla isn't on npm yet: `pnpm-workspace.yaml` installs the tarballs in `vendor/parla`, committed so
-CI builds without a Parla checkout. They come from `feat/namespace-objects`.
+CI builds without a Parla checkout. They come from `main`.
 
 ```sh
 pnpm parla:update                          # pack ../parla, copy to vendor/, reinstall
@@ -40,7 +43,7 @@ PARLA_DIR=../other-checkout pnpm parla:update
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` checks, builds and deploys `apps/web/dist` on every push to `main`.
+`.github/workflows/pages.yml` checks, builds and deploys `dist` on every push to `main`.
 Before the first run, set **Settings → Pages → Source** to **GitHub Actions**. Routes live in the
 hash, so the site works under `/<repo>/` without rewrites.
 

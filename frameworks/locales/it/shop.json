@@ -1,0 +1,9 @@
+{
+  "title": "Parla con {framework}",
+  "welcome": "Bentornata, <strong>{name}</strong>.",
+  "items": "{count, plural, =0 {Il carrello è vuoto} one {# articolo nel carrello} other {# articoli nel carrello}}",
+  "terms": "Ordinando accetti i <terms>termini di <strong>uso</strong></terms>.",
+  "add": "Aggiungi un articolo",
+  "remove": "Togli un articolo",
+  "reviews": "{open, select, true {Nascondi le recensioni} other {Mostra le recensioni}}"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Parla مع {framework}",
+  "welcome": "مرحبًا بعودتك، <strong>{name}</strong>.",
+  "items": "{count, plural, =0 {سلتك فارغة} one {منتج واحد في سلتك} two {منتجان في سلتك} few {# منتجات في سلتك} many {# منتجًا في سلتك} other {# منتج في سلتك}}",
+  "terms": "بالطلب أنت توافق على <terms>شروط <strong>الاستخدام</strong></terms>.",
+  "add": "أضف منتجًا",
+  "remove": "احذف منتجًا",
+  "reviews": "{open, select, true {إخفاء المراجعات} other {عرض المراجعات}}"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Parla on {framework}",
+  "welcome": "Welcome back, <strong>{name}</strong>.",
+  "items": "{count, plural, =0 {Your cart is empty} one {# item in your cart} other {# items in your cart}}",
+  "terms": "By ordering you accept the <terms>terms of <strong>use</strong></terms>.",
+  "add": "Add an item",
+  "remove": "Remove an item",
+  "reviews": "{open, select, true {Hide the reviews} other {Show the reviews}}"
+}

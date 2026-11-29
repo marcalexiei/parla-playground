@@ -1,0 +1,5 @@
+{
+  "heading": "{count, plural, one {# recensione} other {# recensioni}}",
+  "note": "Questo namespace è stato caricato su richiesta.",
+  "date": "L’ultima il {when, date, long}"
+}

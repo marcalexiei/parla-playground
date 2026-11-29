@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Parla playground</title>
+    <script>
+      // The React app was at the root: its hash routes still open there.
+      if (location.hash.startsWith('#/')) location.replace('./react/' + location.hash);
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Parla playground</h1>
+      <p>
+        One app per adapter of
+        <a href="https://github.com/marcalexiei/parla">Parla</a>, a type-safe i18n library.
+      </p>
+      <ul>
+        <li>
+          <a href="./react/">
+            <strong>React</strong>
+            <span>Every feature, one page per scenario</span>
+          </a>
+        </li>
+        <li>
+          <a href="./solid/">
+            <strong>Solid</strong>
+            <span>Prototype adapter, one page</span>
+          </a>
+        </li>
+        <li>
+          <a href="./svelte/">
+            <strong>Svelte</strong>
+            <span>Prototype adapter, one page</span>
+          </a>
+        </li>
+        <li>
+          <a href="./vue/">
+            <strong>Vue</strong>
+            <span>Prototype adapter, one page</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

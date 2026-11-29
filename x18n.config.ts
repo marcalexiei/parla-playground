@@ -7,7 +7,7 @@ export default defineConfig({
   // Parla fills a missing key from English at build time, so a partial locale is not broken.
   localeFallbacks: { it: 'en', de: 'en', 'de-IT-x-sappada': 'de', fur: 'it', ar: 'en' },
   resources: [
-    { pattern: 'apps/web/locales/{locale}/{namespace}.json' },
+    { pattern: 'apps/react/locales/{locale}/{namespace}.json' },
     { pattern: 'packages/ui/locales/{locale}/{namespace}.json' },
   ],
   // Parla keys are dotted paths inside a namespace, never `ns.key`.

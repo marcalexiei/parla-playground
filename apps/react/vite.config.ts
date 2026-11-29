@@ -26,5 +26,7 @@ function chunkLog(): Plugin {
 export default defineConfig({
   // Relative, so the build works under any GitHub Pages path; routes live in the hash.
   base: './',
+  build: { outDir: '../../dist/react', emptyOutDir: true },
   plugins: [parla(), chunkLog(), react()],
+  server: { port: 5174, strictPort: true },
 });

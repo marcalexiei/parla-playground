@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @playground/ui build && pnpm --filter web dev",
-    "build": "pnpm -r run build",
+    "dev": "pnpm --filter @playground/ui build && pnpm --parallel --filter './apps/*' dev",
+    "build": "rm -rf dist && pnpm -r run build",
     "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.json",
-    "check": "pnpm -r exec parla check && x18n check",
+    "check": "pnpm --filter './apps/*' --filter './packages/*' --filter '!index' exec parla check && x18n check",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "oxlint",
@@ -14,7 +14,7 @@
     "lint:fix": "oxlint --fix",
     "lint:knip": "knip",
     "parla:update": "pnpm --dir ${PARLA_DIR:-../parla} pack:all && cp ${PARLA_DIR:-../parla}/.packs/*.tgz vendor/parla/ && pnpm install --force",
-    "preview": "pnpm --filter web preview"
+    "preview": "pnpm --filter index preview"
   },
   "devDependencies": {
     "@marcalexiei/oxfmt-config": "2.0.1",

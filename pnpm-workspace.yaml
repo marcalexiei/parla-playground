@@ -6,6 +6,9 @@ packages:
 overrides:
   '@parlajs/core': file:./vendor/parla/parlajs-core-0.0.0.tgz
   '@parlajs/react': file:./vendor/parla/parlajs-react-0.0.0.tgz
+  '@parlajs/solid': file:./vendor/parla/parlajs-solid-0.0.0.tgz
+  '@parlajs/svelte': file:./vendor/parla/parlajs-svelte-0.0.0.tgz
+  '@parlajs/vue': file:./vendor/parla/parlajs-vue-0.0.0.tgz
   '@parlajs/compiler': file:./vendor/parla/parlajs-compiler-0.0.0.tgz
   '@parlajs/format-icu': file:./vendor/parla/parlajs-format-icu-0.0.0.tgz
   '@parlajs/format-mf2': file:./vendor/parla/parlajs-format-mf2-0.0.0.tgz
