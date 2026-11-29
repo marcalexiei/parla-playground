@@ -1,18 +1,7 @@
+import { direction } from '@parlajs/core';
 import type { Locale, Parla } from '@parlajs/core';
 
 import { lab, updateLab, withCause } from './lab.ts';
-
-// Firefox has neither `getTextInfo` nor `textInfo` yet.
-const RTL = new Set(['ar', 'fa', 'he', 'ur']);
-
-function direction(locale: string): 'ltr' | 'rtl' {
-  const tag = new Intl.Locale(locale) as Intl.Locale & {
-    getTextInfo?: () => { direction: string };
-    textInfo?: { direction: string };
-  };
-  const dir = tag.getTextInfo?.().direction ?? tag.textInfo?.direction;
-  return (dir ?? (RTL.has(tag.language) ? 'rtl' : 'ltr')) === 'rtl' ? 'rtl' : 'ltr';
-}
 
 // Names `Intl` lacks: Sappada's private-use tag, and Friulian, which browsers' ICU data omits.
 const NAMES: Record<string, Partial<Record<string, string>>> = {
