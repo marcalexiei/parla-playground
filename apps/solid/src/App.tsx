@@ -52,7 +52,7 @@ export function App(): Element {
           {/* The mark only: the title beside it is translated, the logo's wordmark is not. */}
           <img
             class="brand-mark"
-            src={`${import.meta.env.BASE_URL}mark.svg`}
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
             alt=""
             width={40}
             height={40}

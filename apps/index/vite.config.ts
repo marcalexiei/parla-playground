@@ -10,8 +10,6 @@ import shell from '../../packages/kit/locales/en/shell.json' with { type: 'json'
 
 const ids = Object.keys(adapters) as Array<AdapterId>;
 
-const heads = (): string => ids.map((id) => `<th scope="col">${adapters[id].name}</th>`).join('');
-
 /** Fills the page with the adapters: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
   let dev = false;
@@ -24,8 +22,6 @@ function adapterLinks(): Plugin {
           `<li><a href="${href(id)}"><strong>${adapters[id].name}</strong><span>${adapters[id].status}</span></a></li>`,
       )
       .join('');
-  const nav = (): string =>
-    ids.map((id) => `<li><a href="${href(id)}">${adapters[id].name}</a></li>`).join('');
   // Each app's own link opens its overview.
   const rows = (): string =>
     pageIds
@@ -34,7 +30,7 @@ function adapterLinks(): Plugin {
         const title = shell.nav[page];
         const cells = ids.map(
           (id) =>
-            `<td><a href="${href(id)}${pageHref(page)}" aria-label="${title} in ${adapters[id].name}"></a></td>`,
+            `<td><a href="${href(id)}${pageHref(page)}" aria-label="${title} in ${adapters[id].name}">${adapters[id].name}</a></td>`,
         );
         return `<tr><th scope="row">${title}</th>${cells.join('')}</tr>`;
       })
@@ -46,9 +42,7 @@ function adapterLinks(): Plugin {
     },
     transformIndexHtml: (html) =>
       html
-        .replace('<!-- apps -->', nav)
         .replace('<!-- adapters -->', links)
-        .replace('<!-- heads -->', heads)
         .replace('<!-- pages -->', rows)
         .replace('%REACT_APP%', () => href('react')),
   };

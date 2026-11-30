@@ -1,17 +1,17 @@
-/* The index's and the apps' one theme: the logo's blues. */
+/* The index's and the apps' one theme: the logo's blues on navy. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --blue: #2563eb;
-  --deep: #1e3a8a;
   --sky: #38bdf8;
-  --ink: #0f1f47;
-  --muted: #51608a;
-  --paper: #edf2fe;
-  --surface: #ffffff;
-  --line: #d0dbf3;
+  --ink: #eef3ff;
+  --muted: #a9b8e0;
+  --paper: #0a1128;
+  --surface: #141f47;
+  --line: #2b3b74;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
+  background: var(--paper);
 }
 * {
   box-sizing: border-box;
