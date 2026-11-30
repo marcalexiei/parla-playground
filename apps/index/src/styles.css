@@ -1,31 +1,13 @@
+@import '@playground/kit/theme.css';
+
 :root {
-  color-scheme: light;
-  --blue: #2563eb;
-  --deep: #1e3a8a;
-  --sky: #38bdf8;
-  --ink: #0f1f47;
-  --muted: #51608a;
-  --line: #d5def2;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   line-height: 1.4;
-  color: var(--ink);
   background: var(--blue);
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
 }
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-:focus-visible {
-  outline: 3px solid var(--sky);
-  outline-offset: 2px;
 }
 
 header,
@@ -65,7 +47,7 @@ header a {
   margin: 0;
   font-weight: 650;
 }
-.brand svg {
+.brand img {
   width: 2rem;
 }
 
@@ -240,7 +222,7 @@ input::-moz-range-thumb {
 
 .apps {
   padding: 4rem 1.5rem 5rem;
-  background: #f3f6fd;
+  background: var(--paper);
 }
 h2 {
   text-wrap: balance;
@@ -329,7 +311,7 @@ tbody a::before {
   background: var(--sky);
 }
 tbody tr:hover {
-  background: #e6edfc;
+  background: #dfe8fd;
 }
 tbody a:hover::before,
 tbody a:focus-visible::before {

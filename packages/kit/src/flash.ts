@@ -8,8 +8,9 @@ const WINDOW_MS = 400;
 let armedUntil = 0;
 
 function flash(elements: ReadonlySet<Element>): void {
-  const color = getComputedStyle(document.documentElement).getPropertyValue('--flash').trim();
   for (const element of elements) {
+    // Its own: the header's is dark, as its text is white.
+    const color = getComputedStyle(element).getPropertyValue('--flash').trim();
     // One keyframe: the animation runs back to the element's own background.
     element.animate([{ backgroundColor: color, offset: 0 }], {
       duration: 1400,

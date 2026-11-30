@@ -17,7 +17,7 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.ts';
 
 const { name } = adapters.vue;
-const favicon = `${import.meta.env.BASE_URL}favicon.svg`;
+const mark = `${import.meta.env.BASE_URL}mark.svg`;
 
 const state = fromStore(lab);
 const route = fromStore(router);
@@ -47,7 +47,7 @@ watchEffect(() => {
     <header class="header">
       <a class="brand" :href="pageHref('home')">
         <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
-        <img class="brand-mark" :src="favicon" alt="" width="40" height="40" />
+        <img class="brand-mark" :src="mark" alt="" width="40" height="40" />
         <span class="brand-text">
           <span class="brand-title">
             {{ t.common.app.title() }} <span class="badge">{{ name }}</span>
