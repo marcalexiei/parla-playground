@@ -14,7 +14,7 @@ Rules for agents in the [Parla](https://github.com/marcalexiei/parla) playground
 
 | Path                            |                                                                  |
 | ------------------------------- | ---------------------------------------------------------------- |
-| `apps/index`                    | Links to the apps; they build into its `dist/`                   |
+| `apps/index`                    | Links to the apps, on core alone; they build into its `dist/`    |
 | `apps/{react,solid,svelte,vue}` | The same pages, on that adapter: `src/pages/<id>/`               |
 | `packages/kit`                  | Their framework-free half: catalogs, config, router, lab, styles |
 | `packages/kit/src/adapters.ts`  | Every adapter: the index, ports and `dist/` folders read it      |

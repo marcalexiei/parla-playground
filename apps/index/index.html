@@ -3,25 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Parla playground</title>
     <script>
       // The React app was at the root: its hash routes still open there.
       if (location.hash.startsWith('#/')) location.replace('%REACT_APP%' + location.hash);
     </script>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <main>
-      <h1>Parla playground</h1>
-      <p>
-        One app per adapter of
-        <a href="https://github.com/marcalexiei/parla">Parla</a>, a type-safe i18n library, each
-        with the same pages.
+    <header>
+      <p class="brand">
+        <svg viewBox="0 0 120 124" aria-hidden="true">
+          <path
+            d="M36 8H84A30 30 0 0 1 114 38V64A30 30 0 0 1 84 94H38L6 116V38A30 30 0 0 1 36 8Z"
+            fill="#fff" />
+          <g fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round">
+            <path d="M47 24A11 11 0 0 0 36 35V41Q36 51 23 51Q36 51 36 61V67A11 11 0 0 0 47 78" />
+            <path d="M73 24A11 11 0 0 1 84 35V41Q84 51 97 51Q84 51 84 61V67A11 11 0 0 1 73 78" />
+          </g>
+          <circle cx="60" cy="51" r="10.5" fill="#38bdf8" />
+        </svg>
+        Parla playground
       </p>
-      <ul>
-        <!-- adapters -->
-      </ul>
+      <nav aria-label="Apps">
+        <ul>
+          <!-- apps -->
+          <li><a href="https://github.com/marcalexiei/parla">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title">One typed call.<br />Every language gets it right.</h1>
+        <div class="call">
+          <div class="messages" role="group" aria-label="Message" id="messages"></div>
+          <p class="code"><code id="code"></code></p>
+          <div class="value">
+            <button type="button" id="less" aria-label="One less">−</button>
+            <input type="range" id="value" min="0" max="120" value="3" aria-label="Value" />
+            <button type="button" id="more" aria-label="One more">+</button>
+          </div>
+        </div>
+        <ul class="bubbles" id="bubbles"></ul>
+      </section>
+      <section class="apps" aria-labelledby="apps">
+        <h2 id="apps">Open it in your framework</h2>
+        <ul class="adapters">
+          <!-- adapters -->
+        </ul>
+        <table>
+          <caption>
+            The same pages in each
+          </caption>
+          <thead>
+            <tr>
+              <td></td>
+              <!-- heads -->
+            </tr>
+          </thead>
+          <tbody>
+            <!-- pages -->
+          </tbody>
+        </table>
+      </section>
     </main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

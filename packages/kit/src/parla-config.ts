@@ -1,14 +1,18 @@
 import { defineConfig } from '@parlajs/compiler';
 
-const catalog = (file: string): string => `../../packages/kit/locales/{locale}/${file}.json`;
+export const catalog = (file: string): string => `../../packages/kit/locales/{locale}/${file}.json`;
+
+export const locales = {
+  locales: ['en', 'it', 'de', 'de-IT-x-sappada', 'fur', 'ar'],
+  // Friulian falls back to Italian; Sappadino to its base, German.
+  fallbacks: { fur: ['it'] },
+  sourceLocale: 'en',
+};
 
 /** Every app's config: the same catalogs, typed on its own adapter. */
 export const parlaConfig = (runtime: string): ReturnType<typeof defineConfig> =>
   defineConfig({
-    locales: ['en', 'it', 'de', 'de-IT-x-sappada', 'fur', 'ar'],
-    // Friulian falls back to Italian; Sappadino to its base, German.
-    fallbacks: { fur: ['it'] },
-    sourceLocale: 'en',
+    ...locales,
     outDir: 'src/parla',
     runtime,
     functions: { relative: 'number' },
