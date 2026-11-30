@@ -21,7 +21,7 @@ const cards = computed((): Array<[PageId, string, VNodeChild]> => {
     ['richText', pages.richText.title(), pages.richText.intro({ framework })],
     ['lazy', pages.lazy.title(), pages.lazy.intro()],
     ['fallbacks', pages.fallbacks.title(), pages.fallbacks.intro()],
-    ['typedProps', pages.typedProps.title(), pages.typedProps.intro()],
+    ['components', pages.components.title(), pages.components.intro()],
     ['sharedPackage', pages.sharedPackage.title(), pages.sharedPackage.intro()],
     ['typeErrors', pages.typeErrors.title(), pages.typeErrors.intro()],
   ];

@@ -1,10 +1,9 @@
 import type { Translations } from '@parlajs/svelte';
-import { mount } from 'svelte';
 
 import { parla } from '../../parla.ts';
+import type { account } from '../../parla/namespaces/account.js';
 import type { checkout } from '../../parla/namespaces/checkout.js';
 import type { select } from '../../parla/namespaces/select.js';
-import Profile from '../typed-props/Profile.svelte';
 
 // As `await useParla([checkout, select]).t` gives it.
 declare const t: Translations<typeof checkout | typeof select>;
@@ -41,6 +40,8 @@ t.select.payment({ method: 'card' });
 // @ts-expect-error Argument of type '"fr"' is not assignable to parameter of type 'keyof LocaleRegistry'.
 void parla.setLocale('fr');
 
-// A `t` without the namespace a child needs.
+// A `t` without the namespace a helper needs.
+const greeting = (own: Translations<typeof account>): string =>
+  own.account.greeting({ name: 'Ada' });
 // @ts-expect-error Property 'account' is missing in type 'Translations<…checkout… | …select…>' but required in type 'Translations<Namespace<"account", …>>'.
-export const profile = (): unknown => mount(Profile, { target: document.body, props: { t } });
+greeting(t);

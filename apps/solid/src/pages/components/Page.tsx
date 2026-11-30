@@ -6,22 +6,22 @@ import { typesSource } from '../../code/sources.js';
 import { shell } from '../../parla/namespaces/shell.js';
 import { Scenario } from '../../Scenario.jsx';
 
-import { TypedPropsDemo } from './Demo.jsx';
+import { ComponentsDemo } from './Demo.jsx';
 
 export function Page(): Element {
   const { t } = useParla([shell]);
   const { locale } = useLocale();
   return (
     <Scenario
-      title={t().shell.pages.typedProps.title()}
-      intro={t().shell.pages.typedProps.intro()}
+      title={t().shell.pages.components.title()}
+      intro={t().shell.pages.components.intro()}
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         typesSource('checkout'),
         ...catalogSources('checkout', locale()),
         ...catalogSources('account', locale()),
       ]}>
-      <TypedPropsDemo />
+      <ComponentsDemo />
     </Scenario>
   );
 }

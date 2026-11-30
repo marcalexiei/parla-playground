@@ -8,7 +8,7 @@
     "formatting": "Numars e datis",
     "richText": "Test formatât",
     "fallbacks": "Lenghis parziâls",
-    "typedProps": "Prop cun tips",
+    "components": "I components",
     "sharedPackage": "Pachet condividût",
     "typeErrors": "Erôrs di tip"
   },
@@ -42,9 +42,9 @@
       "title": "Lenghis parziâls",
       "intro": "Il todesc al è parziâl, il sapadin al à dome pocjis tescj siei e al furlan i mancjin cualchi clâf. Parla al jemple ogni clâf che e mancje tal build, come che e dîs la sô configurazion: il sapadin prin dal todesc e po dal inglês, il furlan dal talian. Nuie al reste vueit e nuie al da erôr."
     },
-    "typedProps": {
-      "title": "Prop cun tips",
-      "intro": "Ogni fi al ricêf lis <code>Translations</code> di un namespace. Il gjenitôr int cjame doi, e il so <code>t</code> plui larc al va ben par ducj i doi."
+    "components": {
+      "title": "Un hook par component",
+      "intro": "Ogni component al clame <code>useParla</code> pal namespace che al lei. Il loader de rote ju à cjariâts ducj i doi in paralêl, duncje nissun dai doi al spiete."
     },
     "sharedPackage": {
       "title": "Un namespace di un pachet condividût",

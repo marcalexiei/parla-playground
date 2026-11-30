@@ -25,8 +25,9 @@ Rules for agents in the [Parla](https://github.com/marcalexiei/parla) playground
 | `.github/workflows`             | `pages.yml` builds and deploys to GitHub Pages                   |
 
 - **Parla comes from `vendor/parla/*.tgz`**, via `pnpm-workspace.yaml` overrides.
-- **Components get `t` from `useParla([ns])` or a `{ t }: { t: Translations<typeof ns> }` prop**,
-  each `ns` imported from a `namespaces/<ns>.js` module: x18n reads nothing else.
+- **Components get `t` from `useParla([ns])`, never as a prop; a helper function takes
+  `{ t }: { t: Translations<typeof ns> }`**, each `ns` imported from a `namespaces/<ns>.js` module:
+  x18n reads nothing else.
 - **All apps behave the same**: change a page in all four, sharing what needs no framework in `packages/kit`.
 - **A page's namespaces go in its route's `namespaces`** (`routes.ts`), so it never suspends.
 - **`packages/ui` pins each framework and its peers as its app does**: two copies would break context.

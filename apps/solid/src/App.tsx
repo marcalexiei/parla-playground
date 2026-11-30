@@ -32,7 +32,7 @@ export function App(): Element {
     richText: t().shell.nav.richText(),
     lazy: t().shell.nav.lazy(),
     fallbacks: t().shell.nav.fallbacks(),
-    typedProps: t().shell.nav.typedProps(),
+    components: t().shell.nav.components(),
     sharedPackage: t().shell.nav.sharedPackage(),
     typeErrors: t().shell.nav.typeErrors(),
   }));

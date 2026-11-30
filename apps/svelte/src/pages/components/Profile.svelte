@@ -1,9 +1,10 @@
 <script lang="ts">
-  import type { Translations } from '@parlajs/svelte';
+  import { useParla } from '@parlajs/svelte';
 
-  import type { account } from '../../parla/namespaces/account.js';
+  import { account } from '../../parla/namespaces/account.js';
 
-  const { t }: { t: Translations<typeof account> } = $props();
+  const messages = useParla([account]);
+  const t = $derived(await messages.t);
   let place = $state(3);
 </script>
 

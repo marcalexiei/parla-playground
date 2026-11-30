@@ -1,5 +1,4 @@
 import { useParla } from '@parlajs/react';
-import type { Translations } from '@parlajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -8,9 +7,10 @@ import { checkout } from '../../parla/namespaces/checkout.js';
 
 const PRICE = 19.9;
 const delivery = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
-const termsLink = (children: ReactNode): ReactNode => <a href="#/typed-props">{children}</a>;
+const termsLink = (children: ReactNode): ReactNode => <a href="#/components">{children}</a>;
 
-function Cart({ t }: { t: Translations<typeof checkout> }): ReactNode {
+function Cart(): ReactNode {
+  const { t } = useParla([checkout]);
   const [count, setCount] = useState(2);
   return (
     <section className="card">
@@ -44,7 +44,8 @@ function Cart({ t }: { t: Translations<typeof checkout> }): ReactNode {
   );
 }
 
-function Profile({ t }: { t: Translations<typeof account> }): ReactNode {
+function Profile(): ReactNode {
+  const { t } = useParla([account]);
   const [place, setPlace] = useState(3);
   return (
     <section className="card">
@@ -65,13 +66,12 @@ function Profile({ t }: { t: Translations<typeof account> }): ReactNode {
   );
 }
 
-export function TypedPropsDemo(): ReactNode {
-  // `t` holds both namespaces; each child asks for only one.
-  const { t } = useParla([checkout, account]);
+/** The route loader in `routes.ts` loaded both namespaces, so neither child suspends. */
+export function ComponentsDemo(): ReactNode {
   return (
     <div className="grid">
-      <Cart t={t} />
-      <Profile t={t} />
+      <Cart />
+      <Profile />
     </div>
   );
 }

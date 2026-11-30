@@ -7,7 +7,7 @@ export const paths = {
   richText: '/rich-text',
   lazy: '/lazy',
   fallbacks: '/fallbacks',
-  typedProps: '/typed-props',
+  components: '/components',
   sharedPackage: '/shared-package',
   typeErrors: '/type-errors',
 } as const;

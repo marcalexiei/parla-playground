@@ -19,7 +19,7 @@ export function Page(): ReactNode {
     ],
     ['lazy', t.shell.pages.lazy.title(), t.shell.pages.lazy.intro()],
     ['fallbacks', t.shell.pages.fallbacks.title(), t.shell.pages.fallbacks.intro()],
-    ['typedProps', t.shell.pages.typedProps.title(), t.shell.pages.typedProps.intro()],
+    ['components', t.shell.pages.components.title(), t.shell.pages.components.intro()],
     ['sharedPackage', t.shell.pages.sharedPackage.title(), t.shell.pages.sharedPackage.intro()],
     ['typeErrors', t.shell.pages.typeErrors.title(), t.shell.pages.typeErrors.intro()],
   ];

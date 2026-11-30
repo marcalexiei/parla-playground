@@ -12,7 +12,7 @@ catalog that drive it, and a link back to the index.
 | Rich text       | Tags as the framework's elements; default `markup` from the config                 |
 | Lazy namespaces | Loaded in a route loader versus waiting in `useParla`                              |
 | Partial locales | `de` falls back to English; Sappadino to German, then English; Friulian to Italian |
-| Typed props     | A child typed `Translations<typeof ns>`, fed a wider `t`                           |
+| Components      | Each component calls `useParla` for what it reads                                  |
 | Shared package  | `packages/ui` owns and builds `common`                                             |
 | Type errors     | Errors TypeScript really reports, pinned with `@ts-expect-error`                   |
 
@@ -54,8 +54,8 @@ hash, so the site works under `/<repo>/` without rewrites.
 [`@parlajs/x18n-plugin`](https://github.com/marcalexiei/parla/tree/main/packages/x18n-plugin), which:
 
 - reads each catalog under the namespace its `parla.config.ts` gives it;
-- finds `t` from `const { t } = useParla([ns])` or a `{ t }: { t: Translations<typeof ns> }` prop,
-  naming each `ns` by the `namespaces/<ns>.js` it is imported from;
+- finds `t` from `const { t } = useParla([ns])` or, in a helper, a `{ t }: { t: Translations<typeof ns> }`
+  parameter, naming each `ns` by the `namespaces/<ns>.js` it is imported from;
 - reads params and markup with Parla's own parsers, knowing the configs' `functions` and `markup`;
 - leaves per-branch select params to TypeScript.
 

@@ -1,5 +1,4 @@
 import type { Translations } from '@parlajs/react';
-import type { ReactNode } from 'react';
 
 import { parla } from '../../parla.js';
 import type { account } from '../../parla/namespaces/account.js';
@@ -41,9 +40,8 @@ t.select.payment({ method: 'card' });
 // @ts-expect-error Argument of type '"fr"' is not assignable to parameter of type 'keyof LocaleRegistry'.
 void parla.setLocale('fr');
 
-// A `t` without the namespace a child needs.
-function Profile({ t: own }: { t: Translations<typeof account> }): ReactNode {
-  return own.account.title();
-}
+// A `t` without the namespace a helper needs.
+const greeting = (own: Translations<typeof account>): string =>
+  own.account.greeting({ name: 'Ada' });
 // @ts-expect-error Property 'account' is missing in type 'Translations<…checkout… | …select…>' but required in type 'Translations<Namespace<"account", …>>'.
-export const profile = <Profile t={t} />;
+greeting(t);

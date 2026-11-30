@@ -9,7 +9,7 @@
     "richText": "Testo formattato",
     "lazy": "Namespace lazy",
     "fallbacks": "Lingue parziali",
-    "typedProps": "Prop tipizzate",
+    "components": "Componenti",
     "sharedPackage": "Pacchetto condiviso",
     "typeErrors": "Errori di tipo"
   },
@@ -44,9 +44,9 @@
       "title": "Lingue parziali",
       "intro": "Il tedesco è parziale, il sappadino ha solo pochi testi suoi e al friulano mancano alcune chiavi. Parla riempie ogni chiave mancante in fase di build, come dice la sua configurazione: il sappadino prima dal tedesco e poi dall’inglese, il friulano dall’italiano. Niente resta vuoto e niente lancia errori."
     },
-    "typedProps": {
-      "title": "Prop tipizzate",
-      "intro": "Ogni figlio riceve le <code>Translations</code> di un namespace. Il genitore ne carica due, e il suo <code>t</code> più ampio va bene per entrambi."
+    "components": {
+      "title": "Un hook per componente",
+      "intro": "Ogni componente chiama <code>useParla</code> per il namespace che legge. Il loader della rotta li ha caricati entrambi in parallelo, quindi nessuno dei due aspetta."
     },
     "sharedPackage": {
       "title": "Un namespace da un pacchetto condiviso",

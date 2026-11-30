@@ -27,9 +27,9 @@ export const routes: Routes<{ default: Component }> = {
   // `account` is left out on purpose: the page's panel waits for it.
   lazy: { namespaces: [lazy], page: async () => import('./pages/lazy/Page.vue') },
   fallbacks: { namespaces: [fallbacks], page: async () => import('./pages/fallbacks/Page.vue') },
-  typedProps: {
+  components: {
     namespaces: [checkout, account],
-    page: async () => import('./pages/typed-props/Page.vue'),
+    page: async () => import('./pages/components/Page.vue'),
   },
   sharedPackage: {
     namespaces: [common],

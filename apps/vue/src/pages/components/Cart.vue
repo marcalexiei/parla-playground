@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { Translations } from '@parlajs/vue';
+import { useParla } from '@parlajs/vue';
 import { Rich } from '@playground/ui/vue';
 import { h, ref } from 'vue';
 import type { VNodeChild } from 'vue';
 
-import type { checkout } from '../../parla/namespaces/checkout.js';
+import { checkout } from '../../parla/namespaces/checkout.js';
 
 const PRICE = 19.9;
 const delivery = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
-const link = (children: VNodeChild): VNodeChild => h('a', { href: '#/typed-props' }, [children]);
+const link = (children: VNodeChild): VNodeChild => h('a', { href: '#/components' }, [children]);
 
-defineProps<{ t: Translations<typeof checkout> }>();
 const count = ref(2);
+const { t } = await useParla([checkout]);
 </script>
 
 <template>

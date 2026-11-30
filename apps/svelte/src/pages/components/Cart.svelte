@@ -1,17 +1,19 @@
 <script lang="ts">
-  import type { Rich as Parts, Translations } from '@parlajs/svelte';
+  import { useParla } from '@parlajs/svelte';
+  import type { Rich as Parts } from '@parlajs/svelte';
   import { Rich } from '@playground/ui/svelte';
 
-  import type { checkout } from '../../parla/namespaces/checkout.js';
+  import { checkout } from '../../parla/namespaces/checkout.js';
 
   const PRICE = 19.9;
   const delivery = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
 
-  const { t }: { t: Translations<typeof checkout> } = $props();
+  const messages = useParla([checkout]);
+  const t = $derived(await messages.t);
   let count = $state(2);
 </script>
 
-{#snippet link(children: Parts)}<a href="#/typed-props"><Rich value={children} /></a>{/snippet}
+{#snippet link(children: Parts)}<a href="#/components"><Rich value={children} /></a>{/snippet}
 
 <section class="card">
   <h2>{t.checkout.title()}</h2>

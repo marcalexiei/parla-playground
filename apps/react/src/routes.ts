@@ -24,9 +24,9 @@ export const routes: Routes<{ Page: ComponentType }> = {
   // `account` is left out on purpose: the page's panel suspends on it.
   lazy: { namespaces: [lazy], page: async () => import('./pages/lazy/Page.js') },
   fallbacks: { namespaces: [fallbacks], page: async () => import('./pages/fallbacks/Page.js') },
-  typedProps: {
+  components: {
     namespaces: [checkout, account],
-    page: async () => import('./pages/typed-props/Page.js'),
+    page: async () => import('./pages/components/Page.js'),
   },
   sharedPackage: {
     namespaces: [common],

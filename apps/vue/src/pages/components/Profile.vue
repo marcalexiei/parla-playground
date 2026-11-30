@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Translations } from '@parlajs/vue';
+import { useParla } from '@parlajs/vue';
 import { ref } from 'vue';
 
-import type { account } from '../../parla/namespaces/account.js';
+import { account } from '../../parla/namespaces/account.js';
 
-defineProps<{ t: Translations<typeof account> }>();
 const place = ref(3);
+const { t } = await useParla([account]);
 </script>
 
 <template>

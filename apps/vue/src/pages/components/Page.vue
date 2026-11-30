@@ -23,8 +23,8 @@ const sources = computed(() => [
 
 <template>
   <Scenario
-    :title="t.shell.pages.typedProps.title()"
-    :intro="t.shell.pages.typedProps.intro()"
+    :title="t.shell.pages.components.title()"
+    :intro="t.shell.pages.components.intro()"
     :sources>
     <Demo />
   </Scenario>

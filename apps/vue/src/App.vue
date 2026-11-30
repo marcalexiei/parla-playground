@@ -30,7 +30,7 @@ const labels = computed<Record<PageId, string>>(() => ({
   richText: t.value.shell.nav.richText(),
   lazy: t.value.shell.nav.lazy(),
   fallbacks: t.value.shell.nav.fallbacks(),
-  typedProps: t.value.shell.nav.typedProps(),
+  components: t.value.shell.nav.components(),
   sharedPackage: t.value.shell.nav.sharedPackage(),
   typeErrors: t.value.shell.nav.typeErrors(),
 }));
