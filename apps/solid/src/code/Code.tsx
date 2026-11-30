@@ -1,5 +1,5 @@
-import { highlight } from '@playground/kit/highlight.ts';
-import type { Line } from '@playground/kit/highlight.ts';
+import { highlight } from '@showcase/kit/highlight.ts';
+import type { Line } from '@showcase/kit/highlight.ts';
 import { For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 

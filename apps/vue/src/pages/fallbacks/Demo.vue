@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
-import { sourceOf } from '@playground/kit/catalogs.ts';
-import { localeName } from '@playground/kit/locale.ts';
+import { sourceOf } from '@showcase/kit/catalogs.ts';
+import { localeName } from '@showcase/kit/locale.ts';
 import { computed } from 'vue';
 
 import { catalog } from '../../parla/catalog.js';

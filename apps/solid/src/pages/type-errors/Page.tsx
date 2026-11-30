@@ -1,5 +1,5 @@
 import { useParla } from '@parlajs/solid';
-import { fileSource } from '@playground/kit/sources.ts';
+import { fileSource } from '@showcase/kit/sources.ts';
 import type { Element } from 'solid-js';
 
 import { shell } from '../../parla/namespaces/shell.js';

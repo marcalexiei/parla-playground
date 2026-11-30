@@ -1,5 +1,5 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { Element } from 'solid-js';
 
 import { typesSource } from '../../code/sources.js';

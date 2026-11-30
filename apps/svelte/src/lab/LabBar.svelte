@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
-  import { DELAYS, lab, updateLab } from '@playground/kit/lab.ts';
-  import { localeName, milliseconds } from '@playground/kit/locale.ts';
+  import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+  import { localeName, milliseconds } from '@showcase/kit/locale.ts';
 
   import { fromStore } from '../fromStore.ts';
   import { shell } from '../parla/namespaces/shell.js';

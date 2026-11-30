@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
-import type { Source } from '@playground/kit/sources.ts';
+import type { Source } from '@showcase/kit/sources.ts';
 import { computed, ref, watch } from 'vue';
 
 import { shell } from '../parla/namespaces/shell.js';

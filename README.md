@@ -1,7 +1,7 @@
-# parla-playground
+# parla-showcase
 
 A showcase of [Parla](https://github.com/marcalexiei/parla), **live at
-[marcalexiei.github.io/parla-playground](https://marcalexiei.github.io/parla-playground/)**: the same
+[marcalexiei.github.io/parla-showcase](https://marcalexiei.github.io/parla-showcase/)**: the same
 pages in React, Solid, Svelte and Vue, each with the component and catalog that drive it.
 
 | Page                 | Shows                                                                              |

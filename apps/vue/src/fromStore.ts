@@ -1,4 +1,4 @@
-import type { Store } from '@playground/kit/store.ts';
+import type { Store } from '@showcase/kit/store.ts';
 import { onScopeDispose, shallowRef } from 'vue';
 import type { ShallowRef } from 'vue';
 

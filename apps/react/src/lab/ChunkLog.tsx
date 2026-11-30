@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/react';
-import { clearChunks, lab } from '@playground/kit/lab.ts';
-import { milliseconds } from '@playground/kit/locale.ts';
+import { clearChunks, lab } from '@showcase/kit/lab.ts';
+import { milliseconds } from '@showcase/kit/locale.ts';
 import type { ReactNode } from 'react';
 
 import { shell } from '../parla/namespaces/shell.js';

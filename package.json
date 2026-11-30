@@ -1,13 +1,13 @@
 {
-  "name": "parla-playground",
+  "name": "parla-showcase",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @playground/ui build && pnpm --parallel --filter './apps/*' dev",
+    "dev": "pnpm --filter @showcase/ui build && pnpm --parallel --filter './apps/*' dev",
     "build": "rm -rf dist && pnpm -r run build",
     "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.json",
-    "check": "pnpm --filter './apps/*' --filter './packages/*' --filter '!@playground/kit' exec parla check && x18n check",
+    "check": "pnpm --filter './apps/*' --filter './packages/*' --filter '!@showcase/kit' exec parla check && x18n check",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "lint": "oxlint",

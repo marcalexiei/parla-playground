@@ -1,4 +1,4 @@
-import type { Source } from '@playground/kit/sources.ts';
+import type { Source } from '@showcase/kit/sources.ts';
 import type { ReactNode } from 'react';
 
 import { CodePanel } from './code/CodePanel.js';

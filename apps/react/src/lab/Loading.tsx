@@ -1,4 +1,4 @@
-import { countFallback } from '@playground/kit/lab.ts';
+import { countFallback } from '@showcase/kit/lab.ts';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 

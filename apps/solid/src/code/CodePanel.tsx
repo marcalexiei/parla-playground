@@ -1,5 +1,5 @@
 import { useParla } from '@parlajs/solid';
-import type { Source } from '@playground/kit/sources.ts';
+import type { Source } from '@showcase/kit/sources.ts';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 

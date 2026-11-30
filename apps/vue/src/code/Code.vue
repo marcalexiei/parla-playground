@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { highlight } from '@playground/kit/highlight.ts';
+import { highlight } from '@showcase/kit/highlight.ts';
 import { computed } from 'vue';
 
 import Tokens from './Tokens.vue';

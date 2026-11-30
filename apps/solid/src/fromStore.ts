@@ -1,4 +1,4 @@
-import type { Store } from '@playground/kit/store.ts';
+import type { Store } from '@showcase/kit/store.ts';
 import { createSignal, onCleanup } from 'solid-js';
 import type { Accessor } from 'solid-js';
 

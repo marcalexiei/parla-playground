@@ -1,6 +1,6 @@
 import { createParla, matchLocale } from '@parlajs/react';
-import { preferredLocales } from '@playground/kit/locale.ts';
-import { relative } from '@playground/kit/relative.ts';
+import { preferredLocales } from '@showcase/kit/locale.ts';
+import { relative } from '@showcase/kit/relative.ts';
 
 import { catalog } from './parla/catalog.js';
 

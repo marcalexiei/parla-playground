@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
-  import { Rich } from '@playground/ui/svelte';
+  import { Rich } from '@showcase/ui/svelte';
 
   import Loading from '../../lab/Loading.svelte';
   import { lazy } from '../../parla/namespaces/lazy.js';

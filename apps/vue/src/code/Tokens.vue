@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Line } from '@playground/kit/highlight.ts';
+import type { Line } from '@showcase/kit/highlight.ts';
 
 defineProps<{ line: Line }>();
 </script>

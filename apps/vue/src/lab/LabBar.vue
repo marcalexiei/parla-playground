@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
-import { DELAYS, lab, updateLab } from '@playground/kit/lab.ts';
-import { localeName, milliseconds } from '@playground/kit/locale.ts';
+import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+import { localeName, milliseconds } from '@showcase/kit/locale.ts';
 import { computed, ref } from 'vue';
 
 import { fromStore } from '../fromStore.ts';

@@ -1,5 +1,5 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { Element } from 'solid-js';
 
 import { shell } from '../../parla/namespaces/shell.js';
@@ -17,7 +17,7 @@ export function Page(): Element {
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         fileSource('parla.tsx', async () => import('../../parla.tsx?raw')),
-        fileSource('relative.ts', async () => import('@playground/kit/relative.ts?raw')),
+        fileSource('relative.ts', async () => import('@showcase/kit/relative.ts?raw')),
         ...catalogSources('formatting', locale()),
       ]}>
       <FormattingDemo />

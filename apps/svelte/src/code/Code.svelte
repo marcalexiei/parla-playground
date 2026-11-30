@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { highlight } from '@playground/kit/highlight.ts';
-  import type { Line } from '@playground/kit/highlight.ts';
+  import { highlight } from '@showcase/kit/highlight.ts';
+  import type { Line } from '@showcase/kit/highlight.ts';
 
   const { source }: { source: string } = $props();
 </script>

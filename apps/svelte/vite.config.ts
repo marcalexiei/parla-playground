@@ -1,4 +1,4 @@
-import { appConfig } from '@playground/kit/vite.ts';
+import { appConfig } from '@showcase/kit/vite.ts';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 

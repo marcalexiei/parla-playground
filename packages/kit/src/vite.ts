@@ -10,7 +10,7 @@ const LOADER = /"(?<locale>[^"]+)": \(\) => import\((?<path>"[^"]+")\)/g;
 /** Routes each generated chunk loader through `globalThis.__parlaChunk`, which delays and logs it. */
 function chunkLog(): Plugin {
   return {
-    name: 'playground:chunk-log',
+    name: 'showcase:chunk-log',
     transform(code, id): string | null {
       if (!NAMESPACE_MODULE.test(id.split('?')[0] ?? id)) {
         return null;

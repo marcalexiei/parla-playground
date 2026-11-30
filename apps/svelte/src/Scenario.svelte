@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Rich as Parts } from '@parlajs/svelte';
-  import type { Source } from '@playground/kit/sources.ts';
-  import { Rich } from '@playground/ui/svelte';
+  import type { Source } from '@showcase/kit/sources.ts';
+  import { Rich } from '@showcase/ui/svelte';
   import type { Snippet } from 'svelte';
 
   import CodePanel from './code/CodePanel.svelte';

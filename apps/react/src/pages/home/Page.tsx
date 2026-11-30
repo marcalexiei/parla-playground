@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/react';
-import { adapters } from '@playground/kit/adapters.ts';
-import { pageHref } from '@playground/kit/pages.ts';
-import type { PageId } from '@playground/kit/pages.ts';
+import { adapters } from '@showcase/kit/adapters.ts';
+import { pageHref } from '@showcase/kit/pages.ts';
+import type { PageId } from '@showcase/kit/pages.ts';
 import type { ReactNode } from 'react';
 
 import { shell } from '../../parla/namespaces/shell.js';

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
-import { adapters } from '@playground/kit/adapters.ts';
-import { lab } from '@playground/kit/lab.ts';
-import { indexHref } from '@playground/kit/links.ts';
-import { switchLocale } from '@playground/kit/locale.ts';
-import { pageHref, pageIds } from '@playground/kit/pages.ts';
-import type { PageId } from '@playground/kit/pages.ts';
-import { common } from '@playground/ui/namespaces/common.js';
-import { Footer, LocaleSwitcher } from '@playground/ui/vue';
+import { adapters } from '@showcase/kit/adapters.ts';
+import { lab } from '@showcase/kit/lab.ts';
+import { indexHref } from '@showcase/kit/links.ts';
+import { switchLocale } from '@showcase/kit/locale.ts';
+import { pageHref, pageIds } from '@showcase/kit/pages.ts';
+import type { PageId } from '@showcase/kit/pages.ts';
+import { common } from '@showcase/ui/namespaces/common.js';
+import { Footer, LocaleSwitcher } from '@showcase/ui/vue';
 import { computed, watchEffect } from 'vue';
 
 import { fromStore } from './fromStore.ts';

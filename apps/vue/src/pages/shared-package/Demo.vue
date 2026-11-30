@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
-import { common } from '@playground/ui/namespaces/common.js';
-import { Pagination } from '@playground/ui/vue';
+import { common } from '@showcase/ui/namespaces/common.js';
+import { Pagination } from '@showcase/ui/vue';
 import { ref } from 'vue';
 
 const TOTAL = 12;

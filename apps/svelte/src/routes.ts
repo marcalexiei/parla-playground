@@ -1,5 +1,5 @@
-import type { Routes } from '@playground/kit/router.ts';
-import { common } from '@playground/ui/namespaces/common.js';
+import type { Routes } from '@showcase/kit/router.ts';
+import { common } from '@showcase/ui/namespaces/common.js';
 import type { Component } from 'svelte';
 
 import { account } from './parla/namespaces/account.js';

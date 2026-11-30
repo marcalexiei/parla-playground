@@ -1,5 +1,5 @@
 import { useLocale, useParla } from '@parlajs/react';
-import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { ReactNode } from 'react';
 
 import { shell } from '../../parla/namespaces/shell.js';

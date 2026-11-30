@@ -1,4 +1,4 @@
-import type { Store } from '@playground/kit/store.ts';
+import type { Store } from '@showcase/kit/store.ts';
 import { createSubscriber } from 'svelte/reactivity';
 
 /** A store whose `current` is reactive. */

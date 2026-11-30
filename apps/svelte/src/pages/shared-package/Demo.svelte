@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
-  import { common } from '@playground/ui/namespaces/common.js';
-  import { Pagination } from '@playground/ui/svelte';
+  import { common } from '@showcase/ui/namespaces/common.js';
+  import { Pagination } from '@showcase/ui/svelte';
 
   const TOTAL = 12;
 

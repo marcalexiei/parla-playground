@@ -1,7 +1,7 @@
-import { startFlash } from '@playground/kit/flash.ts';
-import { withCause } from '@playground/kit/lab.ts';
-import { startLocaleSync } from '@playground/kit/locale.ts';
-import { common } from '@playground/ui/namespaces/common.js';
+import { startFlash } from '@showcase/kit/flash.ts';
+import { withCause } from '@showcase/kit/lab.ts';
+import { startLocaleSync } from '@showcase/kit/locale.ts';
+import { common } from '@showcase/ui/namespaces/common.js';
 import { mount } from 'svelte';
 
 import { parla } from './parla.ts';
@@ -9,7 +9,7 @@ import { shell } from './parla/namespaces/shell.js';
 import Root from './Root.svelte';
 import { router } from './router.ts';
 
-import '@playground/kit/styles.css';
+import '@showcase/kit/styles.css';
 
 const target = document.querySelector('#root');
 if (!target) {

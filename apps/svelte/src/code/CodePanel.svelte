@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
-  import type { Source } from '@playground/kit/sources.ts';
+  import type { Source } from '@showcase/kit/sources.ts';
 
   import { shell } from '../parla/namespaces/shell.js';
 

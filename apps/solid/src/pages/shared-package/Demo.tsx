@@ -1,6 +1,6 @@
 import { useParla } from '@parlajs/solid';
-import { common } from '@playground/ui/namespaces/common.js';
-import { Pagination } from '@playground/ui/solid';
+import { common } from '@showcase/ui/namespaces/common.js';
+import { Pagination } from '@showcase/ui/solid';
 import { createSignal } from 'solid-js';
 import type { Element } from 'solid-js';
 

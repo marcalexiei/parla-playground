@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
-import { Rich } from '@playground/ui/vue';
+import { Rich } from '@showcase/ui/vue';
 import { h } from 'vue';
 import type { VNodeChild } from 'vue';
 

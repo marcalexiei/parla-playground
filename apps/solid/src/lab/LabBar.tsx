@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { DELAYS, lab, updateLab } from '@playground/kit/lab.ts';
-import { localeName, milliseconds } from '@playground/kit/locale.ts';
+import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+import { localeName, milliseconds } from '@showcase/kit/locale.ts';
 import { createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 

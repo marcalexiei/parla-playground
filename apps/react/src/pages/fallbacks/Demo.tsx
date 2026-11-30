@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/react';
-import { sourceOf } from '@playground/kit/catalogs.ts';
-import { localeName } from '@playground/kit/locale.ts';
+import { sourceOf } from '@showcase/kit/catalogs.ts';
+import { localeName } from '@showcase/kit/locale.ts';
 import type { ReactNode } from 'react';
 
 import { catalog } from '../../parla/catalog.js';

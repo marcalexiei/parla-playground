@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
-import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import { computed } from 'vue';
 
 import { shell } from '../../parla/namespaces/shell.js';
@@ -14,7 +14,7 @@ const sources = computed(() => [
   fileSource('Demo.vue', async () => import('./Demo.vue?raw')),
   fileSource('Account.vue', async () => import('./Account.vue?raw')),
   fileSource('routes.ts', async () => import('../../routes.ts?raw')),
-  fileSource('router.ts', async () => import('@playground/kit/router.ts?raw')),
+  fileSource('router.ts', async () => import('@showcase/kit/router.ts?raw')),
   ...catalogSources('lazy', locale.value),
   ...catalogSources('account', locale.value),
 ]);

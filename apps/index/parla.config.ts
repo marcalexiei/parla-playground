@@ -1,5 +1,5 @@
 import { defineConfig } from '@parlajs/compiler';
-import { catalog, locales } from '@playground/kit/parla-config.ts';
+import { catalog, locales } from '@showcase/kit/parla-config.ts';
 
 /** Only what the hero shows, on core alone. */
 export default defineConfig({

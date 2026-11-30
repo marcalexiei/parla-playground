@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { countFallback } from '@playground/kit/lab.ts';
+  import { countFallback } from '@showcase/kit/lab.ts';
   import { onMount } from 'svelte';
   import type { Snippet } from 'svelte';
 

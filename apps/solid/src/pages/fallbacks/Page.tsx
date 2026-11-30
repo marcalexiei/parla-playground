@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { FALLBACKS_BUILD } from '@playground/kit/catalogs.ts';
-import { catalogSources, fileSource, textSource } from '@playground/kit/sources.ts';
+import { FALLBACKS_BUILD } from '@showcase/kit/catalogs.ts';
+import { catalogSources, fileSource, textSource } from '@showcase/kit/sources.ts';
 import type { Element } from 'solid-js';
 
 import { shell } from '../../parla/namespaces/shell.js';

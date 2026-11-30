@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
-import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import { computed } from 'vue';
 
 import { typesSource } from '../../code/sources.ts';

@@ -1,6 +1,6 @@
 import { createParla, matchLocale } from '@parlajs/vue';
-import { preferredLocales } from '@playground/kit/locale.ts';
-import { relative } from '@playground/kit/relative.ts';
+import { preferredLocales } from '@showcase/kit/locale.ts';
+import { relative } from '@showcase/kit/relative.ts';
 import { h } from 'vue';
 
 import { catalog } from './parla/catalog.js';

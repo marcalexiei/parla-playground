@@ -1,6 +1,6 @@
 <script module lang="ts">
   import type { Rich as Parts } from '@parlajs/svelte';
-  import { Rich } from '@playground/ui/svelte';
+  import { Rich } from '@showcase/ui/svelte';
 
   export { br, code, strong };
 </script>

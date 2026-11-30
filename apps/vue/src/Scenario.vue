@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Source } from '@playground/kit/sources.ts';
-import { Rich } from '@playground/ui/vue';
+import type { Source } from '@showcase/kit/sources.ts';
+import { Rich } from '@showcase/ui/vue';
 import type { VNodeChild } from 'vue';
 
 import CodePanel from './code/CodePanel.vue';

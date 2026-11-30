@@ -1,6 +1,6 @@
 import { useParla } from '@parlajs/react';
-import { common } from '@playground/ui/namespaces/common.js';
-import { Pagination } from '@playground/ui/react';
+import { common } from '@showcase/ui/namespaces/common.js';
+import { Pagination } from '@showcase/ui/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 

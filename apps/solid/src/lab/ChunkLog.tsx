@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { clearChunks, lab } from '@playground/kit/lab.ts';
-import { milliseconds } from '@playground/kit/locale.ts';
+import { clearChunks, lab } from '@showcase/kit/lab.ts';
+import { milliseconds } from '@showcase/kit/locale.ts';
 import { For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 

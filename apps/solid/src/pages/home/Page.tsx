@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/solid';
-import { adapters } from '@playground/kit/adapters.ts';
-import { pageHref } from '@playground/kit/pages.ts';
-import type { PageId } from '@playground/kit/pages.ts';
+import { adapters } from '@showcase/kit/adapters.ts';
+import { pageHref } from '@showcase/kit/pages.ts';
+import type { PageId } from '@showcase/kit/pages.ts';
 import { createMemo, For } from 'solid-js';
 import type { Element } from 'solid-js';
 

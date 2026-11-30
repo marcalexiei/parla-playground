@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/react';
-import { DELAYS, lab, updateLab } from '@playground/kit/lab.ts';
-import { localeName, milliseconds } from '@playground/kit/locale.ts';
+import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+import { localeName, milliseconds } from '@showcase/kit/locale.ts';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 

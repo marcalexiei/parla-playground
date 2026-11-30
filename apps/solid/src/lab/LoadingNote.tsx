@@ -1,4 +1,4 @@
-import { countFallback } from '@playground/kit/lab.ts';
+import { countFallback } from '@showcase/kit/lab.ts';
 import { onSettled } from 'solid-js';
 import type { Element } from 'solid-js';
 

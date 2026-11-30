@@ -1,6 +1,6 @@
 import { createParla, matchLocale } from '@parlajs/svelte';
-import { preferredLocales } from '@playground/kit/locale.ts';
-import { relative } from '@playground/kit/relative.ts';
+import { preferredLocales } from '@showcase/kit/locale.ts';
+import { relative } from '@showcase/kit/relative.ts';
 
 import { br, code, strong } from './markup.svelte';
 import { catalog } from './parla/catalog.js';

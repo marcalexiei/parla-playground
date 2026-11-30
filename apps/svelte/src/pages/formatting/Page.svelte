@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
-  import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+  import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 
   import { shell } from '../../parla/namespaces/shell.js';
   import Scenario from '../../Scenario.svelte';
@@ -13,7 +13,7 @@
   const sources = $derived([
     fileSource('Demo.svelte', async () => import('./Demo.svelte?raw')),
     fileSource('parla.ts', async () => import('../../parla.ts?raw')),
-    fileSource('relative.ts', async () => import('@playground/kit/relative.ts?raw')),
+    fileSource('relative.ts', async () => import('@showcase/kit/relative.ts?raw')),
     ...catalogSources('formatting', locales.locale),
   ]);
 </script>

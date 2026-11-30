@@ -1,6 +1,6 @@
 import { createParla, direction } from '@parlajs/core';
 import type { Locale, Translations } from '@parlajs/core';
-import { localeName } from '@playground/kit/locale.ts';
+import { localeName } from '@showcase/kit/locale.ts';
 
 import { startFrameworks } from './frameworks.ts';
 import { catalog } from './parla/catalog.js';

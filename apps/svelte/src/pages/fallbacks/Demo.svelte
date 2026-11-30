@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
-  import { sourceOf } from '@playground/kit/catalogs.ts';
-  import { localeName } from '@playground/kit/locale.ts';
+  import { sourceOf } from '@showcase/kit/catalogs.ts';
+  import { localeName } from '@showcase/kit/locale.ts';
 
   import { catalog } from '../../parla/catalog.js';
   import { fallbacks } from '../../parla/namespaces/fallbacks.js';

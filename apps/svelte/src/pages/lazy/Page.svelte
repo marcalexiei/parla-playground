@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
-  import { catalogSources, fileSource } from '@playground/kit/sources.ts';
+  import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 
   import { shell } from '../../parla/namespaces/shell.js';
   import Scenario from '../../Scenario.svelte';
@@ -14,7 +14,7 @@
     fileSource('Demo.svelte', async () => import('./Demo.svelte?raw')),
     fileSource('Account.svelte', async () => import('./Account.svelte?raw')),
     fileSource('routes.ts', async () => import('../../routes.ts?raw')),
-    fileSource('router.ts', async () => import('@playground/kit/router.ts?raw')),
+    fileSource('router.ts', async () => import('@showcase/kit/router.ts?raw')),
     ...catalogSources('lazy', locales.locale),
     ...catalogSources('account', locales.locale),
   ]);

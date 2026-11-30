@@ -1,3 +1,3 @@
-import { parlaConfig } from '@playground/kit/parla-config.ts';
+import { parlaConfig } from '@showcase/kit/parla-config.ts';
 
 export default parlaConfig('@parlajs/react');

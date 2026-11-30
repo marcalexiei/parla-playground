@@ -1,5 +1,5 @@
 import { useParla } from '@parlajs/react';
-import type { Source } from '@playground/kit/sources.ts';
+import type { Source } from '@showcase/kit/sources.ts';
 import { useEffect, useEffectEvent, useState } from 'react';
 import type { ReactNode } from 'react';
 

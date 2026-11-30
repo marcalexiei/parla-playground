@@ -1,8 +1,8 @@
 import { ParlaProvider } from '@parlajs/react';
-import { startFlash } from '@playground/kit/flash.ts';
-import { withCause } from '@playground/kit/lab.ts';
-import { startLocaleSync } from '@playground/kit/locale.ts';
-import { common } from '@playground/ui/namespaces/common.js';
+import { startFlash } from '@showcase/kit/flash.ts';
+import { withCause } from '@showcase/kit/lab.ts';
+import { startLocaleSync } from '@showcase/kit/locale.ts';
+import { common } from '@showcase/ui/namespaces/common.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -11,7 +11,7 @@ import { parla } from './parla.js';
 import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.js';
 
-import '@playground/kit/styles.css';
+import '@showcase/kit/styles.css';
 
 const root = document.querySelector('#root');
 if (!root) {

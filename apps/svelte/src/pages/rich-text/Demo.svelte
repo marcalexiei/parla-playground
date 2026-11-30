@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
   import type { Rich as Parts } from '@parlajs/svelte';
-  import { Rich } from '@playground/ui/svelte';
+  import { Rich } from '@showcase/ui/svelte';
 
   import { richText } from '../../parla/namespaces/richText.js';
 

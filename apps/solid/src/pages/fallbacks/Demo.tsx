@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
-import { sourceOf } from '@playground/kit/catalogs.ts';
-import { localeName } from '@playground/kit/locale.ts';
+import { sourceOf } from '@showcase/kit/catalogs.ts';
+import { localeName } from '@showcase/kit/locale.ts';
 import { createMemo, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 

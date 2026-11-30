@@ -229,7 +229,7 @@ importers:
       '@parlajs/core':
         specifier: file:../../vendor/parla/parlajs-core-0.0.0.tgz
         version: file:vendor/parla/parlajs-core-0.0.0.tgz
-      '@playground/kit':
+      '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
     devDependencies:
@@ -248,10 +248,10 @@ importers:
       '@parlajs/react':
         specifier: file:../../vendor/parla/parlajs-react-0.0.0.tgz
         version: file:vendor/parla/parlajs-react-0.0.0.tgz(react@19.3.1)
-      '@playground/kit':
+      '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
-      '@playground/ui':
+      '@showcase/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -285,10 +285,10 @@ importers:
       '@parlajs/solid':
         specifier: file:../../vendor/parla/parlajs-solid-0.0.0.tgz
         version: file:vendor/parla/parlajs-solid-0.0.0.tgz(solid-js@2.0.4)
-      '@playground/kit':
+      '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
-      '@playground/ui':
+      '@showcase/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@solidjs/web':
@@ -316,10 +316,10 @@ importers:
       '@parlajs/svelte':
         specifier: file:../../vendor/parla/parlajs-svelte-0.0.0.tgz
         version: file:vendor/parla/parlajs-svelte-0.0.0.tgz(svelte@5.59.2)
-      '@playground/kit':
+      '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
-      '@playground/ui':
+      '@showcase/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       svelte:
@@ -347,10 +347,10 @@ importers:
       '@parlajs/vue':
         specifier: file:../../vendor/parla/parlajs-vue-0.0.0.tgz
         version: file:vendor/parla/parlajs-vue-0.0.0.tgz(vue@3.5.46(typescript@6.0.3))
-      '@playground/kit':
+      '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
-      '@playground/ui':
+      '@showcase/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       vue:

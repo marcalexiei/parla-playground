@@ -1,8 +1,8 @@
 import { parla } from '@parlajs/compiler/vite';
-import { adapters, INDEX_PORT } from '@playground/kit/adapters.ts';
-import type { AdapterId } from '@playground/kit/adapters.ts';
-import { pageHref, pageIds } from '@playground/kit/pages.ts';
-import { publicDir } from '@playground/kit/vite.ts';
+import { adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
+import type { AdapterId } from '@showcase/kit/adapters.ts';
+import { pageHref, pageIds } from '@showcase/kit/pages.ts';
+import { publicDir } from '@showcase/kit/vite.ts';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
@@ -27,7 +27,7 @@ function adapterLinks(): Plugin {
       .map((page) => `<li><a href="${href('react')}${pageHref(page)}">${shell.nav[page]}</a></li>`)
       .join('');
   return {
-    name: 'playground:adapter-links',
+    name: 'showcase:adapter-links',
     configResolved({ command }): void {
       dev = command === 'serve';
     },

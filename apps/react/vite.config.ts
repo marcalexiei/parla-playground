@@ -1,4 +1,4 @@
-import { appConfig } from '@playground/kit/vite.ts';
+import { appConfig } from '@showcase/kit/vite.ts';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
