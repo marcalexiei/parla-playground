@@ -8,7 +8,7 @@ import { select } from '../../parla/namespaces/select.js';
 import Choice from './Choice.vue';
 
 const METHODS = ['card', 'transfer', 'cash', 'voucher'] as const;
-const ROLES = ['admin', 'member', 'guest'] as const;
+const ROLES = ['admin', 'member', 'other'] as const;
 
 type Method = (typeof METHODS)[number];
 

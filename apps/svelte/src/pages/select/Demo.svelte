@@ -7,7 +7,7 @@
   import Choice from './Choice.svelte';
 
   const METHODS = ['card', 'transfer', 'cash', 'voucher'] as const;
-  const ROLES = ['admin', 'member', 'guest'] as const;
+  const ROLES = ['admin', 'member', 'other'] as const;
 
   type Method = (typeof METHODS)[number];
 

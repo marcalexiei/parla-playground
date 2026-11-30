@@ -1291,9 +1291,9 @@ packages:
     os: [win32]
 
   '@parlajs/compiler@file:vendor/parla/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-92eh5WsIR63LhcfMBmsl3IS8k2xFc5xgTG+O+tELiF/Fc/T9g7iXpDlvbckc86ejGQMpJDjffG+6f43NwLtKKQ==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
+    resolution: {integrity: sha512-vMTjcT/iO4smizaw6LOk9xHTYHjCAMr4iA4W7DtJKZ+/QcN7KQMRZtntsOQu2Xa3jiJk1QgwvWihMF2WN/tKjw==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
     hasBin: true
     peerDependencies:
       vite: '>=6'
@@ -1302,52 +1302,52 @@ packages:
         optional: true
 
   '@parlajs/core@file:vendor/parla/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-fWs0y4qW5tb2jkmoea5PgEhrdh+V/SlNU6KH06S0Lmkp6xilosSnvo8jJaDI5Ix5mvL+gzkn4TWibiTKYMGGGA==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
+    resolution: {integrity: sha512-i1b6gMHTf34OkvFWZ+6/YKTf3znytOUvRCSC36o8b3blHjKXDE2xIHDkS2u2OKrHbTfQlKIeCdnjCEDUtKtKRg==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
 
   '@parlajs/format-icu@file:vendor/parla/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-ghGwVE/2PkFn5L0umJ5y/WAVpu9shDNHp/CPoDowt3ILPs5WFesZs9kOJvgUO2vqSP3cd7+DEzMi+1/WN7Bemw==, tarball: file:vendor/parla/parlajs-format-icu-0.0.0.tgz}
+    resolution: {integrity: sha512-O7mAOJfqLjda1FFF4CwyD8S/anu7nXkKGKOcEQzOfozkh1Rmz7DsFWfZFL3cDiucv4LRzuIJqzt0FAnrdFa5Lg==, tarball: file:vendor/parla/parlajs-format-icu-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
 
   '@parlajs/format-mf2@file:vendor/parla/parlajs-format-mf2-0.0.0.tgz':
-    resolution: {integrity: sha512-LgvlDOeb/krndHa3pE9WqWVTiG5kYQp7BqhNDH5aiXfr2fpxyAC5dmp9mxlmoZL87XDva8D7Qt9u4lTGK6ekJg==, tarball: file:vendor/parla/parlajs-format-mf2-0.0.0.tgz}
+    resolution: {integrity: sha512-Xo0pRXXRGu+7AJeb42JcMYXMucCcSH5cbXYG9+x7gJ9SNkfyIu0jxqgGRgf/ixD53ih4Nc7aMYOnVpOw+ZxFzA==, tarball: file:vendor/parla/parlajs-format-mf2-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
 
   '@parlajs/react@file:vendor/parla/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-gGAyGjv+Y1nK7tY4sb5UveS9I2RP7PBSvvf3vi/3oy4cXmLGB8ORrpYrsVQjyOSHCiAuONyfEXA2djNvMt0AUg==, tarball: file:vendor/parla/parlajs-react-0.0.0.tgz}
+    resolution: {integrity: sha512-DuXy1LNI5oXp+BT6CkJ9bcJcftHlndVvllvemHQpteA1iAaDpwP4JdzUY2lmZOExIST6nEOE5JUvYtVjyfXYww==, tarball: file:vendor/parla/parlajs-react-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       react: '>=19'
 
   '@parlajs/solid@file:vendor/parla/parlajs-solid-0.0.0.tgz':
-    resolution: {integrity: sha512-qkguNPFlEzNto2XCY4ClSssg1f/ox7MpGuAl43OP6fAvkCILd0Bvj1lTG0rbUdM8FV1NmJl+VxHMYnDWSsbx7w==, tarball: file:vendor/parla/parlajs-solid-0.0.0.tgz}
+    resolution: {integrity: sha512-jwqrybzraSAoon9U3HCafeP0EjDflJqRJ2hdZ5GUtZNgs+ITUSZqZ0as2QqUxj5YME6343dvnAE3ZWIKsJriFg==, tarball: file:vendor/parla/parlajs-solid-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       solid-js: '>=2'
 
   '@parlajs/svelte@file:vendor/parla/parlajs-svelte-0.0.0.tgz':
-    resolution: {integrity: sha512-s+27BRsIgwUd4DepSXPLs1o6TqWklUE9Pn0ZZJ+0g8//O/ht0TUPgYeZItGJIf4zbokvo/mPOQpEVe5lCgHuRA==, tarball: file:vendor/parla/parlajs-svelte-0.0.0.tgz}
+    resolution: {integrity: sha512-AlBuxpbRwXreUJ1TGYvCeM9fmqfCAXULyCdarWJfmKvyB4UTy9OEeUDqDvGInGBcFwkgtTmVAN002bFZrKZzIg==, tarball: file:vendor/parla/parlajs-svelte-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       svelte: '>=5.36'
 
   '@parlajs/vue@file:vendor/parla/parlajs-vue-0.0.0.tgz':
-    resolution: {integrity: sha512-U37/LNDxMUWGOQfL8d4rX6RRSbAyq1WUllhBqVzeuJWf5gWVqVsh2639OQwlsQ+LYeeBUi6aFk5wFYC/wzN1WQ==, tarball: file:vendor/parla/parlajs-vue-0.0.0.tgz}
+    resolution: {integrity: sha512-AUDySRKzWwmNsS/TD1+NNDVsd22AP2Ah0b5acKgxX1Efd1dxgAIPCHvmKBYo26Z/3JSTb5ddq1ZvVGD0QYvNhw==, tarball: file:vendor/parla/parlajs-vue-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       vue: '>=3.5'
 
   '@parlajs/x18n-plugin@file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz':
-    resolution: {integrity: sha512-37ld9z4JmBTy7wnZWCSvfRa2YT1eP12C2WA3Hm+rYE2WoNhcS0B9HpUG5mtYea5DNlYpUooJxjbMitb7ezpkWg==, tarball: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz}
+    resolution: {integrity: sha512-BRbviStSxZM9uHL4mHfjt5pBY9Ee9bmPbmy0pcBD6ycFbUOHd5t+Z6BVQO0w19iKJhifbPLYwvbehpqumlJk3A==, tarball: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz}
     version: 0.0.0
-    engines: {node: ^24 || >=26}
+    engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       '@x18n/core': ^0.1.14
 

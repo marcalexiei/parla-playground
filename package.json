@@ -1,6 +1,7 @@
 {
   "name": "parla-playground",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @playground/ui build && pnpm --parallel --filter './apps/*' dev",
