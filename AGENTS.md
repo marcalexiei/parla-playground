@@ -24,7 +24,8 @@ Rules for agents in the [Parla](https://github.com/marcalexiei/parla) playground
 | `oxlint.config.ts`              | oxlint, type-aware: lint after `parla build`                     |
 | `.github/workflows`             | `pages.yml` builds and deploys to GitHub Pages                   |
 
-- **Parla comes from `vendor/parla/*.tgz`**, via `pnpm-workspace.yaml` overrides.
+- **Parla comes from `vendor/parla/*.tgz`**, packed from its `main`, via `pnpm-workspace.yaml` overrides.
+- **A new adapter needs an entry in `packages/kit/src/adapters.ts` and its app in `apps/`.**
 - **Components get `t` from `useParla([ns])` or a `{ t }: { t: Translations<typeof ns> }` parameter**,
   each `ns` imported from a `namespaces/<ns>.js` module: x18n reads nothing else.
 - **All apps behave the same**: change a page in all four, sharing what needs no framework in `packages/kit`.
