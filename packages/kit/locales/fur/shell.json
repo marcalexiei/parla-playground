@@ -43,8 +43,8 @@
       "intro": "Il todesc al è parziâl, il sapadin al à dome pocjis tescj siei e al furlan i mancjin cualchi clâf. Parla al jemple ogni clâf che e mancje tal build, come che e dîs la sô configurazion: il sapadin prin dal todesc e po dal inglês, il furlan dal talian. Nuie al reste vueit e nuie al da erôr."
     },
     "components": {
-      "title": "Un hook par component",
-      "intro": "Ogni component al clame <code>useParla</code> pal namespace che al lei. Il loader de rote ju à cjariâts ducj i doi in paralêl, duncje nissun dai doi al spiete."
+      "title": "I components",
+      "intro": "Ogni component al clame <code>useParla</code> pal namespace che al lei. Il loader de rote ju à cjariâts ducj i doi in paralêl, duncje nissun dai doi al spiete. Si pues ancje passâ <code>t</code> come prop."
     },
     "sharedPackage": {
       "title": "Un namespace di un pachet condividût",

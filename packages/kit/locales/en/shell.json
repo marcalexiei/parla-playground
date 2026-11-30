@@ -45,8 +45,8 @@
       "intro": "German is partial, Plodarisch, Sappada’s dialect, has only a few texts of its own, and Friulian lacks a few keys. Parla fills each missing key at build time, as its config says: Plodarisch from German first, then English; Friulian from Italian. Nothing is blank and nothing throws."
     },
     "components": {
-      "title": "One hook per component",
-      "intro": "Each component calls <code>useParla</code> for the namespace it reads. The route loader loaded both in parallel, so neither waits."
+      "title": "Components",
+      "intro": "Each component calls <code>useParla</code> for the namespace it reads. The route loader loaded both in parallel, so neither waits. Passing <code>t</code> as a prop works too."
     },
     "sharedPackage": {
       "title": "A namespace from a shared package",
