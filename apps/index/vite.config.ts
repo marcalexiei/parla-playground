@@ -10,30 +10,21 @@ import shell from '../../packages/kit/locales/en/shell.json' with { type: 'json'
 
 const ids = Object.keys(adapters) as Array<AdapterId>;
 
-/** Fills the page with the adapters: folders beside it once built, each on its own server in dev. */
+/** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
   let dev = false;
   const href = (id: AdapterId): string =>
     dev ? `http://localhost:${adapters[id].port}/` : `./${id}/`;
-  const links = (): string =>
+  const radios = (): string =>
     ids
       .map(
         (id) =>
-          `<li><a href="${href(id)}"><strong>${adapters[id].name}</strong><span>${adapters[id].status}</span></a></li>`,
+          `<label><input type="radio" name="framework" value="${href(id)}"${id === 'react' ? ' checked' : ''} />${adapters[id].name}</label>`,
       )
       .join('');
-  // Each app's own link opens its overview.
-  const rows = (): string =>
+  const links = (): string =>
     pageIds
-      .filter((page) => page !== 'home')
-      .map((page) => {
-        const title = shell.nav[page];
-        const cells = ids.map(
-          (id) =>
-            `<td><a href="${href(id)}${pageHref(page)}" aria-label="${title} in ${adapters[id].name}">${adapters[id].name}</a></td>`,
-        );
-        return `<tr><th scope="row">${title}</th>${cells.join('')}</tr>`;
-      })
+      .map((page) => `<li><a href="${href('react')}${pageHref(page)}">${shell.nav[page]}</a></li>`)
       .join('');
   return {
     name: 'playground:adapter-links',
@@ -42,8 +33,8 @@ function adapterLinks(): Plugin {
     },
     transformIndexHtml: (html) =>
       html
-        .replace('<!-- adapters -->', links)
-        .replace('<!-- pages -->', rows)
+        .replace('<!-- adapters -->', radios)
+        .replace('<!-- pages -->', links)
         .replace('%REACT_APP%', () => href('react')),
   };
 }

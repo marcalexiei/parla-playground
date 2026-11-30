@@ -2,6 +2,7 @@ import { createParla, direction } from '@parlajs/core';
 import type { Locale, Translations } from '@parlajs/core';
 import { localeName } from '@playground/kit/locale.ts';
 
+import { startFrameworks } from './frameworks.ts';
 import { catalog } from './parla/catalog.js';
 import { checkout } from './parla/namespaces/checkout.js';
 import { pluralsIcu } from './parla/namespaces/pluralsIcu.js';
@@ -60,6 +61,9 @@ interface Bubble {
   readonly name: HTMLElement;
   readonly forms: HTMLElement;
 }
+
+// Before the `await` below, which `pageshow` does not wait for.
+startFrameworks();
 
 const parla = createParla({ catalog });
 const bubbles = await Promise.all(
