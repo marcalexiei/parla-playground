@@ -59,7 +59,6 @@
   },
   "lab": {
     "delay": "تأخير الأجزاء",
-    "off": "بلا",
     "showing": "اللغة: {locale}",
     "switching": "جارٍ تحميل {locale}. تبقى الصفحة باللغة {current} حتى تجهز كل الأجزاء.",
     "chunks": "{count, plural, zero {لا أجزاء} one {جزء واحد} two {جزآن} few {# أجزاء} many {# جزءًا} other {# جزء}}",

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
   import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-  import { localeName, milliseconds } from '@showcase/kit/locale.ts';
+  import { localeName, seconds } from '@showcase/kit/locale.ts';
 
   import { fromStore } from '../fromStore.ts';
   import { shell } from '../parla/namespaces/shell.js';
@@ -32,9 +32,9 @@
   <div class="lab-controls">
     <label>
       {t.shell.lab.delay()}
-      <select bind:value={() => delay, (ms) => updateLab({ delay: ms })}>
-        {#each DELAYS as ms (ms)}
-          <option value={ms}>{ms === 0 ? t.shell.lab.off() : milliseconds(locale, ms)}</option>
+      <select bind:value={() => delay, (value) => updateLab({ delay: value })}>
+        {#each DELAYS as value (value)}
+          <option {value}>{seconds(locale, value)}</option>
         {/each}
       </select>
     </label>

@@ -15,7 +15,7 @@ interface Chunk {
 
 export interface LabState {
   readonly chunks: ReadonlyArray<Chunk>;
-  /** Added before every chunk fetch, to make loading visible. */
+  /** Seconds added before every chunk fetch, to make loading visible. */
   readonly delay: number;
   readonly highlight: boolean;
   /** The locale `switchLocale` is loading, if any. */
@@ -24,7 +24,7 @@ export interface LabState {
   readonly fallbacksWhileSwitching: number;
 }
 
-export const DELAYS = [0, 300, 1000, 3000];
+export const DELAYS = [0, 1, 2, 3];
 
 export const lab = createStore<LabState>({
   chunks: [],
@@ -99,7 +99,7 @@ globalThis.__parlaChunk = async <Module>(
   try {
     const { delay } = lab.get();
     if (delay > 0) {
-      await sleep(delay);
+      await sleep(delay * 1000);
     }
     const mod = await load();
     finish(false);

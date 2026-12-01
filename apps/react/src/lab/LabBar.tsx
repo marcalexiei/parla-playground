@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/react';
 import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-import { localeName, milliseconds } from '@showcase/kit/locale.ts';
+import { localeName, seconds } from '@showcase/kit/locale.ts';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -43,9 +43,9 @@ export function LabBar(): ReactNode {
             onChange={(event) => {
               updateLab({ delay: Number(event.target.value) });
             }}>
-            {DELAYS.map((ms) => (
-              <option key={ms} value={ms}>
-                {ms === 0 ? t.shell.lab.off() : milliseconds(locale, ms)}
+            {DELAYS.map((value) => (
+              <option key={value} value={value}>
+                {seconds(locale, value)}
               </option>
             ))}
           </select>

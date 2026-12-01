@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
 import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-import { localeName, milliseconds } from '@showcase/kit/locale.ts';
+import { localeName, seconds } from '@showcase/kit/locale.ts';
 import { computed, ref } from 'vue';
 
 import { fromStore } from '../fromStore.ts';
@@ -15,8 +15,8 @@ const open = ref(false);
 const loading = computed(() => state.value.chunks.some((chunk) => chunk.ms === undefined));
 const delay = computed({
   get: () => state.value.delay,
-  set: (ms) => {
-    updateLab({ delay: ms });
+  set: (value) => {
+    updateLab({ delay: value });
   },
 });
 const highlight = computed({
@@ -46,8 +46,8 @@ const { t } = await useParla([shell]);
       <label>
         {{ t.shell.lab.delay() }}
         <select v-model="delay">
-          <option v-for="ms in DELAYS" :key="ms" :value="ms">
-            {{ ms === 0 ? t.shell.lab.off() : milliseconds(locale, ms) }}
+          <option v-for="value in DELAYS" :key="value" :value="value">
+            {{ seconds(locale, value) }}
           </option>
         </select>
       </label>

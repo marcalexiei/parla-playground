@@ -31,7 +31,6 @@
   },
   "lab": {
     "delay": "Chunk-Verzögerung",
-    "off": "Keine",
     "showing": "Sprache: {locale}",
     "switching": "{locale} wird geladen. Die Seite bleibt auf {current}, bis jeder Chunk bereit ist.",
     "chunks": "{count, plural, =0 {Keine Chunks} one {# Chunk} other {# Chunks}}",

@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
 import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-import { localeName, milliseconds } from '@showcase/kit/locale.ts';
+import { localeName, seconds } from '@showcase/kit/locale.ts';
 import { createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 
@@ -39,9 +39,9 @@ export function LabBar(): Element {
               updateLab({ delay: Number(event.currentTarget.value) });
             }}>
             <For each={DELAYS}>
-              {(ms) => (
-                <option value={ms} selected={ms === state().delay}>
-                  {ms === 0 ? t().shell.lab.off() : milliseconds(locale(), ms)}
+              {(value) => (
+                <option value={value} selected={value === state().delay}>
+                  {seconds(locale(), value)}
                 </option>
               )}
             </For>

@@ -34,6 +34,9 @@ export function localeName(locale: string, inLocale: string = locale): string {
 export const milliseconds = (locale: string, ms: number): string =>
   new Intl.NumberFormat(locale, { style: 'unit', unit: 'millisecond' }).format(ms);
 
+export const seconds = (locale: string, value: number): string =>
+  new Intl.NumberFormat(locale, { style: 'unit', unit: 'second' }).format(value);
+
 /** The saved locale, if any, then the browser's. */
 export function preferredLocales(): ReadonlyArray<string> {
   try {
