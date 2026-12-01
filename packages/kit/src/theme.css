@@ -1,4 +1,4 @@
-/* The index's and the apps' one theme: the logo's blues on navy. */
+/* The apps' theme, the logo's blues on navy; the index sets its own neutrals. */
 :root {
   color-scheme: dark;
   --blue: #2563eb;

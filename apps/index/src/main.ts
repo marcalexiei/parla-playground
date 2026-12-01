@@ -11,7 +11,8 @@ type Messages = Translations<typeof checkout | typeof pluralsIcu>;
 
 interface Example {
   readonly label: string;
-  readonly call: string;
+  readonly namespace: string;
+  readonly message: string;
   readonly param: string;
   readonly text: (t: Messages, value: number) => string;
   /** The plural forms each bubble lists; unset for a message without any. */
@@ -21,21 +22,24 @@ interface Example {
 const examples: ReadonlyArray<Example> = [
   {
     label: 'Cart',
-    call: 't.checkout.items',
+    namespace: 'checkout',
+    message: 'items',
     param: 'count',
     text: (t, count) => t.checkout.items({ count }),
     plural: 'cardinal',
   },
   {
     label: 'Place',
-    call: 't.pluralsIcu.place',
+    namespace: 'pluralsIcu',
+    message: 'place',
     param: 'place',
     text: (t, place) => t.pluralsIcu.place({ place }),
     plural: 'ordinal',
   },
   {
     label: 'Total',
-    call: 't.checkout.total',
+    namespace: 'checkout',
+    message: 'total',
     param: 'amount',
     text: (t, amount) => t.checkout.total({ amount }),
   },
@@ -51,8 +55,8 @@ function element(id: string): HTMLElement {
   return found;
 }
 
-const create = (tag: string, className: string): HTMLElement =>
-  Object.assign(document.createElement(tag), { className });
+const create = (tag: string, className: string, textContent = ''): HTMLElement =>
+  Object.assign(document.createElement(tag), { className, textContent });
 
 interface Bubble {
   readonly locale: Locale;
@@ -95,6 +99,20 @@ const input = element('value') as HTMLInputElement;
 const code = element('code');
 let [example] = examples;
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+function showText(target: HTMLElement, text: string): void {
+  const { textContent: shown } = target;
+  if (shown === text) {
+    return;
+  }
+  target.textContent = text;
+  // A drag would restart the fade at every step, and the text would stay dim.
+  if (shown && !calm.matches && target.getAnimations().length === 0) {
+    target.animate({ opacity: [0.35, 1], translate: ['0 0.2rem', '0 0'] }, 200);
+  }
+}
+
 function showForms({ locale, forms }: Bubble, value: number): void {
   const type = example.plural;
   let names: ReadonlyArray<string> = [];
@@ -120,15 +138,24 @@ function showForms({ locale, forms }: Bubble, value: number): void {
 }
 
 function render(): void {
-  const { call, param, text } = example;
+  const { namespace, message, param, text } = example;
   const value = input.valueAsNumber;
-  const shown = document.createElement('b');
-  shown.textContent = String(value);
-  code.replaceChildren(`${call}({ ${param}: `, shown, ' })');
+  code.replaceChildren(
+    create('span', 'keyword', 'const'),
+    ' t = ',
+    create('span', 'keyword', 'await'),
+    ' parla.',
+    create('span', 'call', 'load'),
+    `([${namespace}]);\nt.${namespace}.`,
+    create('span', 'call', message),
+    `({ ${param}: `,
+    create('span', 'number', String(value)),
+    ' })',
+  );
   const texts = new Map<string, string>(bubbles.map(({ locale, t }) => [locale, text(t, value)]));
   for (const bubble of bubbles) {
     const { locale } = bubble;
-    bubble.text.textContent = texts.get(locale) ?? '';
+    showText(bubble.text, texts.get(locale) ?? '');
     const [fallback = ''] = catalog.fallbacks?.[locale] ?? [];
     const borrowed = texts.get(fallback) === texts.get(locale);
     bubble.name.textContent =
@@ -165,7 +192,7 @@ element('more').addEventListener('click', () => {
 render();
 
 // A short count on arrival shows that the bubbles answer to the value; it ends by itself.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!calm.matches) {
   const steps = [0, 1, 2, 3];
   const play = setInterval(() => {
     const next = steps.shift();
