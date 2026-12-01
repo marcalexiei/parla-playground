@@ -106,7 +106,7 @@ button[aria-selected='true'] {
   background: var(--framework);
   color: var(--paper);
 }
-.header :is(.index-link, .brand-tagline) {
+.header .brand-tagline {
   color: var(--ink);
 }
 .brand {
@@ -141,8 +141,65 @@ button[aria-selected='true'] {
   color: var(--muted);
   font-size: 14px;
 }
-.index-link {
+.adapters {
   margin-inline-end: auto;
+}
+.adapters button::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+/* Anchored to its button; without anchors, `inset: auto` leaves it below. */
+.adapters [popover] {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-inline;
+  inset: auto;
+  min-width: 176px;
+  margin: 6px 0 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  list-style: none;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 8px 24px #0008;
+}
+.adapters a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+.adapters a::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: var(--framework);
+  mask: var(--icon) center / contain no-repeat;
+}
+.adapters a:hover {
+  background: color-mix(in srgb, var(--framework) 25%, var(--surface));
+}
+.adapters a[aria-current='true'] {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--framework) 25%, var(--surface));
+}
+.adapters li:last-child {
+  margin-block-start: 6px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--line);
+}
+/* The index has no framework: the logo stands for it. */
+.adapters a:not([data-framework])::before {
+  background: url('/favicon.svg') center / contain no-repeat;
+  mask: none;
 }
 .locale-switcher {
   display: flex;

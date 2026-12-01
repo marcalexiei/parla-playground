@@ -1,6 +1,6 @@
 import { icons } from '@iconify-json/lucide';
 import { parla } from '@parlajs/compiler/vite';
-import { adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
+import { adapterIds, adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
 import type { AdapterId } from '@showcase/kit/adapters.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import { publicDir } from '@showcase/kit/vite.ts';
@@ -14,15 +14,13 @@ import { cards } from './src/cards.ts';
 const icon = (name: string): string =>
   `<svg viewBox="0 0 24 24" aria-hidden="true">${icons.icons[name].body}</svg>`;
 
-const ids = Object.keys(adapters) as Array<AdapterId>;
-
 /** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
   let dev = false;
   const href = (id: AdapterId): string =>
     dev ? `http://localhost:${adapters[id].port}/` : `./${id}/`;
   const radios = (): string =>
-    ids
+    adapterIds
       .map(
         (id) =>
           `<label data-framework="${id}"><input type="radio" name="framework" value="${href(id)}"${id === 'react' ? ' checked' : ''} />${adapters[id].name}</label>`,

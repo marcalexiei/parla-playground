@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/react';
-import { adapters } from '@showcase/kit/adapters.ts';
+import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -60,9 +60,26 @@ export function App(): ReactNode {
             <span className="brand-tagline">{t.common.app.tagline()}</span>
           </span>
         </a>
-        <a className="index-link" href={indexHref}>
-          {t.shell.adapters()}
-        </a>
+        <div className="adapters">
+          <button type="button" popoverTarget="adapters">
+            {t.shell.adapters()}
+          </button>
+          <ul id="adapters" popover="auto">
+            {adapterIds.map((adapter) => (
+              <li key={adapter}>
+                <a
+                  href={adapterHref(adapter, id)}
+                  data-framework={adapter}
+                  aria-current={adapter === 'react'}>
+                  {adapters[adapter].name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={indexHref}>{t.shell.index()}</a>
+            </li>
+          </ul>
+        </div>
         <LocaleSwitcher
           pending={switching}
           onSelect={(locale) => {

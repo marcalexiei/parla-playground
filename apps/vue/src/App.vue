@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
-import { adapters } from '@showcase/kit/adapters.ts';
+import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -55,7 +55,22 @@ watchEffect(() => {
           <span class="brand-tagline">{{ t.common.app.tagline() }}</span>
         </span>
       </a>
-      <a class="index-link" :href="indexHref">{{ t.shell.adapters() }}</a>
+      <div class="adapters">
+        <button type="button" popovertarget="adapters">{{ t.shell.adapters() }}</button>
+        <ul id="adapters" popover="auto">
+          <li v-for="adapter in adapterIds" :key="adapter">
+            <a
+              :href="adapterHref(adapter, route.id)"
+              :data-framework="adapter"
+              :aria-current="adapter === 'vue'">
+              {{ adapters[adapter].name }}
+            </a>
+          </li>
+          <li>
+            <a :href="indexHref">{{ t.shell.index() }}</a>
+          </li>
+        </ul>
+      </div>
       <LocaleSwitcher
         :pending="state.switching"
         @select="(locale) => void switchLocale(parla, locale)" />
