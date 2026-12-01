@@ -240,11 +240,12 @@ label {
   font-weight: 700;
   letter-spacing: -0.02em;
   text-align: center;
-  color: var(--muted);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--framework) 25%, var(--paper));
   cursor: pointer;
 }
 label:hover {
-  color: #fff;
+  background: color-mix(in srgb, var(--framework) 40%, var(--paper));
 }
 label:has(:checked) {
   color: var(--paper);

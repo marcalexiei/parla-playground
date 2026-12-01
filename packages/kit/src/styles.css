@@ -59,9 +59,13 @@ input[type='number'] {
   min-height: 40px;
   padding: 0 12px;
   border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--framework) 55%, var(--paper));
+  background: color-mix(in srgb, var(--framework) 35%, var(--paper));
   color: var(--ink);
+}
+/* Darker than the header, which is as tinted. */
+.header button {
+  background: color-mix(in srgb, var(--framework) 12%, var(--paper));
 }
 button {
   cursor: pointer;
