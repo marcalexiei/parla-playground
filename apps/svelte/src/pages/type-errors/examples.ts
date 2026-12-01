@@ -38,7 +38,7 @@ t.select.payment({ method: 'card' });
 
 // A locale the catalog does not have.
 // @ts-expect-error Argument of type '"fr"' is not assignable to parameter of type 'keyof LocaleRegistry'.
-void parla.setLocale('fr');
+void parla.switchLocale('fr');
 
 // A `t` without the namespace a helper needs.
 const greeting = (own: Translations<typeof account>): string =>

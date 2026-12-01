@@ -15,7 +15,7 @@
   "home": {
     "title": "Messaçs cun tips, un chunk par lenghe e namespace",
     "intro": "Ogni pagjine e je un senari, cul component e il catalic che lu fasin lâ.",
-    "try": "Cambie lenghe te intestazion. Cuntun ritart sui chunk tu viodis <code>setLocale</code> cjariâ i gnûfs chunk intant che il test vieli al reste. Po dopo ce che al è cambiât si impie.",
+    "try": "Cambie lenghe te intestazion. Cuntun ritart sui chunk tu viodis <code>switchLocale</code> cjariâ i gnûfs chunk intant che il test vieli al reste. Po dopo ce che al è cambiât si impie.",
     "cards": "{count, plural, one {# senari} other {# senaris}}"
   },
   "pages": {

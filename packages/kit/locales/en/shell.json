@@ -16,7 +16,7 @@
   "home": {
     "title": "Type-safe messages, one chunk per locale and namespace",
     "intro": "Each page is one scenario, with the component and the catalog that drive it.",
-    "try": "Switch the language in the header. With a chunk delay you can watch <code>setLocale</code> load the new chunks while the old text stays. Then whatever changed lights up.",
+    "try": "Switch the language in the header. With a chunk delay you can watch <code>switchLocale</code> load the new chunks while the old text stays. Then whatever changed lights up.",
     "cards": "{count, plural, one {# scenario} other {# scenarios}}"
   },
   "pages": {

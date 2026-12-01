@@ -60,14 +60,14 @@ export function startLocaleSync(parla: Pick<Parla, 'locale' | 'subscribe'>): voi
   sync();
 }
 
-/** `setLocale`, with the target kept in the lab store while its chunks load. */
+/** `switchLocale`, with the target kept in the lab store while its chunks load. */
 export async function switchLocale(
-  parla: Pick<Parla, 'locale' | 'setLocale'>,
+  parla: Pick<Parla, 'locale' | 'switchLocale'>,
   locale: Locale,
 ): Promise<void> {
   updateLab({ switching: locale === parla.locale ? null : locale });
   try {
-    await withCause(`setLocale("${locale}")`, async () => parla.setLocale(locale));
+    await withCause(`switchLocale("${locale}")`, async () => parla.switchLocale(locale));
   } finally {
     if (lab.get().switching === locale) {
       updateLab({ switching: null });

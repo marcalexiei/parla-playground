@@ -6,7 +6,7 @@ interface Chunk {
   readonly id: number;
   readonly namespace: string;
   readonly locale: string;
-  /** What asked for it: a route, `setLocale`, or a component waiting in `useParla`. */
+  /** What asked for it: a route, `switchLocale`, or a component waiting in `useParla`. */
   readonly cause: string;
   /** Milliseconds it took; unset while it loads. */
   readonly ms?: number;
@@ -18,7 +18,7 @@ export interface LabState {
   /** Added before every chunk fetch, to make loading visible. */
   readonly delay: number;
   readonly highlight: boolean;
-  /** The locale `setLocale` is loading, if any. */
+  /** The locale `switchLocale` is loading, if any. */
   readonly switching: Locale | null;
   /** Loading fallbacks that mounted while a locale switch was loading: Parla keeps this at 0. */
   readonly fallbacksWhileSwitching: number;

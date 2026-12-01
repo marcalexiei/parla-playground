@@ -16,7 +16,7 @@
   "home": {
     "title": "Messaggi tipizzati, un chunk per lingua e namespace",
     "intro": "Ogni pagina è uno scenario, con il componente e il catalogo che lo fanno funzionare.",
-    "try": "Cambia lingua nell’intestazione. Con un ritardo sui chunk vedi <code>setLocale</code> caricare i nuovi chunk mentre resta il testo vecchio. Poi ciò che è cambiato si illumina.",
+    "try": "Cambia lingua nell’intestazione. Con un ritardo sui chunk vedi <code>switchLocale</code> caricare i nuovi chunk mentre resta il testo vecchio. Poi ciò che è cambiato si illumina.",
     "cards": "{count, plural, one {# scenario} other {# scenari}}"
   },
   "pages": {
