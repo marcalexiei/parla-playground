@@ -86,7 +86,19 @@ button[aria-selected='true'] {
   flex-direction: column;
 }
 
-/* Header and lab bar */
+/* Header and lab bar: each framework's own color */
+[data-framework='react'] {
+  --framework: #61dafb;
+}
+[data-framework='solid'] {
+  --framework: #5b94e0;
+}
+[data-framework='svelte'] {
+  --framework: #ff6a3d;
+}
+[data-framework='vue'] {
+  --framework: #42d392;
+}
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -94,8 +106,15 @@ button[aria-selected='true'] {
   align-items: center;
   justify-content: space-between;
   padding: 16px 24px;
-  background: var(--surface);
-  border-block-end: 1px solid var(--line);
+  background: color-mix(in srgb, var(--framework) 30%, var(--paper));
+  border-block-end: 3px solid var(--framework);
+}
+.header .badge {
+  background: var(--framework);
+  color: var(--paper);
+}
+.header :is(.index-link, .brand-tagline) {
+  color: var(--ink);
 }
 .brand {
   display: flex;
@@ -120,7 +139,7 @@ button[aria-selected='true'] {
   font-size: 14px;
 }
 .index-link {
-  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 .locale-switcher {
   display: flex;
