@@ -3,19 +3,17 @@ import type { Locale, Parla } from '@parlajs/core';
 
 import { lab, updateLab, withCause } from './lab.ts';
 
-// Names `Intl` lacks: Sappada's private-use tag, and Friulian, which browsers' ICU data omits.
+// Browsers' ICU data has no Friulian.
 const NAMES: Record<string, Partial<Record<string, string>>> = {
-  '*': { 'de-IT-x-sappada': 'Plodarisch', fur: 'Furlan' },
-  'de-IT-x-sappada': { en: 'englisch', it: 'bèlsch', de: 'taitsch' },
+  '*': { fur: 'Furlan' },
   en: { fur: 'Friulian' },
-  it: { 'de-IT-x-sappada': 'sappadino', fur: 'friulano' },
+  it: { fur: 'friulano' },
   de: { fur: 'Friaulisch' },
   ar: { fur: 'الفريلايان' },
   fur: {
     en: 'inglês',
     it: 'talian',
     de: 'todesc',
-    'de-IT-x-sappada': 'sapadin',
     fur: 'furlan',
     ar: 'arap',
   },

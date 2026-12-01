@@ -3,8 +3,8 @@ import { defineConfig } from '@parlajs/compiler';
 export const catalog = (file: string): string => `../../packages/kit/locales/{locale}/${file}.json`;
 
 export const locales = {
-  locales: ['en', 'it', 'de', 'de-IT-x-sappada', 'fur', 'ar'],
-  // Friulian falls back to Italian; Sappadino to its base, German.
+  locales: ['en', 'it', 'de', 'fur', 'ar'],
+  // Friulian falls back to Italian; the others to English.
   fallbacks: { fur: ['it'] },
   sourceLocale: 'en',
 };

@@ -3,9 +3,9 @@ import { defineConfig } from '@x18n/cli';
 
 export default defineConfig({
   sourceLocale: 'en',
-  locales: ['en', 'it', 'de', 'de-IT-x-sappada', 'fur', 'ar'],
+  locales: ['en', 'it', 'de', 'fur', 'ar'],
   // Parla fills a missing key from English at build time, so a partial locale is not broken.
-  localeFallbacks: { it: 'en', de: 'en', 'de-IT-x-sappada': 'de', fur: 'it', ar: 'en' },
+  localeFallbacks: { it: 'en', de: 'en', fur: 'it', ar: 'en' },
   resources: [
     { pattern: 'packages/kit/locales/{locale}/{namespace}.json' },
     { pattern: 'packages/ui/locales/{locale}/{namespace}.json' },

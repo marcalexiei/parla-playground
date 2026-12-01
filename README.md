@@ -4,17 +4,17 @@ A showcase of [Parla](https://github.com/marcalexiei/parla), **live at
 [marcalexiei.github.io/parla-showcase](https://marcalexiei.github.io/parla-showcase/)**: the same
 pages in React, Solid, Svelte and Vue, each with the component and catalog that drive it.
 
-| Page                 | Shows                                                                              |
-| -------------------- | ---------------------------------------------------------------------------------- |
-| Plurals and ordinals | ICU and MF2, side by side                                                          |
-| Select               | Params typed per branch                                                            |
-| Numbers and dates    | `Intl` formatting, and a custom `:relative` function                               |
-| Rich text            | Tags as the framework's elements; default `markup` from the config                 |
-| Lazy namespaces      | Loaded in a route loader versus waiting in `useParla`                              |
-| Partial locales      | `de` falls back to English; Sappadino to German, then English; Friulian to Italian |
-| Components           | Each component calls `useParla` for what it reads                                  |
-| Shared package       | `packages/ui` owns and builds `common`                                             |
-| Type errors          | Errors TypeScript really reports, pinned with `@ts-expect-error`                   |
+| Page                 | Shows                                                              |
+| -------------------- | ------------------------------------------------------------------ |
+| Plurals and ordinals | ICU and MF2, side by side                                          |
+| Select               | Params typed per branch                                            |
+| Numbers and dates    | `Intl` formatting, and a custom `:relative` function               |
+| Rich text            | Tags as the framework's elements; default `markup` from the config |
+| Lazy namespaces      | Loaded in a route loader versus waiting in `useParla`              |
+| Partial locales      | `de` falls back to English; Friulian to Italian                    |
+| Components           | Each component calls `useParla` for what it reads                  |
+| Shared package       | `packages/ui` owns and builds `common`                             |
+| Type errors          | Errors TypeScript really reports, pinned with `@ts-expect-error`   |
 
 Switch locale in the header; the bar below it delays chunks, logs each one fetched and highlights
 what changed.
