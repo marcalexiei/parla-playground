@@ -14,19 +14,15 @@
 /* The theme's colors are too light for icons on white. */
 [data-framework='react'] {
   --tint: light-dark(#149eca, var(--framework));
-  --icon: url('./icons/react.svg');
 }
 [data-framework='solid'] {
   --tint: light-dark(#4f88c6, var(--framework));
-  --icon: url('./icons/solid.svg');
 }
 [data-framework='svelte'] {
   --tint: light-dark(#ff3e00, var(--framework));
-  --icon: url('./icons/svelte.svg');
 }
 [data-framework='vue'] {
   --tint: light-dark(#34a36f, var(--framework));
-  --icon: url('./icons/vue.svg');
 }
 body {
   max-width: 73rem;
