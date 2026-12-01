@@ -59,14 +59,17 @@ export function App(): Element {
             height={40}
           />
           <span class="brand-text">
-            <span class="brand-title">
-              {t().common.app.title()} <span class="badge">{name}</span>
-            </span>
+            <span class="brand-title">{t().common.app.title()}</span>
             <span class="brand-tagline">{t().common.app.tagline()}</span>
           </span>
         </a>
         <div class="adapters">
-          <button type="button" popovertarget="adapters" aria-label={t().shell.adapters()} />
+          <button
+            type="button"
+            popovertarget="adapters"
+            aria-label={`${name}, ${t().shell.adapters()}`}>
+            {name}
+          </button>
           <ul id="adapters" popover="auto">
             <For each={others}>
               {(adapter) => (

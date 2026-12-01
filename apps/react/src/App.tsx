@@ -55,14 +55,17 @@ export function App(): ReactNode {
             height={40}
           />
           <span className="brand-text">
-            <span className="brand-title">
-              {t.common.app.title()} <span className="badge">{name}</span>
-            </span>
+            <span className="brand-title">{t.common.app.title()}</span>
             <span className="brand-tagline">{t.common.app.tagline()}</span>
           </span>
         </a>
         <div className="adapters">
-          <button type="button" popoverTarget="adapters" aria-label={t.shell.adapters()} />
+          <button
+            type="button"
+            popoverTarget="adapters"
+            aria-label={`${name}, ${t.shell.adapters()}`}>
+            {name}
+          </button>
           <ul id="adapters" popover="auto">
             {others.map((adapter) => (
               <li key={adapter}>

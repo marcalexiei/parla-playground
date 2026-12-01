@@ -50,14 +50,17 @@ watchEffect(() => {
         <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
         <img class="brand-mark" :src="favicon" alt="" width="40" height="40" />
         <span class="brand-text">
-          <span class="brand-title">
-            {{ t.common.app.title() }} <span class="badge">{{ name }}</span>
-          </span>
+          <span class="brand-title">{{ t.common.app.title() }}</span>
           <span class="brand-tagline">{{ t.common.app.tagline() }}</span>
         </span>
       </a>
       <div class="adapters">
-        <button type="button" popovertarget="adapters" :aria-label="t.shell.adapters()"></button>
+        <button
+          type="button"
+          popovertarget="adapters"
+          :aria-label="`${name}, ${t.shell.adapters()}`">
+          {{ name }}
+        </button>
         <ul id="adapters" popover="auto">
           <li v-for="adapter in others" :key="adapter">
             <a :href="adapterHref(adapter, route.id)" :data-framework="adapter">

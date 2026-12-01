@@ -102,10 +102,6 @@ button[aria-selected='true'] {
   background: color-mix(in srgb, var(--framework) 30%, var(--paper));
   border-block-end: 3px solid var(--framework);
 }
-.header .badge {
-  background: var(--framework);
-  color: var(--paper);
-}
 .header .brand-tagline {
   color: var(--ink);
 }
@@ -118,16 +114,6 @@ button[aria-selected='true'] {
 }
 .brand-mark {
   flex: none;
-  /* Before the framework's icon. */
-  order: -1;
-}
-.brand::before {
-  content: '';
-  flex: none;
-  width: 36px;
-  height: 36px;
-  background: var(--framework);
-  mask: var(--icon) center / contain no-repeat;
 }
 .brand-text {
   display: flex;
