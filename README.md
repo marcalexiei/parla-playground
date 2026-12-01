@@ -1,7 +1,7 @@
 # parla-showcase
 
-A showcase of [Parla](https://github.com/marcalexiei/parla), **live at
-[marcalexiei.github.io/parla-showcase](https://marcalexiei.github.io/parla-showcase/)**: the same
+A showcase of [Parla](https://github.com/parlajs/parla), **live at
+[parlajs.github.io/parla-showcase](https://parlajs.github.io/parla-showcase/)**: the same
 pages in React, Solid, Svelte and Vue, each with the component and catalog that drive it.
 
 | Page                 | Shows                                                              |
@@ -27,7 +27,7 @@ pnpm preview   # serves dist/
 ```
 
 Catalogs and usages are checked by [x18n](https://x18n.dev), through
-[`@parlajs/x18n-plugin`](https://marcalexiei.github.io/parla/tooling/x18n).
+[`@parlajs/x18n-plugin`](https://parlajs.github.io/parla/tooling/x18n).
 
 ## Updating Parla
 

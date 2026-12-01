@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { richText } from '../../parla/namespaces/richText.js';
 
-const PARLA = 'https://github.com/marcalexiei/parla';
+const PARLA = 'https://github.com/parlajs/parla';
 const renewal = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
 const link = (children: ReactNode): ReactNode => <a href={PARLA}>{children}</a>;

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Rules for agents in the [Parla](https://github.com/marcalexiei/parla) showcase.
+Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
 
 ## Always
 
