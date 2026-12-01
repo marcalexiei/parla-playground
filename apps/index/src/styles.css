@@ -272,55 +272,75 @@ h2 {
   font-weight: 680;
   letter-spacing: -0.02em;
 }
+/* The switch and the pages it points at are one box. */
+.picker {
+  border: 2px solid var(--framework);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--framework) 12%, var(--paper));
+}
 fieldset {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
   margin: 0;
   padding: 0;
   border: 0;
-}
-[data-framework] {
-  --box: color-mix(in srgb, var(--framework) 14%, var(--paper));
+  border-block-end: 3px solid var(--framework);
+  border-start-start-radius: 0.85rem;
+  border-start-end-radius: 0.85rem;
+  background: var(--surface);
 }
 label {
   position: relative;
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 0.5rem;
-  margin-block-end: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
   padding: 1.1rem 0.5rem;
-  border: 2px solid var(--line);
-  border-radius: 0.75rem;
-  font-weight: 620;
+  border-inline-start: 1px solid var(--line);
+  font-size: 1.15rem;
+  font-weight: 650;
   color: var(--muted);
-  background: var(--surface);
   cursor: pointer;
+}
+label:first-child {
+  border-inline-start: 0;
+  border-start-start-radius: inherit;
+}
+label:last-child {
+  border-start-end-radius: inherit;
 }
 label::before {
   content: '';
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   background: var(--tint);
   mask: var(--icon) center / contain no-repeat;
 }
 label:hover {
-  border-color: var(--tint);
-}
-/* Reaches over the pages' border, so that the two are one box. */
-label:has(:checked) {
-  margin-block-end: -2px;
-  border-color: var(--tint);
-  border-block-end: 0;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
   color: var(--ink);
-  background: var(--box);
+  background: color-mix(in srgb, var(--framework) 18%, var(--surface));
+}
+label:has(:checked) {
+  color: #0a1128;
+  background: var(--framework);
+}
+label:has(:checked)::before {
+  background: currentColor;
+}
+/* The bubbles' tail, pointing at the pages. */
+label:has(:checked)::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(100% + 2px);
+  inset-inline-start: calc(50% - 1rem);
+  width: 2rem;
+  height: 1rem;
+  background: var(--framework);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 label:has(:focus-visible) {
-  outline: 3px solid var(--sky);
-  /* Inside, or it would cut the box in two. */
+  outline: 3px solid currentColor;
   outline-offset: -8px;
 }
 input[type='radio'] {
@@ -333,16 +353,7 @@ input[type='radio'] {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
-  padding: 1rem;
-  border: 2px solid var(--tint);
-  border-radius: 0.75rem;
-  background: var(--box);
-}
-fieldset:has(label:first-child :checked) + #pages {
-  border-start-start-radius: 0;
-}
-fieldset:has(label:last-child :checked) + #pages {
-  border-start-end-radius: 0;
+  padding: 1.75rem 1rem 1rem;
 }
 #pages a {
   display: grid;
@@ -407,12 +418,12 @@ fieldset:has(label:last-child :checked) + #pages {
   .bubbles li {
     margin-inline-end: 1.25rem;
   }
-  fieldset,
-  #pages {
-    gap: 0.5rem;
+  label {
+    font-size: 1rem;
   }
   #pages {
-    padding: 0.6rem;
+    gap: 0.5rem;
+    padding: 1.5rem 0.6rem 0.6rem;
   }
   #pages a {
     grid-template-columns: auto minmax(0, 1fr);
@@ -425,7 +436,6 @@ fieldset:has(label:last-child :checked) + #pages {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  label,
   #pages a {
     transition:
       border-color 0.15s,

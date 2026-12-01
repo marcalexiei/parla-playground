@@ -1,4 +1,4 @@
-const pages = document.querySelector<HTMLElement>('#pages');
+const picker = document.querySelector<HTMLElement>('.picker');
 const links = [...document.querySelectorAll<HTMLAnchorElement>('#pages a')];
 const names = [...document.querySelectorAll<HTMLElement>('.framework-name')];
 
@@ -11,8 +11,8 @@ function follow(): void {
   for (const name of names) {
     name.textContent = label?.textContent ?? '';
   }
-  if (pages) {
-    pages.dataset.framework = label?.dataset.framework;
+  if (picker) {
+    picker.dataset.framework = label?.dataset.framework;
   }
 }
 
