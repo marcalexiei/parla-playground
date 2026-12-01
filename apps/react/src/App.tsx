@@ -17,6 +17,7 @@ import { router } from './router.js';
 import { useStore } from './useStore.js';
 
 const { name } = adapters.react;
+const others = adapterIds.filter((adapter) => adapter !== 'react');
 
 export function App(): ReactNode {
   const { t } = useParla([shell, common]);
@@ -61,16 +62,11 @@ export function App(): ReactNode {
           </span>
         </a>
         <div className="adapters">
-          <button type="button" popoverTarget="adapters">
-            {t.shell.adapters()}
-          </button>
+          <button type="button" popoverTarget="adapters" aria-label={t.shell.adapters()} />
           <ul id="adapters" popover="auto">
-            {adapterIds.map((adapter) => (
+            {others.map((adapter) => (
               <li key={adapter}>
-                <a
-                  href={adapterHref(adapter, id)}
-                  data-framework={adapter}
-                  aria-current={adapter === 'react'}>
+                <a href={adapterHref(adapter, id)} data-framework={adapter}>
                   {adapters[adapter].name}
                 </a>
               </li>

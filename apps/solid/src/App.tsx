@@ -18,6 +18,7 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.js';
 
 const { name } = adapters.solid;
+const others = adapterIds.filter((adapter) => adapter !== 'solid');
 
 export function App(): Element {
   const { t } = useParla([shell, common]);
@@ -65,17 +66,12 @@ export function App(): Element {
           </span>
         </a>
         <div class="adapters">
-          <button type="button" popovertarget="adapters">
-            {t().shell.adapters()}
-          </button>
+          <button type="button" popovertarget="adapters" aria-label={t().shell.adapters()} />
           <ul id="adapters" popover="auto">
-            <For each={adapterIds}>
+            <For each={others}>
               {(adapter) => (
                 <li>
-                  <a
-                    href={adapterHref(adapter, route().id)}
-                    data-framework={adapter}
-                    aria-current={adapter === 'solid' ? 'true' : 'false'}>
+                  <a href={adapterHref(adapter, route().id)} data-framework={adapter}>
                     {adapters[adapter].name}
                   </a>
                 </li>

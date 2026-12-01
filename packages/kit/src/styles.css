@@ -152,6 +152,14 @@ button[aria-selected='true'] {
   border-width: 0 2px 2px 0;
   transform: translateY(-2px) rotate(45deg);
 }
+/* The current adapter's, from the page's `data-framework`. */
+.adapters button::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: var(--framework);
+  mask: var(--icon) center / contain no-repeat;
+}
 /* Anchored to its button; without anchors, `inset: auto` leaves it below. */
 .adapters [popover] {
   position-area: block-end span-inline-end;
@@ -185,10 +193,6 @@ button[aria-selected='true'] {
   mask: var(--icon) center / contain no-repeat;
 }
 .adapters a:hover {
-  background: color-mix(in srgb, var(--framework) 25%, var(--surface));
-}
-.adapters a[aria-current='true'] {
-  font-weight: 700;
   background: color-mix(in srgb, var(--framework) 25%, var(--surface));
 }
 .adapters li:last-child {

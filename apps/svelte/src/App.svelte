@@ -16,6 +16,7 @@
   import { router } from './router.ts';
 
   const { name } = adapters.svelte;
+  const others = adapterIds.filter((adapter) => adapter !== 'svelte');
 
   const messages = useParla([shell, common]);
   const t = $derived(await messages.t);
@@ -58,16 +59,11 @@
       </span>
     </a>
     <div class="adapters">
-      <button type="button" popovertarget="adapters">{t.shell.adapters()}</button>
+      <button type="button" popovertarget="adapters" aria-label={t.shell.adapters()}></button>
       <ul id="adapters" popover="auto">
-        {#each adapterIds as adapter (adapter)}
+        {#each others as adapter (adapter)}
           <li>
-            <a
-              href={adapterHref(adapter, id)}
-              data-framework={adapter}
-              aria-current={adapter === 'svelte'}>
-              {adapters[adapter].name}
-            </a>
+            <a href={adapterHref(adapter, id)} data-framework={adapter}>{adapters[adapter].name}</a>
           </li>
         {/each}
         <li><a href={indexHref}>{t.shell.index()}</a></li>

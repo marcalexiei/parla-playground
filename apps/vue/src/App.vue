@@ -17,6 +17,7 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.ts';
 
 const { name } = adapters.vue;
+const others = adapterIds.filter((adapter) => adapter !== 'vue');
 const favicon = `${import.meta.env.BASE_URL}favicon.svg`;
 
 const state = fromStore(lab);
@@ -56,13 +57,10 @@ watchEffect(() => {
         </span>
       </a>
       <div class="adapters">
-        <button type="button" popovertarget="adapters">{{ t.shell.adapters() }}</button>
+        <button type="button" popovertarget="adapters" :aria-label="t.shell.adapters()"></button>
         <ul id="adapters" popover="auto">
-          <li v-for="adapter in adapterIds" :key="adapter">
-            <a
-              :href="adapterHref(adapter, route.id)"
-              :data-framework="adapter"
-              :aria-current="adapter === 'vue'">
+          <li v-for="adapter in others" :key="adapter">
+            <a :href="adapterHref(adapter, route.id)" :data-framework="adapter">
               {{ adapters[adapter].name }}
             </a>
           </li>
