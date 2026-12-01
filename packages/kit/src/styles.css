@@ -1,9 +1,9 @@
 @import './theme.css';
 
 :root {
-  --accent: var(--blue);
-  --accent-ink: #ffffff;
-  --accent-soft: #1f3275;
+  --accent: var(--framework);
+  --accent-ink: var(--paper);
+  --accent-soft: color-mix(in srgb, var(--framework) 25%, var(--paper));
   --link: #93c5fd;
   --code-bg: #0d1633;
   --flash: #7a6410;
@@ -17,6 +17,7 @@
   --tok-keyword: #ffb199;
   --tok-t: #7dd3fc;
   line-height: 1.5;
+  accent-color: var(--accent);
 }
 
 a {
@@ -86,19 +87,7 @@ button[aria-selected='true'] {
   flex-direction: column;
 }
 
-/* Header and lab bar: each framework's own color */
-[data-framework='react'] {
-  --framework: #61dafb;
-}
-[data-framework='solid'] {
-  --framework: #5b94e0;
-}
-[data-framework='svelte'] {
-  --framework: #ff6a3d;
-}
-[data-framework='vue'] {
-  --framework: #42d392;
-}
+/* Header and lab bar */
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -308,7 +297,7 @@ button[aria-selected='true'] {
 }
 .nav a[aria-current='page'] {
   background: var(--accent-soft);
-  color: var(--link);
+  color: var(--ink);
   font-weight: 600;
 }
 .main[aria-busy='true'] {
@@ -450,9 +439,6 @@ button[aria-selected='true'] {
   gap: 6px;
   min-width: 180px;
 }
-.controls input[type='range'] {
-  accent-color: var(--accent);
-}
 
 .values {
   list-style: none;
@@ -533,7 +519,7 @@ button[aria-selected='true'] {
   padding: 0 8px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--link);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
 }
@@ -592,11 +578,9 @@ button[aria-selected='true'] {
 }
 .cards a:hover,
 .cards a:focus-visible {
-  --muted: #dbeafe;
-  --code-bg: #1e3a8a;
-  --line: #ffffff40;
-  color: #ffffff;
-  background: var(--blue);
+  --muted: var(--ink);
+  --code-bg: var(--paper);
+  background: var(--accent-soft);
 }
 .cards span {
   color: var(--muted);

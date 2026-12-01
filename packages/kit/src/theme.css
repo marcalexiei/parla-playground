@@ -13,6 +13,19 @@
   color: var(--ink);
   background: var(--paper);
 }
+/* Each framework's own color, on its app and in the index. */
+[data-framework='react'] {
+  --framework: #61dafb;
+}
+[data-framework='solid'] {
+  --framework: #5b94e0;
+}
+[data-framework='svelte'] {
+  --framework: #ff6a3d;
+}
+[data-framework='vue'] {
+  --framework: #42d392;
+}
 * {
   box-sizing: border-box;
 }

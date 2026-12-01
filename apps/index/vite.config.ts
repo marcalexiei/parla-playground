@@ -19,7 +19,7 @@ function adapterLinks(): Plugin {
     ids
       .map(
         (id) =>
-          `<label><input type="radio" name="framework" value="${href(id)}"${id === 'react' ? ' checked' : ''} />${adapters[id].name}</label>`,
+          `<label data-framework="${id}"><input type="radio" name="framework" value="${href(id)}"${id === 'react' ? ' checked' : ''} />${adapters[id].name}</label>`,
       )
       .join('');
   const links = (): string =>

@@ -247,8 +247,8 @@ label:hover {
   color: #fff;
 }
 label:has(:checked) {
-  color: #fff;
-  background: var(--blue);
+  color: var(--paper);
+  background: var(--framework);
 }
 label:has(:focus-visible) {
   outline: 3px solid var(--sky);
