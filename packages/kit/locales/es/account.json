@@ -1,0 +1,8 @@
+{
+  "title": "Tu cuenta",
+  "greeting": "¡Hola de nuevo, {name}!",
+  "notifications": "{count, plural, =0 {No tienes notificaciones nuevas} one {Tienes # notificación nueva} other {Tienes # notificaciones nuevas}}",
+  "rank": "Este mes has quedado en {place, selectordinal, other {#.º}} lugar.",
+  "lastLogin": "Último acceso: {when, date, medium} a las {when, time, short}",
+  "role": "{role, select, admin {Puedes gestionar el equipo.} member {Formas parte del equipo.} other {Tienes acceso de solo lectura.}}"
+}

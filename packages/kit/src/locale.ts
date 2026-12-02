@@ -3,34 +3,9 @@ import type { Locale, Parla } from '@parlajs/core';
 
 import { lab, updateLab, withCause } from './lab.ts';
 
-// Browsers' ICU data has no Friulian.
-const NAMES: Record<string, Partial<Record<string, string>>> = {
-  '*': { fur: 'Furlan' },
-  en: { fur: 'Friulian' },
-  it: { fur: 'friulano' },
-  de: { fur: 'Friaulisch' },
-  ar: { fur: 'الفريلايان' },
-  ru: { fur: 'фриульский' },
-  ja: { fur: 'フリウリ語' },
-  zh: { fur: '弗留利语' },
-  fur: {
-    en: 'inglês',
-    it: 'talian',
-    de: 'todesc',
-    fur: 'furlan',
-    ar: 'arap',
-    ru: 'rus',
-    ja: 'gjaponês',
-    zh: 'cinês',
-  },
-};
-
 /** `locale`'s name in `inLocale`, cased for mid-sentence, e.g. "Deutsch" or "tedesco". */
 export const localeName = (locale: string, inLocale: string = locale): string =>
-  NAMES[inLocale]?.[locale] ??
-  NAMES['*']?.[locale] ??
-  new Intl.DisplayNames([inLocale], { type: 'language' }).of(locale) ??
-  locale;
+  new Intl.DisplayNames([inLocale], { type: 'language' }).of(locale) ?? locale;
 
 /** `localeName`, capitalized to stand alone as a label. */
 export function localeLabel(locale: string, inLocale: string = locale): string {

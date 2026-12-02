@@ -30,31 +30,6 @@
   --framework: #42d392;
   --icon: url('./icons/vue.svg');
 }
-/* Each locale's flag (flag-icons, MIT; Friuli's from Wikimedia Commons), on its app and in the index. */
-[lang='en'] {
-  --flag: url('./flags/en.svg');
-}
-[lang='it'] {
-  --flag: url('./flags/it.svg');
-}
-[lang='de'] {
-  --flag: url('./flags/de.svg');
-}
-[lang='fur'] {
-  --flag: url('./flags/fur.svg');
-}
-[lang='ar'] {
-  --flag: url('./flags/ar.svg');
-}
-[lang='ru'] {
-  --flag: url('./flags/ru.svg');
-}
-[lang='ja'] {
-  --flag: url('./flags/ja.svg');
-}
-[lang='zh'] {
-  --flag: url('./flags/zh.svg');
-}
 * {
   box-sizing: border-box;
 }

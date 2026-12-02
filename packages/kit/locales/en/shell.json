@@ -43,7 +43,7 @@
     },
     "fallbacks": {
       "title": "Partial locales",
-      "intro": "German is partial, and Friulian lacks a few keys. Parla fills each missing key at build time, as its config says: German from English, Friulian from Italian. Nothing is blank and nothing throws."
+      "intro": "German is partial, and Spanish lacks a few keys. Parla fills each missing key at build time, as its config says: German from English, Spanish from Italian. Nothing is blank and nothing throws."
     },
     "components": {
       "title": "Components",

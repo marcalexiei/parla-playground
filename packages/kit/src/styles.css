@@ -150,16 +150,11 @@ button[aria-selected='true'] {
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
-/* The language's flag, from its `lang`. */
-.locale-switcher button[lang]::before {
-  content: '';
-  flex: none;
+.locale-switcher > button::before {
   width: 20px;
-  height: 15px;
-  border-radius: 2px;
-  background: var(--flag) center / cover no-repeat;
-  mask: none;
-  box-shadow: 0 0 0 1px #fff3;
+  height: 20px;
+  background: currentColor;
+  mask-image: url('./icons/languages.svg');
 }
 /* Anchored to its button; without anchors, `inset: auto` leaves it below. */
 :is(.adapters, .locale-switcher) [popover] {

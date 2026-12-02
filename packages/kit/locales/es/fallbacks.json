@@ -1,0 +1,8 @@
+{
+  "welcome": "Te damos la bienvenida a la tienda",
+  "cart": "Tu carrito",
+  "legend": {
+    "own": "traducido",
+    "fallback": "en {locale}"
+  }
+}

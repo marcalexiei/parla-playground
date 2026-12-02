@@ -1,0 +1,75 @@
+{
+  "adapters": "Todos los adaptadores",
+  "index": "Volver al inicio",
+  "nav": {
+    "label": "Escenarios",
+    "home": "Resumen",
+    "plurals": "Plurales y ordinales",
+    "select": "Selección",
+    "formatting": "Números y fechas",
+    "richText": "Texto enriquecido",
+    "fallbacks": "Idiomas parciales",
+    "components": "Componentes",
+    "sharedPackage": "Paquete compartido",
+    "typeErrors": "Errores de tipo"
+  },
+  "home": {
+    "title": "Mensajes con tipos, un chunk por idioma y namespace",
+    "intro": "Cada página es un escenario, con el componente y el catálogo que lo hacen funcionar.",
+    "try": "Cambia el idioma en la cabecera. Con un retraso en los chunks verás cómo <code>switchLocale</code> carga los chunks nuevos mientras se mantiene el texto anterior. Luego se ilumina todo lo que ha cambiado.",
+    "cards": "{count, plural, one {# escenario} other {# escenarios}}"
+  },
+  "pages": {
+    "plurals": {
+      "title": "Plurales y ordinales",
+      "intro": "Los mismos mensajes en ICU y en MessageFormat 2. Cada idioma tiene sus propias categorías de plural: el árabe usa seis, el ruso cuatro y el japonés una."
+    },
+    "select": {
+      "title": "Select, con tipos por rama",
+      "intro": "Los parámetros de una rama solo son obligatorios con su clave: <code>card</code> necesita <code>last4</code>, <code>cash</code> no necesita nada."
+    },
+    "formatting": {
+      "title": "Números, monedas, fechas y unidades",
+      "intro": "Los valores se formatean con <code>Intl</code> en el idioma actual, así que todos cambian con él."
+    },
+    "richText": {
+      "title": "Texto enriquecido",
+      "intro": "Las etiquetas se convierten en elementos de {framework}. Una llamada pasa un callback por etiqueta, u omite las que renderiza el <code>markup</code> de la configuración."
+    },
+    "lazy": {
+      "intro": "El namespace de esta página se cargó en el loader de la ruta, así que la página nunca entró en suspense. El panel de abajo, en cambio, entra en suspense en <code>useParla</code>."
+    },
+    "fallbacks": {
+      "title": "Idiomas parciales",
+      "intro": "El alemán es parcial y al español le faltan algunas claves. Parla rellena cada clave que falta al compilar, según su configuración: el alemán con el inglés, el español con el italiano. Nada queda vacío y nada lanza errores."
+    },
+    "components": {
+      "title": "Componentes",
+      "intro": "Cada componente llama a <code>useParla</code> para el namespace que lee. El loader de la ruta cargó ambos en paralelo, así que ninguno espera. También se puede pasar <code>t</code> como prop."
+    },
+    "sharedPackage": {
+      "title": "Un namespace de un paquete compartido",
+      "intro": "<code>packages/ui</code> es dueño de <code>common</code> y lo compila. La app importa ese namespace como uno propio."
+    },
+    "typeErrors": {
+      "title": "Errores de tipo que Parla detecta",
+      "intro": "Cada error es real: TypeScript revisa este archivo, y un <code>@ts-expect-error</code> falla si su error desaparece."
+    }
+  },
+  "lab": {
+    "delay": "Retraso de chunks",
+    "showing": "Idioma: {locale}",
+    "switching": "Cargando {locale}. La página sigue en {current} hasta que todos los chunks estén listos.",
+    "chunks": "{count, plural, =0 {Ningún chunk} one {# chunk} other {# chunks}}",
+    "log": "Chunks descargados",
+    "close": "Cerrar",
+    "clear": "Vaciar",
+    "empty": "Todavía no se ha descargado nada.",
+    "pending": "cargando",
+    "fallbacks": "Fallbacks de carga mostrados al cambiar de idioma: {count, number}",
+    "highlight": "Resaltar los cambios"
+  },
+  "code": {
+    "label": "Código"
+  }
+}

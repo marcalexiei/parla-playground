@@ -1,0 +1,4 @@
+{
+  "payment": ".input {$method :string}\n.match $method\ncard {{Pagado con la tarjeta terminada en {$last4}}}\ntransfer {{Pagado por transferencia bancaria, referencia {$reference}}}\ncash {{Pago en efectivo contra reembolso}}\n* {{Pago pendiente}}",
+  "role": ".input {$role :string}\n.match $role\nadmin {{Puedes gestionar el equipo}}\nmember {{Formas parte del equipo}}\n* {{Tienes acceso de solo lectura}}"
+}

@@ -23,7 +23,7 @@ export const cards: Record<PageId, Card> = {
     text: 'Tags become <span class="framework-name">React</span> elements.',
   },
   lazy: { icon: 'download', text: 'This page’s namespace loaded in the route loader.' },
-  fallbacks: { icon: 'languages', text: 'German is partial, and Friulian lacks a few keys.' },
+  fallbacks: { icon: 'languages', text: 'German is partial, and Spanish lacks a few keys.' },
   components: {
     icon: 'component',
     text: 'Each component calls <code>useParla</code> for the namespace it reads.',

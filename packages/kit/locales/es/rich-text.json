@@ -1,0 +1,8 @@
+{
+  "welcome": "Hola de nuevo, <strong>{name}</strong>.",
+  "terms": "Al continuar aceptas las <terms>condiciones de uso</terms> y la <privacy>política de privacidad</privacy>.",
+  "nested": "<link>Lee el changelog <strong>completo</strong></link>",
+  "address": "Ada Lovelace<br/>Calle Ejemplo, 12<br/>Madrid",
+  "plan": "Tu plan: <badge>{plan}</badge>, se renueva el {date, date, long}.",
+  "shortcut": "Pulsa <kbd>Ctrl</kbd> + <kbd>K</kbd> para buscar."
+}
