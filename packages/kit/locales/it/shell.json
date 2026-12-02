@@ -23,7 +23,7 @@
   "pages": {
     "plurals": {
       "title": "Plurali e ordinali",
-      "intro": "Gli stessi messaggi in ICU e in MessageFormat 2. Ogni lingua ha le sue categorie di plurale: l’arabo ne usa sei."
+      "intro": "Gli stessi messaggi in ICU e in MessageFormat 2. Ogni lingua ha le sue categorie di plurale: l’arabo ne usa sei, il russo quattro, il giapponese una."
     },
     "select": {
       "title": "Select, tipizzato per ramo",

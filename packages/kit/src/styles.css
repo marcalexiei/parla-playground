@@ -32,6 +32,10 @@ h2 {
 [dir='rtl'] :is(h1, h2) {
   letter-spacing: 0;
 }
+/* Japanese has no spaces: break between phrases, not inside words. */
+:lang(ja) :is(h1, h2) {
+  word-break: auto-phrase;
+}
 code,
 kbd,
 pre {
@@ -130,7 +134,8 @@ button[aria-selected='true'] {
 .adapters {
   margin-inline-end: auto;
 }
-.adapters button::after {
+/* The adapter and language dropdowns. */
+:is(.adapters, .locale-switcher) > button::after {
   content: '';
   width: 8px;
   height: 8px;
@@ -138,16 +143,21 @@ button[aria-selected='true'] {
   border-width: 0 2px 2px 0;
   transform: translateY(-2px) rotate(45deg);
 }
-/* The current adapter's, from the page's `data-framework`. */
-.adapters button::before {
+:is(.adapters, .locale-switcher) > button::before {
   content: '';
   width: 24px;
   height: 24px;
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
+.locale-switcher > button::before {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask-image: url('./icons/languages.svg');
+}
 /* Anchored to its button; without anchors, `inset: auto` leaves it below. */
-.adapters [popover] {
+:is(.adapters, .locale-switcher) [popover] {
   position-area: block-end span-inline-end;
   position-try-fallbacks: flip-inline;
   inset: auto;
@@ -161,15 +171,24 @@ button[aria-selected='true'] {
   background: var(--surface);
   box-shadow: 0 8px 24px #0008;
 }
-.adapters a {
+.locale-switcher [popover] {
+  position-area: block-end span-inline-start;
+}
+:is(.adapters, .locale-switcher) [popover] :is(a, button) {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
   min-height: 40px;
   padding-inline: 10px;
+  border: 0;
   border-radius: 6px;
   text-decoration: none;
   color: inherit;
+  background: none;
+}
+:is(.adapters, .locale-switcher) [popover] :is(a, button):hover {
+  background: color-mix(in srgb, var(--framework) 25%, var(--surface));
 }
 .adapters a::before {
   content: '';
@@ -177,9 +196,6 @@ button[aria-selected='true'] {
   height: 20px;
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
-}
-.adapters a:hover {
-  background: color-mix(in srgb, var(--framework) 25%, var(--surface));
 }
 .adapters li:last-child {
   margin-block-start: 6px;
@@ -191,16 +207,10 @@ button[aria-selected='true'] {
   background: url('/favicon.svg') center / contain no-repeat;
   mask: none;
 }
-.locale-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.locale-switcher button.pending {
+.locale-switcher > button.pending {
   border-color: var(--accent);
 }
-.locale-switcher button.pending::after {
-  content: '';
+.locale-switcher > button.pending::after {
   width: 12px;
   height: 12px;
   border-radius: 50%;

@@ -19,7 +19,7 @@
   "pages": {
     "plurals": {
       "title": "Plural und Ordinalzahlen",
-      "intro": "Dieselben Texte in ICU und in MessageFormat 2. Jede Sprache hat eigene Pluralkategorien: Arabisch hat sechs."
+      "intro": "Dieselben Texte in ICU und in MessageFormat 2. Jede Sprache hat eigene Pluralkategorien: Arabisch hat sechs, Russisch vier, Japanisch eine."
     },
     "formatting": {
       "title": "Zahlen, Währungen, Daten und Einheiten",

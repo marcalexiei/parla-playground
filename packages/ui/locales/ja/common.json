@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Parla ショーケース",
+    "tagline": "型安全なi18nを、必要なときに読み込み。"
+  },
+  "locale": {
+    "label": "言語"
+  },
+  "loading": "読み込み中…",
+  "pager": {
+    "previous": "前へ",
+    "next": "次へ",
+    "status": "{page, number} / {total, number}ページ"
+  },
+  "footer": "<link>Parla</link>で構築 · {year}"
+}

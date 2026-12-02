@@ -1,0 +1,10 @@
+{
+  "title": "Оформление заказа",
+  "items": ".input {$count :integer}\n.match $count\n0 {{Ваша корзина пуста}}\none {{{$count} товар в корзине}}\nfew {{{$count} товара в корзине}}\nmany {{{$count} товаров в корзине}}\n* {{{$count} товара в корзине}}",
+  "add": "Добавить товар",
+  "remove": "Удалить товар",
+  "total": "Итого: {$amount :currency currency=EUR}",
+  "delivery": "Доставка {$date :date style=long}",
+  "terms": "Оплачивая, вы принимаете {#link}условия продажи{/link}.",
+  "pay": "Оплатить"
+}

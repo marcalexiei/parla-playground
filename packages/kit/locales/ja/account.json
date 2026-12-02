@@ -1,0 +1,8 @@
+{
+  "title": "アカウント",
+  "greeting": "おかえりなさい、{name}さん！",
+  "notifications": "{count, plural, =0 {新しい通知はありません} other {新しい通知が#件あります}}",
+  "rank": "今月は{place, selectordinal, other {#位}}でした。",
+  "lastLogin": "最終ログイン：{when, date, medium} {when, time, short}",
+  "role": "{role, select, admin {チームを管理できます。} member {チームのメンバーです。} other {閲覧のみ可能です。}}"
+}

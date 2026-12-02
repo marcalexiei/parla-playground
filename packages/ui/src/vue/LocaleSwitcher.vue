@@ -5,7 +5,7 @@ import type { Locale } from '@parlajs/vue';
 import { ownName } from '../ownName.ts';
 import { common } from '../parla/namespaces/common.js';
 
-defineProps<{
+const { pending = null } = defineProps<{
   /** The locale being loaded, if any. */
   pending?: Locale | null;
 }>();
@@ -16,17 +16,27 @@ const { t } = await useParla([common]);
 </script>
 
 <template>
-  <div class="locale-switcher" role="group" :aria-label="t.common.locale.label()">
+  <div class="locale-switcher">
     <button
-      v-for="option in locales"
-      :key="option"
       type="button"
-      :lang="option"
-      :aria-pressed="option === locale"
-      :aria-busy="option === pending"
-      :class="{ pending: option === pending }"
-      @click="emit('select', option)">
-      {{ ownName(option) }}
+      popovertarget="locales"
+      :lang="locale"
+      :aria-label="`${ownName(locale)}, ${t.common.locale.label()}`"
+      :aria-busy="pending !== null"
+      :class="{ pending: pending !== null }">
+      {{ ownName(locale) }}
     </button>
+    <ul id="locales" popover="auto">
+      <li v-for="option in locales.filter((other) => other !== locale)" :key="option">
+        <button
+          type="button"
+          :lang="option"
+          popovertarget="locales"
+          popovertargetaction="hide"
+          @click="emit('select', option)">
+          {{ ownName(option) }}
+        </button>
+      </li>
+    </ul>
   </div>
 </template>

@@ -195,15 +195,15 @@ input::-moz-range-thumb {
 
 .bubbles {
   display: grid;
-  /* Three bubbles, then two as wide as the three. */
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* Four bubbles, then three as wide as the four. */
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.75rem 1rem;
   min-height: 17rem;
   padding-bottom: 1rem;
 }
 /* The logo's bubble: its tail is the corner it speaks from. */
 .bubbles li {
-  grid-column: span 2;
+  grid-column: span 3;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -229,8 +229,8 @@ input::-moz-range-thumb {
 .bubbles li[dir='rtl']::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.bubbles li:nth-child(n + 4) {
-  grid-column: span 3;
+.bubbles li:nth-child(n + 5) {
+  grid-column: span 4;
 }
 .text {
   margin: 0;
@@ -243,6 +243,10 @@ input::-moz-range-thumb {
 /* Letter-spacing breaks Arabic's joined letters. */
 [dir='rtl'] .text {
   letter-spacing: 0;
+}
+/* Japanese has no spaces: break between phrases, not inside words. */
+.text:lang(ja) {
+  word-break: auto-phrase;
 }
 .foot {
   display: flex;

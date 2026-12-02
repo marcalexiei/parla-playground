@@ -1,0 +1,77 @@
+{
+  "adapters": "すべてのアダプター",
+  "index": "インデックスに戻る",
+  "nav": {
+    "label": "シナリオ",
+    "home": "概要",
+    "plurals": "複数形と序数",
+    "select": "セレクト",
+    "formatting": "数値と日付",
+    "richText": "リッチテキスト",
+    "lazy": "遅延名前空間",
+    "fallbacks": "部分的なロケール",
+    "components": "コンポーネント",
+    "sharedPackage": "共有パッケージ",
+    "typeErrors": "型エラー"
+  },
+  "home": {
+    "title": "型安全なメッセージ、ロケールと名前空間ごとに1チャンク",
+    "intro": "各ページは1つのシナリオで、それを動かすコンポーネントとカタログを表示します。",
+    "try": "ヘッダーで言語を切り替えてください。チャンク遅延を設定すると、古いテキストを表示したまま<code>switchLocale</code>が新しいチャンクを読み込む様子が見られます。その後、変わった部分がハイライトされます。",
+    "cards": "{count, plural, other {#個のシナリオ}}"
+  },
+  "pages": {
+    "plurals": {
+      "title": "複数形と序数",
+      "intro": "同じメッセージをICUとMessageFormat 2で。複数形のカテゴリーはロケールごとに異なり、アラビア語は6つ、ロシア語は4つ、日本語は1つです。"
+    },
+    "select": {
+      "title": "セレクト、ブランチごとに型付け",
+      "intro": "ブランチのパラメーターは、そのキーのときだけ必須です。<code>card</code>には<code>last4</code>が必要で、<code>cash</code>には何も要りません。"
+    },
+    "formatting": {
+      "title": "数値、通貨、日付、単位",
+      "intro": "値は現在のロケールで<code>Intl</code>を通して整形されるので、すべて切り替えに追従します。"
+    },
+    "richText": {
+      "title": "リッチテキスト",
+      "intro": "タグは{framework}の要素になります。呼び出しはタグごとにコールバックを渡すか、設定の<code>markup</code>が描画するタグを省略します。"
+    },
+    "lazy": {
+      "title": "遅延名前空間",
+      "intro": "このページの名前空間はルートローダーで読み込まれたので、ページはサスペンドしませんでした。下のパネルは代わりに<code>useParla</code>でサスペンドします。"
+    },
+    "fallbacks": {
+      "title": "部分的なロケール",
+      "intro": "ドイツ語は部分的で、フリウリ語にはいくつかのキーが欠けています。Parlaは設定どおり、欠けたキーをビルド時に埋めます。ドイツ語は英語から、フリウリ語はイタリア語から。空欄もエラーもありません。"
+    },
+    "components": {
+      "title": "コンポーネント",
+      "intro": "各コンポーネントは読む名前空間のために<code>useParla</code>を呼びます。ルートローダーが両方を並行して読み込んだので、どちらも待ちません。<code>t</code>をpropとして渡すこともできます。"
+    },
+    "sharedPackage": {
+      "title": "共有パッケージの名前空間",
+      "intro": "<code>packages/ui</code>が<code>common</code>を所有し、ビルドします。アプリはその名前空間オブジェクトを自分のものと同じようにインポートします。"
+    },
+    "typeErrors": {
+      "title": "Parlaが検出する型エラー",
+      "intro": "どのエラーも本物です。TypeScriptがこのファイルをチェックし、エラーが消えると<code>@ts-expect-error</code>が失敗します。"
+    }
+  },
+  "lab": {
+    "delay": "チャンク遅延",
+    "showing": "{locale}を表示中",
+    "switching": "{locale}を読み込み中。すべてのチャンクが揃うまで、ページは{current}のままです。",
+    "chunks": "{count, plural, =0 {チャンクなし} other {#個のチャンク}}",
+    "log": "取得したチャンク",
+    "close": "閉じる",
+    "clear": "クリア",
+    "empty": "まだ何も取得していません。",
+    "pending": "読み込み中",
+    "fallbacks": "ロケール切り替え中に表示した読み込みフォールバック：{count, number}",
+    "highlight": "変更をハイライト"
+  },
+  "code": {
+    "label": "コード"
+  }
+}

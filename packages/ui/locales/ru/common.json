@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Витрина Parla",
+    "tagline": "Типобезопасная i18n, загружаемая по мере надобности."
+  },
+  "locale": {
+    "label": "Язык"
+  },
+  "loading": "Загрузка…",
+  "pager": {
+    "previous": "Назад",
+    "next": "Вперёд",
+    "status": "Страница {page, number} из {total, number}"
+  },
+  "footer": "Сделано на <link>Parla</link> · {year}"
+}

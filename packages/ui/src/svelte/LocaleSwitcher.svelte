@@ -11,22 +11,34 @@
     onselect: (locale: Locale) => void;
   }
 
-  const { pending, onselect }: Props = $props();
+  const { pending = null, onselect }: Props = $props();
   const locales = useLocale();
   const messages = useParla([common]);
   const t = $derived(await messages.t);
 </script>
 
-<div class="locale-switcher" role="group" aria-label={t.common.locale.label()}>
-  {#each locales.locales as option (option)}
-    <button
-      type="button"
-      lang={option}
-      aria-pressed={option === locales.locale}
-      aria-busy={option === pending}
-      class={{ pending: option === pending }}
-      onclick={() => onselect(option)}>
-      {ownName(option)}
-    </button>
-  {/each}
+<div class="locale-switcher">
+  <button
+    type="button"
+    popovertarget="locales"
+    lang={locales.locale}
+    aria-label={`${ownName(locales.locale)}, ${t.common.locale.label()}`}
+    aria-busy={pending !== null}
+    class={{ pending: pending !== null }}>
+    {ownName(locales.locale)}
+  </button>
+  <ul id="locales" popover="auto">
+    {#each locales.locales.filter((option) => option !== locales.locale) as option (option)}
+      <li>
+        <button
+          type="button"
+          lang={option}
+          popovertarget="locales"
+          popovertargetaction="hide"
+          onclick={() => onselect(option)}>
+          {ownName(option)}
+        </button>
+      </li>
+    {/each}
+  </ul>
 </div>

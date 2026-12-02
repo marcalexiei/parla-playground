@@ -23,7 +23,7 @@
   "pages": {
     "plurals": {
       "title": "Plurals and ordinals",
-      "intro": "The same messages in ICU and in MessageFormat 2. Each locale has its own plural categories: Arabic uses six."
+      "intro": "The same messages in ICU and in MessageFormat 2. Each locale has its own plural categories: Arabic uses six, Russian four, Japanese one."
     },
     "select": {
       "title": "Select, typed per branch",

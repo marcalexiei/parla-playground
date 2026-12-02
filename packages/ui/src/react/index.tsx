@@ -7,7 +7,7 @@ import { ownName } from '../ownName.ts';
 import { common } from '../parla/namespaces/common.js';
 
 export function LocaleSwitcher({
-  pending,
+  pending = null,
   onSelect,
 }: {
   /** The locale being loaded, if any. */
@@ -17,21 +17,34 @@ export function LocaleSwitcher({
   const { t } = useParla([common]);
   const { locale, locales } = useLocale();
   return (
-    <div className="locale-switcher" role="group" aria-label={t.common.locale.label()}>
-      {locales.map((option) => (
-        <button
-          key={option}
-          type="button"
-          lang={option}
-          aria-pressed={option === locale}
-          aria-busy={option === pending}
-          className={option === pending ? 'pending' : undefined}
-          onClick={() => {
-            onSelect(option);
-          }}>
-          {ownName(option)}
-        </button>
-      ))}
+    <div className="locale-switcher">
+      <button
+        type="button"
+        popoverTarget="locales"
+        lang={locale}
+        aria-label={`${ownName(locale)}, ${t.common.locale.label()}`}
+        aria-busy={pending !== null}
+        className={pending === null ? undefined : 'pending'}>
+        {ownName(locale)}
+      </button>
+      <ul id="locales" popover="auto">
+        {locales
+          .filter((option) => option !== locale)
+          .map((option) => (
+            <li key={option}>
+              <button
+                type="button"
+                lang={option}
+                popoverTarget="locales"
+                popoverTargetAction="hide"
+                onClick={() => {
+                  onSelect(option);
+                }}>
+                {ownName(option)}
+              </button>
+            </li>
+          ))}
+      </ul>
     </div>
   );
 }

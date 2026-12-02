@@ -14,23 +14,36 @@ export function LocaleSwitcher(props: {
 }): Element {
   const { t } = useParla([common]);
   const { locale, locales } = useLocale();
+  const busy = (): boolean => (props.pending ?? null) !== null;
   return (
-    <div class="locale-switcher" role="group" aria-label={t().common.locale.label()}>
-      <For each={locales()}>
-        {(option) => (
-          <button
-            type="button"
-            lang={option}
-            aria-pressed={option === locale() ? 'true' : 'false'}
-            aria-busy={option === props.pending ? 'true' : 'false'}
-            class={{ pending: option === props.pending }}
-            onClick={() => {
-              props.onSelect(option);
-            }}>
-            {ownName(option)}
-          </button>
-        )}
-      </For>
+    <div class="locale-switcher">
+      <button
+        type="button"
+        popovertarget="locales"
+        lang={locale()}
+        aria-label={`${ownName(locale())}, ${t().common.locale.label()}`}
+        aria-busy={busy() ? 'true' : 'false'}
+        class={{ pending: busy() }}>
+        {ownName(locale())}
+      </button>
+      <ul id="locales" popover="auto">
+        <For each={locales().filter((option) => option !== locale())}>
+          {(option) => (
+            <li>
+              <button
+                type="button"
+                lang={option}
+                popovertarget="locales"
+                popovertargetaction="hide"
+                onClick={() => {
+                  props.onSelect(option);
+                }}>
+                {ownName(option)}
+              </button>
+            </li>
+          )}
+        </For>
+      </ul>
     </div>
   );
 }
