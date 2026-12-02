@@ -1,0 +1,10 @@
+{
+  "title": "结账",
+  "items": ".input {$count :integer}\n.match $count\n0 {{购物车是空的}}\n* {{购物车里有 {$count} 件商品}}",
+  "add": "添加商品",
+  "remove": "移除商品",
+  "total": "合计：{$amount :currency currency=EUR}",
+  "delivery": "预计 {$date :date style=long} 送达",
+  "terms": "付款即表示你接受{#link}销售条款{/link}。",
+  "pay": "立即付款"
+}

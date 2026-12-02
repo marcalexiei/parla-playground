@@ -1,0 +1,8 @@
+{
+  "title": "账户",
+  "greeting": "欢迎回来，{name}！",
+  "notifications": "{count, plural, =0 {没有新通知} other {你有 # 条新通知}}",
+  "rank": "你本月获得{place, selectordinal, other {第 # 名}}。",
+  "lastLogin": "上次登录：{when, date, medium} {when, time, short}",
+  "role": "{role, select, admin {你可以管理团队。} member {你是团队成员。} other {你只有只读权限。}}"
+}

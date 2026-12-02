@@ -1,0 +1,16 @@
+{
+  "price": ".input {$currency :string}\n{{合计：{$amount :currency currency=$currency}}}",
+  "distance": "距离：{$km :unit unit=kilometer}",
+  "speed": "最高速度：{$kmh :unit unit=kilometer-per-hour unitDisplay=long maximumFractionDigits=0}",
+  "share": "占比：{$ratio :percent maximumFractionDigits=1}",
+  "views": "浏览量：{$views :number notation=compact}",
+  "date": "今天是{$when :date style=full}",
+  "time": "现在是{$when :time precision=second}",
+  "datetime": "更新于{$when :datetime dateStyle=medium timeStyle=short}",
+  "relative": "截止：{$days :relative unit=day}",
+  "input": {
+    "amount": "金额",
+    "currency": "货币",
+    "days": "距今天数"
+  }
+}

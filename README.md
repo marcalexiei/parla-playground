@@ -16,8 +16,8 @@ pages in React, Solid, Svelte and Vue, each with the component and catalog that 
 | Shared package       | `packages/ui` owns and builds `common`                             |
 | Type errors          | Errors TypeScript really reports, pinned with `@ts-expect-error`   |
 
-Switch among seven locales in the header, Arabic right to left and Russian and Japanese among them; the
-bar below it delays chunks, logs each one fetched and highlights
+Switch among eight locales in the header, Arabic right to left and Russian, Japanese and Chinese among
+them; the bar below it delays chunks, logs each one fetched and highlights
 what changed.
 
 ```sh

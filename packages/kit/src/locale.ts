@@ -17,7 +17,8 @@ const NAMES: Record<string, Partial<Record<string, string>>> = {
     fur: 'furlan',
     ar: 'arap',
     ru: 'rus',
-    ja: 'gjaponÃªs',
+    ja: 'gjaponês',
+    zh: 'cinês',
   },
 };
 

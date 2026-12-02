@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Parla 展示",
+    "tagline": "类型安全的 i18n，按需加载。"
+  },
+  "locale": {
+    "label": "语言"
+  },
+  "loading": "加载中…",
+  "pager": {
+    "previous": "上一页",
+    "next": "下一页",
+    "status": "第 {page, number} 页，共 {total, number} 页"
+  },
+  "footer": "使用 <link>Parla</link> 构建 · {year}"
+}

@@ -195,15 +195,13 @@ input::-moz-range-thumb {
 
 .bubbles {
   display: grid;
-  /* Four bubbles, then three as wide as the four. */
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.75rem 1rem;
   min-height: 17rem;
   padding-bottom: 1rem;
 }
 /* The logo's bubble: its tail is the corner it speaks from. */
 .bubbles li {
-  grid-column: span 3;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -229,9 +227,6 @@ input::-moz-range-thumb {
 .bubbles li[dir='rtl']::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.bubbles li:nth-child(n + 5) {
-  grid-column: span 4;
-}
 .text {
   margin: 0;
   font-size: 1.4rem;
@@ -255,6 +250,20 @@ input::-moz-range-thumb {
   gap: 0.1rem 1rem;
   font-size: 0.875rem;
   color: #dbeafe;
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+/* The bubble's `lang` picks the flag. */
+.name::before {
+  content: '';
+  width: 1.1rem;
+  height: 0.825rem;
+  border-radius: 2px;
+  background: var(--flag) center / cover no-repeat;
+  box-shadow: 0 0 0 1px #fff6;
 }
 .forms {
   display: flex;
@@ -400,12 +409,6 @@ input[type='radio'] {
   .bubbles,
   #pages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .bubbles li:nth-child(n) {
-    grid-column: span 1;
-  }
-  .bubbles li:last-child:nth-child(n) {
-    grid-column: 1 / -1;
   }
 }
 @media (max-width: 40rem) {

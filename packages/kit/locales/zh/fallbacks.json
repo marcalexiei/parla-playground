@@ -1,0 +1,11 @@
+{
+  "welcome": "欢迎光临本店",
+  "cart": "你的购物车",
+  "shipping": "订单满 50 欧元免运费",
+  "returns": "30 天内免费退货",
+  "support": "有问题？我们的团队会在一天内回复。",
+  "legend": {
+    "own": "已翻译",
+    "fallback": "来自{locale}"
+  }
+}

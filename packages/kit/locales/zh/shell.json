@@ -1,0 +1,77 @@
+{
+  "adapters": "所有适配器",
+  "index": "返回首页",
+  "nav": {
+    "label": "场景",
+    "home": "概览",
+    "plurals": "复数与序数",
+    "select": "选择",
+    "formatting": "数字与日期",
+    "richText": "富文本",
+    "lazy": "延迟命名空间",
+    "fallbacks": "不完整的语言",
+    "components": "组件",
+    "sharedPackage": "共享包",
+    "typeErrors": "类型错误"
+  },
+  "home": {
+    "title": "类型安全的消息，每种语言和命名空间一个分块",
+    "intro": "每个页面是一个场景，并附上驱动它的组件和目录。",
+    "try": "在页头切换语言。设置分块延迟后，可以看到 <code>switchLocale</code> 在保留旧文本的同时加载新分块。随后，变化的内容会高亮显示。",
+    "cards": "{count, plural, other {# 个场景}}"
+  },
+  "pages": {
+    "plurals": {
+      "title": "复数与序数",
+      "intro": "同样的消息，分别用 ICU 和 MessageFormat 2 编写。每种语言都有自己的复数类别：阿拉伯语有六个，俄语四个，日语一个。"
+    },
+    "select": {
+      "title": "选择，按分支类型化",
+      "intro": "分支的参数只在使用其键时必填：<code>card</code> 需要 <code>last4</code>，<code>cash</code> 什么都不需要。"
+    },
+    "formatting": {
+      "title": "数字、货币、日期和单位",
+      "intro": "值通过 <code>Intl</code> 按当前语言格式化，因此都会随切换而变化。"
+    },
+    "richText": {
+      "title": "富文本",
+      "intro": "标签会变成 {framework} 元素。调用时为每个标签传入回调，或省略配置中 <code>markup</code> 会渲染的标签。"
+    },
+    "lazy": {
+      "title": "延迟命名空间",
+      "intro": "此页面的命名空间在路由加载器中加载，所以页面从不挂起。下面的面板则在 <code>useParla</code> 中挂起。"
+    },
+    "fallbacks": {
+      "title": "不完整的语言",
+      "intro": "德语不完整，弗留利语缺少几个键。Parla 按配置在构建时补齐每个缺失的键：德语取自英语，弗留利语取自意大利语。没有空白，也不会抛错。"
+    },
+    "components": {
+      "title": "组件",
+      "intro": "每个组件为它读取的命名空间调用 <code>useParla</code>。路由加载器并行加载了两者，所以都不用等待。把 <code>t</code> 作为 prop 传递也可以。"
+    },
+    "sharedPackage": {
+      "title": "来自共享包的命名空间",
+      "intro": "<code>packages/ui</code> 拥有并构建 <code>common</code>。应用像导入自己的命名空间一样导入它。"
+    },
+    "typeErrors": {
+      "title": "Parla 能捕获的类型错误",
+      "intro": "每个错误都是真实的：TypeScript 会检查这个文件，如果错误消失，<code>@ts-expect-error</code> 就会失败。"
+    }
+  },
+  "lab": {
+    "delay": "分块延迟",
+    "showing": "正在显示{locale}",
+    "switching": "正在加载{locale}。所有分块就绪前，页面保持{current}。",
+    "chunks": "{count, plural, =0 {没有分块} other {# 个分块}}",
+    "log": "已获取的分块",
+    "close": "关闭",
+    "clear": "清除",
+    "empty": "尚未获取任何内容。",
+    "pending": "加载中",
+    "fallbacks": "切换语言时显示的加载占位：{count, number}",
+    "highlight": "高亮变化"
+  },
+  "code": {
+    "label": "代码"
+  }
+}
