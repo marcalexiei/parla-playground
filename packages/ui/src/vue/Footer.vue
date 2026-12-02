@@ -13,5 +13,8 @@ const link = (children: VNodeChild): VNodeChild => h('a', { href: PARLA_URL }, [
 </script>
 
 <template>
-  <footer class="footer"><Rich :value="t.common.footer({ year: YEAR, link })" /></footer>
+  <footer class="footer">
+    <Rich :value="t.common.footer({ year: YEAR, link })" />
+    <small>{{ t.common.translations() }}</small>
+  </footer>
 </template>

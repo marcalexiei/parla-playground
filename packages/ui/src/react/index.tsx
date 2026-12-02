@@ -86,5 +86,10 @@ const parlaLink = (children: ReactNode): ReactNode => <a href={PARLA_URL}>{child
 
 export function Footer(): ReactNode {
   const { t } = useParla([common]);
-  return <footer className="footer">{t.common.footer({ year: YEAR, link: parlaLink })}</footer>;
+  return (
+    <footer className="footer">
+      {t.common.footer({ year: YEAR, link: parlaLink })}
+      <small>{t.common.translations()}</small>
+    </footer>
+  );
 }

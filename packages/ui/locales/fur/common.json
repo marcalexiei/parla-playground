@@ -12,5 +12,6 @@
     "next": "Indevant",
     "status": "Pagjine {page, number} di {total, number}"
   },
-  "footer": "Fat cun <link>Parla</link> · {year}"
+  "footer": "Fat cun <link>Parla</link> · {year}",
+  "translations": "Lis traduzions a son stadis fatis in automatic e a puedin jessi imprecisis."
 }

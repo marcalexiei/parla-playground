@@ -12,5 +12,6 @@
     "next": "Далее",
     "status": "Страница {page, number} из {total, number}"
   },
-  "footer": "Сделано с помощью <link>Parla</link> · {year}"
+  "footer": "Сделано с помощью <link>Parla</link> · {year}",
+  "translations": "Переводы созданы автоматически и могут быть неточными."
 }

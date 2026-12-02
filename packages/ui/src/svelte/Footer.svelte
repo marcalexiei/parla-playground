@@ -16,4 +16,5 @@
 <footer class="footer">
   <Rich
     value={t.common.footer({ year: YEAR, link: (children) => ({ snippet: link, children }) })} />
+  <small>{t.common.translations()}</small>
 </footer>

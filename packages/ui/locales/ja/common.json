@@ -12,5 +12,6 @@
     "next": "次へ",
     "status": "{page, number} / {total, number}ページ"
   },
-  "footer": "<link>Parla</link>で構築 · {year}"
+  "footer": "<link>Parla</link>で構築 · {year}",
+  "translations": "翻訳は自動生成されたもので、不正確な場合があります。"
 }

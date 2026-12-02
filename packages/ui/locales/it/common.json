@@ -12,5 +12,6 @@
     "next": "Successiva",
     "status": "Pagina {page, number} di {total, number}"
   },
-  "footer": "Fatto con <link>Parla</link> · {year}"
+  "footer": "Fatto con <link>Parla</link> · {year}",
+  "translations": "Le traduzioni sono state generate automaticamente e potrebbero essere imprecise."
 }

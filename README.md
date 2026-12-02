@@ -18,7 +18,7 @@ pages in React, Solid, Svelte and Vue, each with the component and catalog that 
 
 Switch among eight locales in the header, Arabic right to left and Russian, Japanese and Chinese among
 them; the bar below it delays chunks, logs each one fetched and highlights
-what changed.
+what changed. The translations were generated automatically and may be inaccurate.
 
 ```sh
 pnpm install

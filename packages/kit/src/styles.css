@@ -730,3 +730,8 @@ button[aria-selected='true'] {
   border-block-start: 1px solid var(--line);
   text-align: center;
 }
+.footer small {
+  display: block;
+  margin-block-start: 4px;
+  font-size: 13px;
+}
