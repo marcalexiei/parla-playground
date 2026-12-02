@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a1128" />
+    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Parla showcase</title>
     <script>
@@ -14,34 +15,46 @@
   </head>
   <body>
     <header>
-      <p class="brand">
-        <img src="/favicon.svg" alt="" />
-        Parla showcase
-      </p>
-      <a href="https://github.com/parlajs/parla">GitHub</a>
+      <a class="logo" href="https://parlajs.github.io/parla/">
+        <img src="/src/logo.svg" alt="Parla" width="92" height="32" />
+      </a>
+      <nav aria-label="Parla">
+        <a href="https://parlajs.github.io/parla/">Docs</a>
+        <a href="./" aria-current="page">Showcase</a>
+        <a href="https://parlajs.github.io/parla/blog/">Blog</a>
+        <a href="https://github.com/parlajs/parla">GitHub</a>
+      </nav>
     </header>
     <main>
-      <section class="hero" aria-labelledby="title">
-        <h1 id="title">One typed call.<br />Every language gets it right.</h1>
-        <div class="call">
-          <div class="messages" role="group" aria-label="Message" id="messages"></div>
-          <p class="code"><code id="code"></code></p>
-          <div class="value">
-            <button type="button" id="less" aria-label="One less">−</button>
-            <input type="range" id="value" min="0" max="120" value="3" aria-label="Value" />
-            <button type="button" id="more" aria-label="One more">+</button>
+      <section aria-labelledby="title">
+        <div class="hero">
+          <h1 id="title">One typed call.<br />Every language gets it right.</h1>
+          <div class="editor">
+            <div class="tabs">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="messages" role="group" aria-label="Message" id="messages"></div>
+            </div>
+            <p class="code"><code id="code"></code></p>
+            <div class="value">
+              <button type="button" id="less" aria-label="One less">−</button>
+              <input type="range" id="value" min="0" max="120" value="3" aria-label="Value" />
+              <button type="button" id="more" aria-label="One more">+</button>
+            </div>
           </div>
         </div>
         <ul class="bubbles" id="bubbles"></ul>
+        <p class="note">Translations were generated automatically and may be inaccurate.</p>
       </section>
-      <section class="apps" aria-labelledby="apps">
+      <section aria-labelledby="apps">
         <h2 id="apps">Try it in your framework</h2>
-        <fieldset id="frameworks" aria-labelledby="apps">
-          <!-- adapters -->
-        </fieldset>
-        <ul id="pages">
-          <!-- pages -->
-        </ul>
+        <div class="picker" data-framework="react">
+          <fieldset id="frameworks" aria-labelledby="apps">
+            <!-- adapters -->
+          </fieldset>
+          <ul id="pages">
+            <!-- pages -->
+          </ul>
+        </div>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>

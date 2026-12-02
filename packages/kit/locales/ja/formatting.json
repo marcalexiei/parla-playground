@@ -1,0 +1,16 @@
+{
+  "price": ".input {$currency :string}\n{{合計：{$amount :currency currency=$currency}}}",
+  "distance": "距離：{$km :unit unit=kilometer}",
+  "speed": "最高速度：{$kmh :unit unit=kilometer-per-hour unitDisplay=long maximumFractionDigits=0}",
+  "share": "割合：{$ratio :percent maximumFractionDigits=1}",
+  "views": "閲覧数：{$views :number notation=compact}",
+  "date": "今日は{$when :date style=full}です",
+  "time": "現在の時刻は{$when :time precision=second}です",
+  "datetime": "{$when :datetime dateStyle=medium timeStyle=short}に更新",
+  "relative": "期限：{$days :relative unit=day}",
+  "input": {
+    "amount": "金額",
+    "currency": "通貨",
+    "days": "今日からの日数"
+  }
+}

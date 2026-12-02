@@ -1,0 +1,8 @@
+{
+  "welcome": "おかえりなさい、<strong>{name}</strong>さん。",
+  "terms": "続行すると<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。",
+  "nested": "<link><strong>すべての</strong>変更履歴を読む</link>",
+  "address": "〒100-0001<br/>東京都千代田区例示町1-2<br/>エイダ・ラブレス 様",
+  "plan": "ご利用プラン：<badge>{plan}</badge>、{date, date, long}に更新されます。",
+  "shortcut": "<kbd>Ctrl</kbd> + <kbd>K</kbd>で検索します。"
+}

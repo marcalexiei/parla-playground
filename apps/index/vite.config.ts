@@ -1,5 +1,6 @@
+import { icons } from '@iconify-json/lucide';
 import { parla } from '@parlajs/compiler/vite';
-import { adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
+import { adapterIds, adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
 import type { AdapterId } from '@showcase/kit/adapters.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import { publicDir } from '@showcase/kit/vite.ts';
@@ -8,7 +9,10 @@ import type { Plugin } from 'vite';
 
 import shell from '../../packages/kit/locales/en/shell.json' with { type: 'json' };
 
-const ids = Object.keys(adapters) as Array<AdapterId>;
+import { cards } from './src/cards.ts';
+
+const icon = (name: string): string =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true">${icons.icons[name].body}</svg>`;
 
 /** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
@@ -16,7 +20,7 @@ function adapterLinks(): Plugin {
   const href = (id: AdapterId): string =>
     dev ? `http://localhost:${adapters[id].port}/` : `./${id}/`;
   const radios = (): string =>
-    ids
+    adapterIds
       .map(
         (id) =>
           `<label data-framework="${id}"><input type="radio" name="framework" value="${href(id)}"${id === 'react' ? ' checked' : ''} />${adapters[id].name}</label>`,
@@ -24,7 +28,10 @@ function adapterLinks(): Plugin {
       .join('');
   const links = (): string =>
     pageIds
-      .map((page) => `<li><a href="${href('react')}${pageHref(page)}">${shell.nav[page]}</a></li>`)
+      .map(
+        (page) =>
+          `<li><a href="${href('react')}${pageHref(page)}">${icon(cards[page].icon)}<b>${shell.nav[page]}</b><span>${cards[page].text}</span></a></li>`,
+      )
       .join('');
   return {
     name: 'showcase:adapter-links',

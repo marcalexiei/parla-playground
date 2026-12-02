@@ -12,5 +12,6 @@
     "next": "التالي",
     "status": "الصفحة {page, number} من {total, number}"
   },
-  "footer": "صُنع باستخدام <link>Parla</link> · {year}"
+  "footer": "صُنع باستخدام <link>Parla</link> · {year}",
+  "translations": "أُنشئت الترجمات آليًا وقد تكون غير دقيقة."
 }

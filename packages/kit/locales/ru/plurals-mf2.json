@@ -1,0 +1,4 @@
+{
+  "files": ".input {$count :number}\n.match $count\n0 {{Нет файлов}}\none {{{$count} файл}}\nfew {{{$count} файла}}\nmany {{{$count} файлов}}\n* {{{$count} файла}}",
+  "place": ".input {$place :number select=ordinal}\n.match $place\n* {{{$place}-е место}}"
+}

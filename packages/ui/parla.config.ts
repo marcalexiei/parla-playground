@@ -2,8 +2,8 @@ import { defineConfig } from '@parlajs/compiler';
 
 // The owner fixes the locales: an app may have fewer, not more.
 export default defineConfig({
-  locales: ['en', 'it', 'de', 'fur', 'ar'],
-  fallbacks: { fur: ['it'] },
+  locales: ['en', 'it', 'de', 'es', 'ar', 'ru', 'ja', 'zh'],
+  fallbacks: { es: ['it'] },
   sourceLocale: 'en',
   outDir: 'src/parla',
   // No adapter's: each types the one namespace with its own rich text.

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
-import { adapters } from '@showcase/kit/adapters.ts';
+import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -17,6 +17,7 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.ts';
 
 const { name } = adapters.vue;
+const others = adapterIds.filter((adapter) => adapter !== 'vue');
 const favicon = `${import.meta.env.BASE_URL}favicon.svg`;
 
 const state = fromStore(lab);
@@ -49,13 +50,28 @@ watchEffect(() => {
         <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
         <img class="brand-mark" :src="favicon" alt="" width="40" height="40" />
         <span class="brand-text">
-          <span class="brand-title">
-            {{ t.common.app.title() }} <span class="badge">{{ name }}</span>
-          </span>
+          <span class="brand-title">{{ t.common.app.title() }}</span>
           <span class="brand-tagline">{{ t.common.app.tagline() }}</span>
         </span>
       </a>
-      <a class="index-link" :href="indexHref">{{ t.shell.adapters() }}</a>
+      <div class="adapters">
+        <button
+          type="button"
+          popovertarget="adapters"
+          :aria-label="`${name}, ${t.shell.adapters()}`">
+          {{ name }}
+        </button>
+        <ul id="adapters" popover="auto">
+          <li v-for="adapter in others" :key="adapter">
+            <a :href="adapterHref(adapter, route.id)" :data-framework="adapter">
+              {{ adapters[adapter].name }}
+            </a>
+          </li>
+          <li>
+            <a :href="indexHref">{{ t.shell.index() }}</a>
+          </li>
+        </ul>
+      </div>
       <LocaleSwitcher
         :pending="state.switching"
         @select="(locale) => void switchLocale(parla, locale)" />

@@ -1,0 +1,10 @@
+{
+  "title": "Finalizar compra",
+  "items": ".input {$count :integer}\n.match $count\n0 {{Tu carrito está vacío}}\none {{{$count} artículo en tu carrito}}\n* {{{$count} artículos en tu carrito}}",
+  "add": "Añadir artículo",
+  "remove": "Quitar artículo",
+  "total": "Total: {$amount :currency currency=EUR}",
+  "delivery": "Llega el {$date :date style=long}",
+  "terms": "Al pagar aceptas las {#link}condiciones de venta{/link}.",
+  "pay": "Pagar ahora"
+}

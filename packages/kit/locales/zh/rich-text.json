@@ -1,0 +1,8 @@
+{
+  "welcome": "欢迎回来，<strong>{name}</strong>。",
+  "terms": "继续即表示你接受<terms>使用条款</terms>和<privacy>隐私政策</privacy>。",
+  "nested": "<link>阅读<strong>完整</strong>更新日志</link>",
+  "address": "北京市东城区示例路 12 号<br/>100010<br/>阿达·洛芙莱斯 收",
+  "plan": "你的套餐：<badge>{plan}</badge>，将于{date, date, long}续订。",
+  "shortcut": "按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 搜索。"
+}

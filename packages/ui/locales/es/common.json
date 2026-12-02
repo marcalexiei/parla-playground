@@ -1,0 +1,17 @@
+{
+  "app": {
+    "title": "Parla, el escaparate",
+    "tagline": "i18n con tipos, cargada cuando hace falta."
+  },
+  "locale": {
+    "label": "Idioma"
+  },
+  "loading": "Cargando…",
+  "pager": {
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "status": "Página {page, number} de {total, number}"
+  },
+  "footer": "Hecho con <link>Parla</link> · {year}",
+  "translations": "Las traducciones se generaron automáticamente y pueden ser inexactas."
+}

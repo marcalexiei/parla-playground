@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/solid';
-import { adapters } from '@showcase/kit/adapters.ts';
+import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -18,6 +18,7 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.js';
 
 const { name } = adapters.solid;
+const others = adapterIds.filter((adapter) => adapter !== 'solid');
 
 export function App(): Element {
   const { t } = useParla([shell, common]);
@@ -58,15 +59,32 @@ export function App(): Element {
             height={40}
           />
           <span class="brand-text">
-            <span class="brand-title">
-              {t().common.app.title()} <span class="badge">{name}</span>
-            </span>
+            <span class="brand-title">{t().common.app.title()}</span>
             <span class="brand-tagline">{t().common.app.tagline()}</span>
           </span>
         </a>
-        <a class="index-link" href={indexHref}>
-          {t().shell.adapters()}
-        </a>
+        <div class="adapters">
+          <button
+            type="button"
+            popovertarget="adapters"
+            aria-label={`${name}, ${t().shell.adapters()}`}>
+            {name}
+          </button>
+          <ul id="adapters" popover="auto">
+            <For each={others}>
+              {(adapter) => (
+                <li>
+                  <a href={adapterHref(adapter, route().id)} data-framework={adapter}>
+                    {adapters[adapter].name}
+                  </a>
+                </li>
+              )}
+            </For>
+            <li>
+              <a href={indexHref}>{t().shell.index()}</a>
+            </li>
+          </ul>
+        </div>
         <LocaleSwitcher
           pending={state().switching}
           onSelect={(locale) => {

@@ -14,4 +14,6 @@ export const adapters = {
 
 export type AdapterId = keyof typeof adapters;
 
+export const adapterIds = Object.keys(adapters) as Array<AdapterId>;
+
 export const INDEX_PORT = 5173;

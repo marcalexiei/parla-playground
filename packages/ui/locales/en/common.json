@@ -12,5 +12,6 @@
     "next": "Next",
     "status": "Page {page, number} of {total, number}"
   },
-  "footer": "Built with <link>Parla</link> · {year}"
+  "footer": "Built with <link>Parla</link> · {year}",
+  "translations": "Translations were generated automatically and may be inaccurate."
 }

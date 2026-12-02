@@ -1,4 +1,4 @@
-/* The index's and the apps' one theme: the logo's blues on navy. */
+/* The apps' theme, the logo's blues on navy; the index sets its own neutrals. */
 :root {
   color-scheme: dark;
   --blue: #2563eb;
@@ -13,18 +13,22 @@
   color: var(--ink);
   background: var(--paper);
 }
-/* Each framework's own color, on its app and in the index. */
+/* Each framework's own color and icon (Simple Icons, CC0), on its app and in the index. */
 [data-framework='react'] {
   --framework: #61dafb;
+  --icon: url('./icons/react.svg');
 }
 [data-framework='solid'] {
   --framework: #5b94e0;
+  --icon: url('./icons/solid.svg');
 }
 [data-framework='svelte'] {
   --framework: #ff6a3d;
+  --icon: url('./icons/svelte.svg');
 }
 [data-framework='vue'] {
   --framework: #42d392;
+  --icon: url('./icons/vue.svg');
 }
 * {
   box-sizing: border-box;

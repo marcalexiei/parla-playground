@@ -1,0 +1,7 @@
+{
+  "loaded": "Esta línea viene del namespace <code>lazy</code>. El loader de la ruta la descargó junto con el código de la página, así que la página apareció completa.",
+  "show": "Mostrar el panel de la cuenta",
+  "hide": "Ocultar el panel de la cuenta",
+  "suspending": "En suspense en useParla hasta que llegue el chunk de la cuenta…",
+  "cached": "Un chunk cargado queda en caché: oculta el panel, vuelve a mostrarlo y aparece al instante."
+}

@@ -1,0 +1,8 @@
+{
+  "welcome": "С возвращением, <strong>{name}</strong>.",
+  "terms": "Продолжая, вы принимаете <terms>условия использования</terms> и <privacy>политику конфиденциальности</privacy>.",
+  "nested": "<link>Читать <strong>полный</strong> список изменений</link>",
+  "address": "Ада Лавлейс<br/>ул. Примерная, 12<br/>Москва",
+  "plan": "Ваш тариф: <badge>{plan}</badge>, продлевается {date, date, long}.",
+  "shortcut": "Нажмите <kbd>Ctrl</kbd> + <kbd>K</kbd> для поиска."
+}

@@ -1,0 +1,4 @@
+{
+  "payment": ".input {$method :string}\n.match $method\ncard {{已使用尾号 {$last4} 的银行卡付款}}\ntransfer {{已通过银行转账付款，参考号 {$reference}}}\ncash {{货到付款，现金支付}}\n* {{待付款}}",
+  "role": ".input {$role :string}\n.match $role\nadmin {{你可以管理团队}}\nmember {{你在团队中}}\n* {{你只有只读权限}}"
+}

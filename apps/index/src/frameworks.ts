@@ -1,9 +1,18 @@
+const picker = document.querySelector<HTMLElement>('.picker');
 const links = [...document.querySelectorAll<HTMLAnchorElement>('#pages a')];
+const names = [...document.querySelectorAll<HTMLElement>('.framework-name')];
 
 function follow(): void {
   const checked = document.querySelector<HTMLInputElement>('#frameworks :checked');
+  const label = checked?.closest('label');
   for (const link of links) {
     link.href = `${checked?.value ?? ''}${link.hash}`;
+  }
+  for (const name of names) {
+    name.textContent = label?.textContent ?? '';
+  }
+  if (picker) {
+    picker.dataset.framework = label?.dataset.framework;
   }
 }
 

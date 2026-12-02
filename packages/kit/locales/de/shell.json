@@ -1,5 +1,6 @@
 {
   "adapters": "Alle Adapter",
+  "index": "Zurück zur Übersicht",
   "nav": {
     "label": "Szenarien",
     "home": "Überblick",
@@ -18,7 +19,7 @@
   "pages": {
     "plurals": {
       "title": "Plural und Ordinalzahlen",
-      "intro": "Dieselben Texte in ICU und in MessageFormat 2. Jede Sprache hat eigene Pluralkategorien: Arabisch hat sechs."
+      "intro": "Dieselben Texte in ICU und in MessageFormat 2. Jede Sprache hat eigene Pluralkategorien: Arabisch hat sechs, Russisch vier, Japanisch eine."
     },
     "formatting": {
       "title": "Zahlen, Währungen, Daten und Einheiten",
@@ -26,7 +27,7 @@
     },
     "fallbacks": {
       "title": "Unvollständige Sprachen",
-      "intro": "Deutsch ist unvollständig, und dem Friaulischen fehlen einige Schlüssel. Parla füllt jeden fehlenden Schlüssel beim Build, wie seine Konfiguration es sagt: Deutsch aus Englisch, Friaulisch aus Italienisch. Nichts bleibt leer, nichts wirft."
+      "intro": "Deutsch ist unvollständig, und dem Spanischen fehlen einige Schlüssel. Parla füllt jeden fehlenden Schlüssel beim Build, wie es in der Konfiguration steht: Deutsch aus Englisch, Spanisch aus Italienisch. Nichts bleibt leer, nichts wirft einen Fehler."
     }
   },
   "lab": {

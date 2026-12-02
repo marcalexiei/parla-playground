@@ -11,13 +11,14 @@ pages in React, Solid, Svelte and Vue, each with the component and catalog that 
 | Numbers and dates    | `Intl` formatting, and a custom `:relative` function               |
 | Rich text            | Tags as the framework's elements; default `markup` from the config |
 | Lazy namespaces      | Loaded in a route loader versus waiting in `useParla`              |
-| Partial locales      | `de` falls back to English; Friulian to Italian                    |
+| Partial locales      | `de` falls back to English; Spanish to Italian                     |
 | Components           | Each component calls `useParla` for what it reads                  |
 | Shared package       | `packages/ui` owns and builds `common`                             |
 | Type errors          | Errors TypeScript really reports, pinned with `@ts-expect-error`   |
 
-Switch locale in the header; the bar below it delays chunks, logs each one fetched and highlights
-what changed.
+Switch among eight locales in the header, Arabic right to left and Russian, Japanese and Chinese among
+them; the bar below it delays chunks, logs each one fetched and highlights
+what changed. The translations were generated automatically and may be inaccurate.
 
 ```sh
 pnpm install

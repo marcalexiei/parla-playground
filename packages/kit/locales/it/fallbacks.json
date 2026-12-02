@@ -6,6 +6,6 @@
   "support": "Domande? Il nostro team risponde entro un giorno.",
   "legend": {
     "own": "tradotto",
-    "fallback": "da {locale}"
+    "fallback": "in {locale}"
   }
 }
