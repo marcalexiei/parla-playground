@@ -241,7 +241,12 @@ const buttons = examples.map((one) => {
 });
 element('messages').append(...buttons);
 
-input.addEventListener('input', render);
+// A drag renders where it stops, not at every step it passes.
+let settle: ReturnType<typeof setTimeout> | undefined;
+input.addEventListener('input', () => {
+  clearTimeout(settle);
+  settle = setTimeout(render, 120);
+});
 element('less').addEventListener('click', () => {
   input.stepDown();
   render();
