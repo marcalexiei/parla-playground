@@ -16,7 +16,7 @@
   },
   "home": {
     "title": "类型安全的消息，每种语言和命名空间一个分块",
-    "intro": "每个页面是一个场景，并附上驱动它的组件和目录。",
+    "intro": "每个页面是一个场景，并附上驱动它的组件和消息目录。",
     "try": "在页头切换语言。设置分块延迟后，可以看到 <code>switchLocale</code> 在保留旧文本的同时加载新分块。随后，变化的内容会高亮显示。",
     "cards": "{count, plural, other {# 个场景}}"
   },
@@ -26,7 +26,7 @@
       "intro": "同样的消息，分别用 ICU 和 MessageFormat 2 编写。每种语言都有自己的复数类别：阿拉伯语有六个，俄语四个，日语一个。"
     },
     "select": {
-      "title": "选择，按分支类型化",
+      "title": "选择：每个分支各有类型",
       "intro": "分支的参数只在使用其键时必填：<code>card</code> 需要 <code>last4</code>，<code>cash</code> 什么都不需要。"
     },
     "formatting": {

@@ -1,6 +1,6 @@
 import { createParla, direction } from '@parlajs/core';
 import type { Locale, Translations } from '@parlajs/core';
-import { localeName } from '@showcase/kit/locale.ts';
+import { localeLabel } from '@showcase/kit/locale.ts';
 
 import { startFrameworks } from './frameworks.ts';
 import { catalog } from './parla/catalog.js';
@@ -159,7 +159,7 @@ function render(): void {
     const [fallback = ''] = catalog.fallbacks?.[locale] ?? [];
     const borrowed = texts.get(fallback) === texts.get(locale);
     bubble.name.textContent =
-      localeName(locale) + (borrowed ? `, from ${localeName(fallback)}` : '');
+      localeLabel(locale) + (borrowed ? `, from ${localeLabel(fallback)}` : '');
     showForms(bubble, value);
   }
 }

@@ -9,8 +9,8 @@
   "loading": "Загрузка…",
   "pager": {
     "previous": "Назад",
-    "next": "Вперёд",
+    "next": "Далее",
     "status": "Страница {page, number} из {total, number}"
   },
-  "footer": "Сделано на <link>Parla</link> · {year}"
+  "footer": "Сделано с помощью <link>Parla</link> · {year}"
 }

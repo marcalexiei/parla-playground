@@ -1,5 +1,5 @@
 {
-  "title": "お会計",
+  "title": "購入手続き",
   "items": ".input {$count :integer}\n.match $count\n0 {{カートは空です}}\n* {{カートに{$count}点の商品があります}}",
   "add": "商品を追加",
   "remove": "商品を削除",

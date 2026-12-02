@@ -3,6 +3,6 @@
   "cart": "Il to carel",
   "legend": {
     "own": "tradot",
-    "fallback": "di {locale}"
+    "fallback": "par {locale}"
   }
 }

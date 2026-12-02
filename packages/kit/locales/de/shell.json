@@ -27,7 +27,7 @@
     },
     "fallbacks": {
       "title": "Unvollständige Sprachen",
-      "intro": "Deutsch ist unvollständig, und dem Friaulischen fehlen einige Schlüssel. Parla füllt jeden fehlenden Schlüssel beim Build, wie seine Konfiguration es sagt: Deutsch aus Englisch, Friaulisch aus Italienisch. Nichts bleibt leer, nichts wirft."
+      "intro": "Deutsch ist unvollständig, und dem Friaulischen fehlen einige Schlüssel. Parla füllt jeden fehlenden Schlüssel beim Build, wie es in der Konfiguration steht: Deutsch aus Englisch, Friaulisch aus Italienisch. Nichts bleibt leer, nichts wirft einen Fehler."
     }
   },
   "lab": {

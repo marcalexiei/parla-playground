@@ -10,6 +10,9 @@ const NAMES: Record<string, Partial<Record<string, string>>> = {
   it: { fur: 'friulano' },
   de: { fur: 'Friaulisch' },
   ar: { fur: 'الفريلايان' },
+  ru: { fur: 'фриульский' },
+  ja: { fur: 'フリウリ語' },
+  zh: { fur: '弗留利语' },
   fur: {
     en: 'inglês',
     it: 'talian',
@@ -22,13 +25,16 @@ const NAMES: Record<string, Partial<Record<string, string>>> = {
   },
 };
 
-/** `locale`'s name in `inLocale`, e.g. "Deutsch" or "tedesco". */
-export function localeName(locale: string, inLocale: string = locale): string {
-  const name =
-    NAMES[inLocale]?.[locale] ??
-    NAMES['*']?.[locale] ??
-    new Intl.DisplayNames([inLocale], { type: 'language' }).of(locale) ??
-    locale;
+/** `locale`'s name in `inLocale`, cased for mid-sentence, e.g. "Deutsch" or "tedesco". */
+export const localeName = (locale: string, inLocale: string = locale): string =>
+  NAMES[inLocale]?.[locale] ??
+  NAMES['*']?.[locale] ??
+  new Intl.DisplayNames([inLocale], { type: 'language' }).of(locale) ??
+  locale;
+
+/** `localeName`, capitalized to stand alone as a label. */
+export function localeLabel(locale: string, inLocale: string = locale): string {
+  const name = localeName(locale, inLocale);
   return name.charAt(0).toLocaleUpperCase(inLocale) + name.slice(1);
 }
 
