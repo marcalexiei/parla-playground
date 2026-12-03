@@ -204,7 +204,7 @@ button[aria-selected='true'] {
 }
 /* The index has no framework: the logo stands for it. */
 .adapters a:not([data-framework])::before {
-  background: url('/mark.svg') center / contain no-repeat;
+  background: url('/favicon.svg') center / contain no-repeat;
   mask: none;
 }
 .locale-switcher > button.pending {
