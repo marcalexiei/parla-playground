@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: marcalexiei/github-actions/setup-node-and-pnpm@9e41f021a03c7cef0f36d6939c6633189289cf07 # v4.1.0
+      - run: pnpm format:check
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Node from `.nvmrc`, pnpm from `packageManager`; Parla comes from the tarballs in `vendor/parla`.
+      - uses: marcalexiei/github-actions/setup-node-and-pnpm@9e41f021a03c7cef0f36d6939c6633189289cf07 # v4.1.0
+      - run: pnpm typecheck
+      # After typecheck: type-aware rules read the types `parla build` writes.
+      - name: Lint
+        run: pnpm lint:ci
+      - run: pnpm check
