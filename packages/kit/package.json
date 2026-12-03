@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@parlajs/compiler": "0.0.0",
-    "@parlajs/core": "0.0.0"
+    "@parlajs/core": "0.0.0",
+    "@parlajs/format-icu": "0.0.0",
+    "@parlajs/format-mf2": "0.0.0"
   },
   "devDependencies": {
     "typescript": "7.0.2",
