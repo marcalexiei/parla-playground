@@ -245,8 +245,8 @@ input::-moz-range-thumb {
   /* Overlapping by a pixel hides the seam. */
   inset-block-start: calc(100% - 1px);
   inset-inline-start: 0;
-  width: 1.3rem;
-  height: 0.85rem;
+  width: 2rem;
+  height: 1.4rem;
   background: var(--blue);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
