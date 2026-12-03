@@ -16,7 +16,10 @@
   <body>
     <header>
       <a class="logo" href="https://parlajs.github.io/parla/">
-        <img src="/src/logo.svg" alt="Parla" width="92" height="32" />
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/src/logo-dark.svg" />
+          <img src="/src/logo.svg" alt="Parla" width="81" height="32" />
+        </picture>
       </a>
       <nav aria-label="Parla">
         <a href="https://parlajs.github.io/parla/">Docs</a>
