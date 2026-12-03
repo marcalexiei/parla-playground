@@ -384,6 +384,12 @@ importers:
       '@parlajs/core':
         specifier: file:../../vendor/parla/parlajs-core-0.0.0.tgz
         version: file:vendor/parla/parlajs-core-0.0.0.tgz
+      '@parlajs/format-icu':
+        specifier: file:../../vendor/parla/parlajs-format-icu-0.0.0.tgz
+        version: file:vendor/parla/parlajs-format-icu-0.0.0.tgz
+      '@parlajs/format-mf2':
+        specifier: file:../../vendor/parla/parlajs-format-mf2-0.0.0.tgz
+        version: file:vendor/parla/parlajs-format-mf2-0.0.0.tgz
     devDependencies:
       typescript:
         specifier: 7.0.2
@@ -400,6 +406,9 @@ importers:
       '@parlajs/core':
         specifier: file:../../vendor/parla/parlajs-core-0.0.0.tgz
         version: file:vendor/parla/parlajs-core-0.0.0.tgz
+      '@parlajs/format-icu':
+        specifier: file:../../vendor/parla/parlajs-format-icu-0.0.0.tgz
+        version: file:vendor/parla/parlajs-format-icu-0.0.0.tgz
       '@parlajs/react':
         specifier: file:../../vendor/parla/parlajs-react-0.0.0.tgz
         version: file:vendor/parla/parlajs-react-0.0.0.tgz(react@19.3.1)

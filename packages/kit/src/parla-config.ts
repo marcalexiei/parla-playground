@@ -1,6 +1,10 @@
 import { defineConfig } from '@parlajs/compiler';
+import { icu } from '@parlajs/format-icu';
+import { mf2 } from '@parlajs/format-mf2';
 
 export const catalog = (file: string): string => `../../packages/kit/locales/{locale}/${file}.json`;
+
+export const formats = { icu, mf2 };
 
 export const locales = {
   locales: ['en', 'it', 'de', 'es', 'ar', 'ru', 'ja', 'zh'],
@@ -15,6 +19,7 @@ export const parlaConfig = (runtime: string): ReturnType<typeof defineConfig> =>
     ...locales,
     outDir: 'src/parla',
     runtime,
+    formats,
     functions: { relative: 'number' },
     markup: ['strong', 'code', 'br'],
     namespaces: {
