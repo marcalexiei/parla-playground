@@ -8,7 +8,7 @@ export default defineConfig({
   extends: [baseConfig, typescriptConfig],
 
   // `parla build` writes `src/parla/`.
-  ignorePatterns: ['**/src/parla/**', 'vendor/**'],
+  ignorePatterns: ['**/src/parla/**'],
 
   env: {
     browser: true,

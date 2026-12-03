@@ -26,10 +26,10 @@ function payment(t: Translations<typeof select>, method: Method): [call: string,
   if (method === 'cash') {
     return ["{ method: 'cash' }", t.select.payment({ method })];
   }
-  // `voucher` has no branch of its own.
+  // An unlisted literal is a type error; as a `string`, `voucher` reaches `*`.
   return [
-    "{ method: 'voucher', last4: '', reference: '' }",
-    t.select.payment({ method, last4: '', reference: '' }),
+    "{ method: 'voucher' as string, last4: '', reference: '' }",
+    t.select.payment({ method: method as string, last4: '', reference: '' }),
   ];
 }
 

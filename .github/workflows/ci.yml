@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node from `.nvmrc`, pnpm from `packageManager`; Parla comes from the tarballs in `vendor/parla`.
+      # Node from `.nvmrc`, pnpm from `packageManager`.
       - uses: marcalexiei/github-actions/setup-node-and-pnpm@9e41f021a03c7cef0f36d6939c6633189289cf07 # v4.1.0
       - run: pnpm typecheck
       # After typecheck: type-aware rules read the types `parla build` writes.

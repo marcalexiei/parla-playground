@@ -7,8 +7,8 @@
     "packages/*": {},
     "packages/ui": {
       "entry": ["parla.config.ts"],
-      // Imported by what `parla build` writes and what Solid's JSX compiles to.
-      "ignoreDependencies": ["@parlajs/core", "@solidjs/web"]
+      // Imported by what Solid's JSX compiles to.
+      "ignoreDependencies": ["@solidjs/web"]
     }
   }
 }

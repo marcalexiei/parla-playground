@@ -181,17 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@parlajs/core': file:./vendor/parla/parlajs-core-0.0.0.tgz
-  '@parlajs/react': file:./vendor/parla/parlajs-react-0.0.0.tgz
-  '@parlajs/solid': file:./vendor/parla/parlajs-solid-0.0.0.tgz
-  '@parlajs/svelte': file:./vendor/parla/parlajs-svelte-0.0.0.tgz
-  '@parlajs/vue': file:./vendor/parla/parlajs-vue-0.0.0.tgz
-  '@parlajs/compiler': file:./vendor/parla/parlajs-compiler-0.0.0.tgz
-  '@parlajs/format-icu': file:./vendor/parla/parlajs-format-icu-0.0.0.tgz
-  '@parlajs/format-mf2': file:./vendor/parla/parlajs-format-mf2-0.0.0.tgz
-  '@parlajs/x18n-plugin': file:./vendor/parla/parlajs-x18n-plugin-0.0.0.tgz
-
 importers:
 
   .:
@@ -203,8 +192,8 @@ importers:
         specifier: 1.10.0
         version: 1.10.0(oxlint-tsgolint@7.0.2008)(oxlint@1.95.0(oxlint-tsgolint@7.0.2008))
       '@parlajs/x18n-plugin':
-        specifier: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz
-        version: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz(@x18n/core@0.1.14(typescript@7.0.2))(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(@x18n/core@0.1.14(typescript@7.0.2))(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@x18n/cli':
         specifier: 0.1.14
         version: 0.1.14(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
@@ -227,8 +216,8 @@ importers:
   apps/index:
     dependencies:
       '@parlajs/core':
-        specifier: file:../../vendor/parla/parlajs-core-0.0.0.tgz
-        version: file:vendor/parla/parlajs-core-0.0.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -237,8 +226,8 @@ importers:
         specifier: 1.2.159
         version: 1.2.159
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -249,8 +238,8 @@ importers:
   apps/react:
     dependencies:
       '@parlajs/react':
-        specifier: file:../../vendor/parla/parlajs-react-0.0.0.tgz
-        version: file:vendor/parla/parlajs-react-0.0.0.tgz(react@19.3.1)
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(react@19.3.1)
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -265,8 +254,8 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@types/react':
         specifier: 19.3.1
         version: 19.3.1
@@ -286,8 +275,8 @@ importers:
   apps/solid:
     dependencies:
       '@parlajs/solid':
-        specifier: file:../../vendor/parla/parlajs-solid-0.0.0.tgz
-        version: file:vendor/parla/parlajs-solid-0.0.0.tgz(solid-js@2.0.4)
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(solid-js@2.0.4)
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -302,8 +291,8 @@ importers:
         version: 2.0.4
     devDependencies:
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@solidjs/vite-plugin':
         specifier: 3.0.1
         version: 3.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
@@ -317,8 +306,8 @@ importers:
   apps/svelte:
     dependencies:
       '@parlajs/svelte':
-        specifier: file:../../vendor/parla/parlajs-svelte-0.0.0.tgz
-        version: file:vendor/parla/parlajs-svelte-0.0.0.tgz(svelte@5.59.2)
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(svelte@5.59.2)
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -330,8 +319,8 @@ importers:
         version: 5.59.2
     devDependencies:
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.3.2
         version: 7.3.2(svelte@5.59.2)(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
@@ -348,8 +337,8 @@ importers:
   apps/vue:
     dependencies:
       '@parlajs/vue':
-        specifier: file:../../vendor/parla/parlajs-vue-0.0.0.tgz
-        version: file:vendor/parla/parlajs-vue-0.0.0.tgz(vue@3.5.46(typescript@6.0.3))
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(vue@3.5.46(typescript@6.0.3))
       '@showcase/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -361,8 +350,8 @@ importers:
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@vitejs/plugin-vue':
         specifier: 6.0.11
         version: 6.0.11(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
@@ -379,17 +368,17 @@ importers:
   packages/kit:
     dependencies:
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@parlajs/core':
-        specifier: file:../../vendor/parla/parlajs-core-0.0.0.tgz
-        version: file:vendor/parla/parlajs-core-0.0.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
       '@parlajs/format-icu':
-        specifier: file:../../vendor/parla/parlajs-format-icu-0.0.0.tgz
-        version: file:vendor/parla/parlajs-format-icu-0.0.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
       '@parlajs/format-mf2':
-        specifier: file:../../vendor/parla/parlajs-format-mf2-0.0.0.tgz
-        version: file:vendor/parla/parlajs-format-mf2-0.0.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
     devDependencies:
       typescript:
         specifier: 7.0.2
@@ -401,26 +390,26 @@ importers:
   packages/ui:
     devDependencies:
       '@parlajs/compiler':
-        specifier: file:../../vendor/parla/parlajs-compiler-0.0.0.tgz
-        version: file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.0
+        version: 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@parlajs/core':
-        specifier: file:../../vendor/parla/parlajs-core-0.0.0.tgz
-        version: file:vendor/parla/parlajs-core-0.0.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
       '@parlajs/format-icu':
-        specifier: file:../../vendor/parla/parlajs-format-icu-0.0.0.tgz
-        version: file:vendor/parla/parlajs-format-icu-0.0.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
       '@parlajs/react':
-        specifier: file:../../vendor/parla/parlajs-react-0.0.0.tgz
-        version: file:vendor/parla/parlajs-react-0.0.0.tgz(react@19.3.1)
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(react@19.3.1)
       '@parlajs/solid':
-        specifier: file:../../vendor/parla/parlajs-solid-0.0.0.tgz
-        version: file:vendor/parla/parlajs-solid-0.0.0.tgz(solid-js@2.0.4)
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(solid-js@2.0.4)
       '@parlajs/svelte':
-        specifier: file:../../vendor/parla/parlajs-svelte-0.0.0.tgz
-        version: file:vendor/parla/parlajs-svelte-0.0.0.tgz(svelte@5.59.2)
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(svelte@5.59.2)
       '@parlajs/vue':
-        specifier: file:../../vendor/parla/parlajs-vue-0.0.0.tgz
-        version: file:vendor/parla/parlajs-vue-0.0.0.tgz(vue@3.5.46(typescript@6.0.3))
+        specifier: ^0.1.0
+        version: 0.1.0(@parlajs/core@0.1.0)(vue@3.5.46(typescript@6.0.3))
       '@solidjs/web':
         specifier: 2.0.4
         version: 2.0.4(solid-js@2.0.4)
@@ -1318,9 +1307,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@parlajs/compiler@file:vendor/parla/parlajs-compiler-0.0.0.tgz':
-    resolution: {integrity: sha512-vxMsmxCBSHOARTWQdVsVM+tYZ2Be9EtUQyXC6U98Mw7c2f3PT6+wdoa/Lm+bVnzBqcGng74rHbIE0IbMctnpSw==, tarball: file:vendor/parla/parlajs-compiler-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/compiler@0.1.0':
+    resolution: {integrity: sha512-BNggohuUKl0TRxJTrY3ChGjX05Osx5e5LP11cjXc6RV+uJTE8mwiY72c5zXF26mBF3FiTXe5C16jUeeTeY4V1g==}
     engines: {node: ^22.18 || ^24 || >=26}
     hasBin: true
     peerDependencies:
@@ -1329,52 +1317,48 @@ packages:
       vite:
         optional: true
 
-  '@parlajs/core@file:vendor/parla/parlajs-core-0.0.0.tgz':
-    resolution: {integrity: sha512-fikm+aJUvuvgyKkjTOSoUdPdNmfSWDPYjMvSaJ2vI3tCF3D5y7yo3ock9PFWG0h+ZI/rAzVgwC+Em4MueyUlIg==, tarball: file:vendor/parla/parlajs-core-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/core@0.1.0':
+    resolution: {integrity: sha512-maNnqtWhn+6SO9pwUky/V3nhLtkQI0hfJRuoITgTaH/kC2r4zmx7cw8bD+vDo1G1FhR1qvCGfwwZUZSbaZCzGQ==}
     engines: {node: ^22.18 || ^24 || >=26}
 
-  '@parlajs/format-icu@file:vendor/parla/parlajs-format-icu-0.0.0.tgz':
-    resolution: {integrity: sha512-O7mAOJfqLjda1FFF4CwyD8S/anu7nXkKGKOcEQzOfozkh1Rmz7DsFWfZFL3cDiucv4LRzuIJqzt0FAnrdFa5Lg==, tarball: file:vendor/parla/parlajs-format-icu-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/format-icu@0.1.0':
+    resolution: {integrity: sha512-rbr7F4x7qjFd+JpGi3o3Ab0rnuzNVHbXARk3QGeMSTRn9im9x5a5C/+VGIvvkhWNOZFTGolBvnFM5QyO7iLmPw==}
     engines: {node: ^22.18 || ^24 || >=26}
 
-  '@parlajs/format-mf2@file:vendor/parla/parlajs-format-mf2-0.0.0.tgz':
-    resolution: {integrity: sha512-Xo0pRXXRGu+7AJeb42JcMYXMucCcSH5cbXYG9+x7gJ9SNkfyIu0jxqgGRgf/ixD53ih4Nc7aMYOnVpOw+ZxFzA==, tarball: file:vendor/parla/parlajs-format-mf2-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/format-mf2@0.1.0':
+    resolution: {integrity: sha512-TPxOLyhm+ib4QQFbA8hS/aD1FBD0NwH32EUTRw0m8CGGP09/hwRtqLUdUvoaQphR39RNTPtKfj0C4/BhzBBRzg==}
     engines: {node: ^22.18 || ^24 || >=26}
 
-  '@parlajs/react@file:vendor/parla/parlajs-react-0.0.0.tgz':
-    resolution: {integrity: sha512-sGUzUrPWxxe9EvEPlykDXswH8FG65Nx94vVjm2xHB2UYQ/vY8bhO10h6xsXgS6cQx2+HXfaddf751zBFzYzh0A==, tarball: file:vendor/parla/parlajs-react-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/react@0.1.0':
+    resolution: {integrity: sha512-siHDMyMBghzOddgvrEHD0riUSKaO6fjyl0Tf8/5uo+CQYYW7va3fRJig6Zun9g4wySmbQZl4UNzQBwDFoWERsQ==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
+      '@parlajs/core': ^0.1.0
       react: ^19.0.0
 
-  '@parlajs/solid@file:vendor/parla/parlajs-solid-0.0.0.tgz':
-    resolution: {integrity: sha512-I0bLeTkx8I9SXpr8faz7PMKdDjIrmGHaQy2WmN1eROUY1L2Ru1Jq00ZuxyEQf8KCQsBrnwIl+TfnsHd2qQEIZw==, tarball: file:vendor/parla/parlajs-solid-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/solid@0.1.0':
+    resolution: {integrity: sha512-VlZZeicAZiZ6nDXESHLCMLcSzROW4c+rtNVpzWDuXjq/T7+4/Gy1nrKDE9bMV2+U/LwtOMWb3Atuya8L7rjhPg==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
+      '@parlajs/core': ^0.1.0
       solid-js: ^2.0.0
 
-  '@parlajs/svelte@file:vendor/parla/parlajs-svelte-0.0.0.tgz':
-    resolution: {integrity: sha512-r/rXBweMA83eYJC8Vb1Ez3vPaBNc991U10AyG1l6ANcB6jVq3JnIgiWJcrkm2HtPsiW+8BC12ACM7qQrpnGdHQ==, tarball: file:vendor/parla/parlajs-svelte-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/svelte@0.1.0':
+    resolution: {integrity: sha512-yiV+wpJQm4arKUjfXjEmPFlV/msrONywdiShPfC6DC0PeLsH8Y1DegLm2lnWqg6AURtGZZWtM+580ixJfL7h4g==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
+      '@parlajs/core': ^0.1.0
       svelte: ^5.36.0
 
-  '@parlajs/vue@file:vendor/parla/parlajs-vue-0.0.0.tgz':
-    resolution: {integrity: sha512-dpTPqQBRcDMVKAzLiJV8GmZrcjmEbbuLztWhsNcgWn+ULygEcayZsNQPeReE3Q2wxgdFN0VqHfKSew9erFSOEw==, tarball: file:vendor/parla/parlajs-vue-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/vue@0.1.0':
+    resolution: {integrity: sha512-JlIrLkF/sjflslp7eEitQqj4pxpqcaTbv5wQzNrnsdquBLGSLkdvQ2nDpGbMltCtgVPHxB+xLWsu1OqF2VCJTQ==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
+      '@parlajs/core': ^0.1.0
       vue: ^3.5.0
 
-  '@parlajs/x18n-plugin@file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz':
-    resolution: {integrity: sha512-BRbviStSxZM9uHL4mHfjt5pBY9Ee9bmPbmy0pcBD6ycFbUOHd5t+Z6BVQO0w19iKJhifbPLYwvbehpqumlJk3A==, tarball: file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz}
-    version: 0.0.0
+  '@parlajs/x18n-plugin@0.1.0':
+    resolution: {integrity: sha512-B/ZqX/69G5z+48VKCv2+tiGvfJsLwS7jNArkKVZGGQcmE7tkvWR+2el4TN4jN4QB+PdkkwbcyCzX8TqDjybcKA==}
     engines: {node: ^22.18 || ^24 || >=26}
     peerDependencies:
       '@x18n/core': ^0.1.14
@@ -2912,50 +2896,48 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.95.0':
     optional: true
 
-  '@parlajs/compiler@file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))':
+  '@parlajs/compiler@0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@parlajs/format-icu': file:vendor/parla/parlajs-format-icu-0.0.0.tgz
-      '@parlajs/format-mf2': file:vendor/parla/parlajs-format-mf2-0.0.0.tgz
       messageformat: 4.1.0
     optionalDependencies:
       vite: 8.3.8(jiti@2.7.0)(yaml@2.9.1)
 
-  '@parlajs/core@file:vendor/parla/parlajs-core-0.0.0.tgz': {}
+  '@parlajs/core@0.1.0': {}
 
-  '@parlajs/format-icu@file:vendor/parla/parlajs-format-icu-0.0.0.tgz':
+  '@parlajs/format-icu@0.1.0':
     dependencies:
       '@messageformat/icu-messageformat-1': 0.13.0
       '@messageformat/number-skeleton': 2.0.0-0
       '@messageformat/parser': 5.2.0
       messageformat: 4.1.0
 
-  '@parlajs/format-mf2@file:vendor/parla/parlajs-format-mf2-0.0.0.tgz':
+  '@parlajs/format-mf2@0.1.0':
     dependencies:
       messageformat: 4.1.0
 
-  '@parlajs/react@file:vendor/parla/parlajs-react-0.0.0.tgz(react@19.3.1)':
+  '@parlajs/react@0.1.0(@parlajs/core@0.1.0)(react@19.3.1)':
     dependencies:
-      '@parlajs/core': file:vendor/parla/parlajs-core-0.0.0.tgz
+      '@parlajs/core': 0.1.0
       react: 19.3.1
 
-  '@parlajs/solid@file:vendor/parla/parlajs-solid-0.0.0.tgz(solid-js@2.0.4)':
+  '@parlajs/solid@0.1.0(@parlajs/core@0.1.0)(solid-js@2.0.4)':
     dependencies:
-      '@parlajs/core': file:vendor/parla/parlajs-core-0.0.0.tgz
+      '@parlajs/core': 0.1.0
       solid-js: 2.0.4
 
-  '@parlajs/svelte@file:vendor/parla/parlajs-svelte-0.0.0.tgz(svelte@5.59.2)':
+  '@parlajs/svelte@0.1.0(@parlajs/core@0.1.0)(svelte@5.59.2)':
     dependencies:
-      '@parlajs/core': file:vendor/parla/parlajs-core-0.0.0.tgz
+      '@parlajs/core': 0.1.0
       svelte: 5.59.2
 
-  '@parlajs/vue@file:vendor/parla/parlajs-vue-0.0.0.tgz(vue@3.5.46(typescript@6.0.3))':
+  '@parlajs/vue@0.1.0(@parlajs/core@0.1.0)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
-      '@parlajs/core': file:vendor/parla/parlajs-core-0.0.0.tgz
+      '@parlajs/core': 0.1.0
       vue: 3.5.46(typescript@6.0.3)
 
-  '@parlajs/x18n-plugin@file:vendor/parla/parlajs-x18n-plugin-0.0.0.tgz(@x18n/core@0.1.14(typescript@7.0.2))(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))':
+  '@parlajs/x18n-plugin@0.1.0(@x18n/core@0.1.14(typescript@7.0.2))(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@parlajs/compiler': file:vendor/parla/parlajs-compiler-0.0.0.tgz(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
+      '@parlajs/compiler': 0.1.0(vite@8.3.8(jiti@2.7.0)(yaml@2.9.1))
       '@x18n/core': 0.1.14(typescript@7.0.2)
       oxc-parser: 0.160.0
     transitivePeerDependencies:

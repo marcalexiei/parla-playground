@@ -9,14 +9,14 @@
     "typecheck": "parla build && tsc"
   },
   "dependencies": {
-    "@parlajs/solid": "0.0.0",
+    "@parlajs/solid": "^0.1.0",
     "@showcase/kit": "workspace:*",
     "@showcase/ui": "workspace:*",
     "@solidjs/web": "2.0.4",
     "solid-js": "2.0.4"
   },
   "devDependencies": {
-    "@parlajs/compiler": "0.0.0",
+    "@parlajs/compiler": "^0.1.0",
     "@solidjs/vite-plugin": "3.0.1",
     "typescript": "7.0.2",
     "vite": "8.3.8"

@@ -9,12 +9,12 @@
     "typecheck": "parla build && tsc"
   },
   "dependencies": {
-    "@parlajs/core": "0.0.0",
+    "@parlajs/core": "^0.1.0",
     "@showcase/kit": "workspace:*"
   },
   "devDependencies": {
     "@iconify-json/lucide": "1.2.159",
-    "@parlajs/compiler": "0.0.0",
+    "@parlajs/compiler": "^0.1.0",
     "typescript": "7.0.2",
     "vite": "8.3.8"
   }

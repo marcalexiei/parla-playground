@@ -32,9 +32,8 @@ Catalogs and usages are checked by [x18n](https://x18n.dev), through
 
 ## Updating Parla
 
-Parla isn't on npm yet: its tarballs are committed in `vendor/parla`.
+Parla comes from npm; `minimumReleaseAgeExclude` lets a fresh release in at once.
 
 ```sh
-pnpm parla:update                               # packs ../parla and reinstalls
-PARLA_DIR=../other-checkout pnpm parla:update
+pnpm update '@parlajs/*' --latest
 ```

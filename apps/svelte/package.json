@@ -9,13 +9,13 @@
     "typecheck": "parla build && svelte-check"
   },
   "dependencies": {
-    "@parlajs/svelte": "0.0.0",
+    "@parlajs/svelte": "^0.1.0",
     "@showcase/kit": "workspace:*",
     "@showcase/ui": "workspace:*",
     "svelte": "5.59.2"
   },
   "devDependencies": {
-    "@parlajs/compiler": "0.0.0",
+    "@parlajs/compiler": "^0.1.0",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "svelte-check": "4.7.8",
     "typescript": "6.0.3",

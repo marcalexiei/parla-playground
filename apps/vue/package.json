@@ -9,13 +9,13 @@
     "typecheck": "parla build && vue-tsc"
   },
   "dependencies": {
-    "@parlajs/vue": "0.0.0",
+    "@parlajs/vue": "^0.1.0",
     "@showcase/kit": "workspace:*",
     "@showcase/ui": "workspace:*",
     "vue": "3.5.46"
   },
   "devDependencies": {
-    "@parlajs/compiler": "0.0.0",
+    "@parlajs/compiler": "^0.1.0",
     "@vitejs/plugin-vue": "6.0.11",
     "typescript": "6.0.3",
     "vite": "8.3.8",
