@@ -14,6 +14,7 @@ import Code from './Code.vue';
 const props = defineProps<{ sources: ReadonlyArray<Source> }>();
 
 const tab = ref(0);
+const legend = legendOpen();
 const shown = ref<{ label: string; text: string } | null>(null);
 const active = computed(() => props.sources[Math.min(tab.value, props.sources.length - 1)]);
 
@@ -43,7 +44,7 @@ function toggle(event: Event): void {
 </script>
 
 <template>
-  <details class="code-legend" :open="legendOpen()" @toggle="toggle">
+  <details class="code-legend" :open="legend" @toggle="toggle">
     <summary>{{ t.shell.code.legend.title() }}</summary>
     <ul>
       <li><span class="legend-key line"></span>{{ t.shell.code.legend.lines() }}</li>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
-  import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+  import { DELAYS, isLoading, lab, updateLab } from '@showcase/kit/lab.ts';
   import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
   import type { Snippet } from 'svelte';
 
@@ -16,8 +16,7 @@
   const locale = $derived(locales.locale);
   const labState = fromStore(lab);
   const { switching, delay, highlight, chunks } = $derived(labState.current);
-  const loading = $derived(chunks.some((chunk) => chunk.ms === undefined));
-  const current = $derived(localeName(locale, locale));
+  const current = $derived(localeName(locale));
   const waiting = $derived(
     switching && t.shell.lab.waiting({ locale: localeName(switching, locale), current }),
   );
@@ -29,7 +28,7 @@
   <div class="lab-pickers">{@render children()}</div>
   <p class="lab-status" role="status">
     {#if waiting}
-      <span class="tip" tabindex="0" role="img" aria-label={waiting} data-tip={waiting}>
+      <span class="tip" tabindex="0" role="img" aria-label={waiting}>
         <span class="spinner"></span>
       </span>
     {:else}
@@ -70,7 +69,7 @@
       {t.shell.lab.highlight()}
     </label>
     <button type="button" aria-expanded={open} onclick={() => (open = !open)}>
-      <span class={loading ? 'spinner' : 'dot'} aria-hidden="true"></span>
+      <span class={isLoading(chunks) ? 'spinner' : 'dot'} aria-hidden="true"></span>
       {t.shell.lab.chunks()}
       <span class="count">{integer(locale, chunks.length)}</span>
     </button>

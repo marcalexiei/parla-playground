@@ -1,5 +1,5 @@
 import { useLocale, useParla } from '@parlajs/react';
-import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+import { DELAYS, isLoading, lab, updateLab } from '@showcase/kit/lab.ts';
 import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -18,8 +18,7 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
   const highlight = useStore(lab, (state) => state.highlight);
   const chunks = useStore(lab, (state) => state.chunks);
   const [open, setOpen] = useState(false);
-  const loading = chunks.some((chunk) => chunk.ms === undefined);
-  const current = localeName(locale, locale);
+  const current = localeName(locale);
   const waiting =
     switching && t.shell.lab.waiting({ locale: localeName(switching, locale), current });
 
@@ -28,7 +27,7 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
       <div className="lab-pickers">{children}</div>
       <p className="lab-status" role="status">
         {waiting ? (
-          <span className="tip" tabIndex={0} role="img" aria-label={waiting} data-tip={waiting}>
+          <span className="tip" tabIndex={0} role="img" aria-label={waiting}>
             <span className="spinner" />
           </span>
         ) : (
@@ -80,7 +79,7 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
           onClick={() => {
             setOpen((wasOpen) => !wasOpen);
           }}>
-          <span className={loading ? 'spinner' : 'dot'} aria-hidden="true" />
+          <span className={isLoading(chunks) ? 'spinner' : 'dot'} aria-hidden="true" />
           {t.shell.lab.chunks()}
           <span className="count">{integer(locale, chunks.length)}</span>
         </button>

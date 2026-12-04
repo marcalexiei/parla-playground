@@ -46,6 +46,10 @@ export function countFallback(): void {
   }
 }
 
+/** Whether any of `chunks` is still being fetched. */
+export const isLoading = (chunks: ReadonlyArray<Chunk>): boolean =>
+  chunks.some((chunk) => chunk.ms === undefined);
+
 /** Empties the log, but for what is still loading. */
 export function clearChunks(): void {
   updateLab({ chunks: lab.get().chunks.filter((chunk) => chunk.ms === undefined) });

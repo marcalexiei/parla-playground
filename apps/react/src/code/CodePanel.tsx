@@ -14,6 +14,7 @@ import { Code } from './Code.js';
 export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): ReactNode {
   const { t } = useParla([shell]);
   const [tab, setTab] = useState(0);
+  const [legend] = useState(legendOpen);
   const [shown, setShown] = useState<{ label: string; text: string } | null>(null);
   const active = sources[Math.min(tab, sources.length - 1)];
 
@@ -39,7 +40,7 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
     <>
       <details
         className="code-legend"
-        open={legendOpen()}
+        open={legend}
         onToggle={(event) => {
           saveLegendOpen(event.currentTarget.open);
         }}>

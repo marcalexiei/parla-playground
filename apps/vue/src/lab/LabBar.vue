@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
-import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+import { DELAYS, isLoading, lab, updateLab } from '@showcase/kit/lab.ts';
 import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { computed, ref } from 'vue';
 
@@ -12,7 +12,6 @@ import ChunkLog from './ChunkLog.vue';
 const { locale } = useLocale();
 const state = fromStore(lab);
 const open = ref(false);
-const loading = computed(() => state.value.chunks.some((chunk) => chunk.ms === undefined));
 const highlight = computed({
   get: () => state.value.highlight,
   set: (checked) => {
@@ -20,7 +19,7 @@ const highlight = computed({
   },
 });
 const { t } = await useParla([shell]);
-const current = computed(() => localeName(locale.value, locale.value));
+const current = computed(() => localeName(locale.value));
 const waiting = computed(
   () =>
     state.value.switching &&
@@ -36,13 +35,7 @@ const waiting = computed(
   <div class="lab-bar" :data-switching="state.switching ? '' : undefined">
     <div class="lab-pickers"><slot /></div>
     <p class="lab-status" role="status">
-      <span
-        v-if="waiting"
-        class="tip"
-        tabindex="0"
-        role="img"
-        :aria-label="waiting"
-        :data-tip="waiting">
+      <span v-if="waiting" class="tip" tabindex="0" role="img" :aria-label="waiting">
         <span class="spinner"></span>
       </span>
       <span v-else class="dot" aria-hidden="true"></span>
@@ -75,7 +68,7 @@ const waiting = computed(
         {{ t.shell.lab.highlight() }}
       </label>
       <button type="button" :aria-expanded="open" @click="open = !open">
-        <span :class="loading ? 'spinner' : 'dot'" aria-hidden="true"></span>
+        <span :class="isLoading(state.chunks) ? 'spinner' : 'dot'" aria-hidden="true"></span>
         {{ t.shell.lab.chunks() }}
         <span class="count">{{ integer(locale, state.chunks.length) }}</span>
       </button>
