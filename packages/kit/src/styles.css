@@ -1,4 +1,5 @@
 @import './theme.css';
+@import './site-bar.css';
 
 :root {
   --accent: var(--framework);
@@ -91,8 +92,18 @@ button[aria-selected='true'] {
   color: var(--accent-ink);
 }
 
-.app {
+.site-bar {
+  padding: 12px 24px;
+}
+/* The app fills what the site's bar leaves. */
+body {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+}
+#root,
+.app {
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -117,9 +128,6 @@ button[aria-selected='true'] {
   gap: 12px;
   text-decoration: none;
   color: inherit;
-}
-.brand-mark {
-  flex: none;
 }
 .brand-text {
   display: flex;

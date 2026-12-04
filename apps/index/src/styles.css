@@ -1,4 +1,5 @@
 @import '@showcase/kit/theme.css';
+@import '@showcase/kit/site-bar.css';
 
 /* The docs' neutrals: the index opens from there. */
 :root {
@@ -33,37 +34,6 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  align-items: center;
-  justify-content: space-between;
-}
-.logo img {
-  display: block;
-}
-nav {
-  display: flex;
-  gap: 0.25rem;
-  margin-inline: -0.65rem;
-}
-nav a {
-  padding: 0.6rem 0.65rem;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  text-decoration: none;
-  color: inherit;
-}
-nav a:hover {
-  background: color-mix(in srgb, currentColor 9%, transparent);
-}
-nav [aria-current] {
-  font-weight: 650;
-  text-decoration: underline 2px var(--sky);
-  text-underline-offset: 0.45em;
 }
 
 .hero {

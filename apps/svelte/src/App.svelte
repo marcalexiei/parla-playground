@@ -46,13 +46,6 @@
 <div class="app">
   <header class="header">
     <a class="brand" href={pageHref('home')}>
-      <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
-      <img
-        class="brand-mark"
-        src={`${import.meta.env.BASE_URL}mark.svg`}
-        alt=""
-        width={40}
-        height={40} />
       <span class="brand-text">
         <span class="brand-title">{t.common.app.title()}</span>
         <span class="brand-tagline">{t.common.app.tagline()}</span>

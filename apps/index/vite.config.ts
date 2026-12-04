@@ -3,7 +3,7 @@ import { parla } from '@parlajs/compiler/vite';
 import { adapterIds, adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
 import type { AdapterId } from '@showcase/kit/adapters.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
-import { publicDir } from '@showcase/kit/vite.ts';
+import { publicDir, siteBar } from '@showcase/kit/vite.ts';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
@@ -51,6 +51,6 @@ export default defineConfig({
   publicDir,
   // The other apps build into folders of it.
   build: { outDir: '../../dist', emptyOutDir: false },
-  plugins: [parla(), adapterLinks()],
+  plugins: [parla(), siteBar(), adapterLinks()],
   server: { port: INDEX_PORT, strictPort: true },
 });

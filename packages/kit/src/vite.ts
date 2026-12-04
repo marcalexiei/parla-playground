@@ -1,7 +1,7 @@
 import { parla } from '@parlajs/compiler/vite';
 import type { Plugin, PluginOption, UserConfig } from 'vite';
 
-import { adapters } from './adapters.ts';
+import { adapters, INDEX_PORT } from './adapters.ts';
 import type { AdapterId } from './adapters.ts';
 
 const NAMESPACE_MODULE = /\/src\/parla\/namespaces\/[^/]+\.js$/;
@@ -24,6 +24,43 @@ function chunkLog(): Plugin {
   };
 }
 
+const DOCS = 'https://parlajs.github.io/parla/';
+
+/** The site's bar, the same on the index and on every app: `app` is unset on the index. */
+export function siteBar(app?: AdapterId): Plugin {
+  let dev = false;
+  const index = (): string => {
+    if (!app) {
+      return './';
+    }
+    return dev ? `http://localhost:${INDEX_PORT}/` : '../';
+  };
+  // The apps are dark whatever the system's scheme.
+  const logo = app
+    ? '<img src="logo-dark.svg" alt="Parla" width="81" height="32" />'
+    : '<picture><source media="(prefers-color-scheme: dark)" srcset="logo-dark.svg" /><img src="logo.svg" alt="Parla" width="81" height="32" /></picture>';
+  return {
+    name: 'showcase:site-bar',
+    configResolved({ command }): void {
+      dev = command === 'serve';
+    },
+    transformIndexHtml: () => [
+      {
+        tag: 'header',
+        attrs: { class: 'site-bar' },
+        injectTo: 'body-prepend',
+        children: `<a class="logo" href="${DOCS}">${logo}</a>
+<nav aria-label="Parla">
+  <a href="${DOCS}">Docs</a>
+  <a href="${index()}" aria-current="${app ? 'true' : 'page'}">Showcase</a>
+  <a href="${DOCS}blog/">Blog</a>
+  <a href="https://github.com/parlajs/parla">GitHub</a>
+</nav>`,
+      },
+    ],
+  };
+}
+
 /** Relative to the folder of each Vite config in `apps/`. */
 export const publicDir = '../../packages/kit/public';
 
@@ -33,6 +70,6 @@ export const appConfig = (id: AdapterId, framework: PluginOption): UserConfig =>
   base: './',
   publicDir,
   build: { outDir: `../../dist/${id}`, emptyOutDir: true },
-  plugins: [parla(), chunkLog(), framework],
+  plugins: [parla(), chunkLog(), siteBar(id), framework],
   server: { port: adapters[id].port, strictPort: true },
 });

@@ -46,14 +46,6 @@ export function App(): ReactNode {
     <div className="app">
       <header className="header">
         <a className="brand" href={pageHref('home')}>
-          {/* The mark only: the title beside it is translated, the logo's wordmark is not. */}
-          <img
-            className="brand-mark"
-            src={`${import.meta.env.BASE_URL}mark.svg`}
-            alt=""
-            width={40}
-            height={40}
-          />
           <span className="brand-text">
             <span className="brand-title">{t.common.app.title()}</span>
             <span className="brand-tagline">{t.common.app.tagline()}</span>
