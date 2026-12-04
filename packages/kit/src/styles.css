@@ -101,10 +101,7 @@ button[aria-selected='true'] {
   gap: 12px 24px;
   align-items: center;
   justify-content: space-between;
-  /* As tall as the index's bar, the border included. */
-  padding: 14.5px 24px;
-  background: color-mix(in srgb, var(--framework) 30%, var(--paper));
-  border-block-end: 3px solid var(--framework);
+  padding: 16px 24px;
 }
 /* The adapter and language dropdowns, as small as the lab's controls. */
 :is(.adapters, .locale-switcher) > button {
@@ -202,12 +199,16 @@ button[aria-selected='true'] {
   gap: 8px 16px;
   align-items: center;
   padding: 8px 24px;
-  background: var(--paper);
-  border-block-end: 1px solid var(--line);
+  background: color-mix(in srgb, var(--framework) 22%, var(--paper));
+  border-block-end: 3px solid var(--framework);
   font-size: 14px;
 }
 .lab-bar[data-switching] {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--framework) 40%, var(--paper));
+}
+/* Darker than the bar, which is as tinted. */
+.lab-bar :is(button, select) {
+  background: color-mix(in srgb, var(--framework) 10%, var(--paper));
 }
 .lab-pickers {
   display: flex;
