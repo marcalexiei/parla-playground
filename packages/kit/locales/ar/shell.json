@@ -61,9 +61,8 @@
   "lab": {
     "delay": "تأخير الأجزاء",
     "showing": "اللغة: {locale}",
-    "switching": "جارٍ تحميل {locale}…",
-    "waiting": "تبقى الصفحة باللغة {current} حتى تجهز كل الأجزاء.",
-    "chunks": "{count, plural, zero {لا أجزاء} one {جزء واحد} two {جزآن} few {# أجزاء} many {# جزءًا} other {# جزء}}",
+    "waiting": "جارٍ تحميل {locale}. تبقى الصفحة باللغة {current} حتى تجهز كل الأجزاء.",
+    "chunks": "الأجزاء",
     "log": "الأجزاء المحمّلة",
     "close": "إغلاق",
     "clear": "مسح",

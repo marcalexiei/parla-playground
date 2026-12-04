@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useLocale, useParla } from '@parlajs/vue';
 import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-import { localeName, seconds } from '@showcase/kit/locale.ts';
+import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { computed, ref } from 'vue';
 
 import { fromStore } from '../fromStore.ts';
@@ -20,8 +20,14 @@ const highlight = computed({
   },
 });
 const { t } = await useParla([shell]);
-const waiting = computed(() =>
-  t.value.shell.lab.waiting({ current: localeName(locale.value, locale.value) }),
+const current = computed(() => localeName(locale.value, locale.value));
+const waiting = computed(
+  () =>
+    state.value.switching &&
+    t.value.shell.lab.waiting({
+      locale: localeName(state.value.switching, locale.value),
+      current: current.value,
+    }),
 );
 </script>
 
@@ -31,7 +37,7 @@ const waiting = computed(() =>
     <div class="lab-pickers"><slot /></div>
     <p class="lab-status" role="status">
       <span
-        v-if="state.switching"
+        v-if="waiting"
         class="tip"
         tabindex="0"
         role="img"
@@ -40,11 +46,7 @@ const waiting = computed(() =>
         <span class="spinner"></span>
       </span>
       <span v-else class="dot" aria-hidden="true"></span>
-      {{
-        state.switching
-          ? t.shell.lab.switching({ locale: localeName(state.switching, locale) })
-          : t.shell.lab.showing({ locale: localeName(locale, locale) })
-      }}
+      {{ t.shell.lab.showing({ locale: current }) }}
     </p>
     <div class="lab-controls">
       <div class="picker delay">
@@ -73,8 +75,9 @@ const waiting = computed(() =>
         {{ t.shell.lab.highlight() }}
       </label>
       <button type="button" :aria-expanded="open" @click="open = !open">
-        <span v-if="loading" class="spinner" aria-hidden="true"></span>
-        {{ t.shell.lab.chunks({ count: state.chunks.length }) }}
+        <span :class="loading ? 'spinner' : 'dot'" aria-hidden="true"></span>
+        {{ t.shell.lab.chunks() }}
+        <span class="count">{{ integer(locale, state.chunks.length) }}</span>
       </button>
     </div>
     <ChunkLog v-if="open" @close="open = false" />

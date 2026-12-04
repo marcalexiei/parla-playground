@@ -19,6 +19,9 @@ export const milliseconds = (locale: string, ms: number): string =>
 export const seconds = (locale: string, value: number): string =>
   new Intl.NumberFormat(locale, { style: 'unit', unit: 'second' }).format(value);
 
+export const integer = (locale: string, value: number): string =>
+  new Intl.NumberFormat(locale).format(value);
+
 /** The saved locale, if any, then the browser's. */
 export function preferredLocales(): ReadonlyArray<string> {
   try {

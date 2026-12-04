@@ -35,6 +35,7 @@
           lang={option}
 
           aria-current={option === locales.locale ? 'true' : undefined}
+          aria-busy={option === pending ? 'true' : undefined}
           popovertarget="locales"
           popovertargetaction="hide"
           onclick={() => onselect(option)}>

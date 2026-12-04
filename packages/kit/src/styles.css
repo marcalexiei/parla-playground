@@ -206,11 +206,26 @@ button[aria-selected='true'] {
 .locale-switcher > button.pending {
   border-color: var(--accent);
 }
+/* The chevron's 10px footprint, so the button keeps its width while it loads. */
 .locale-switcher > button.pending::after {
+  box-sizing: border-box;
   width: 12px;
   height: 12px;
+  margin-inline: -1px;
   border-radius: 50%;
   border: 2px solid var(--accent);
+  border-inline-end-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+/* The locale on its way, in the open list; the loaded one keeps its check. */
+.locale-switcher [popover] [aria-busy='true']::after {
+  content: '';
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  border: 2px solid var(--framework);
   border-inline-end-color: transparent;
   animation: spin 0.8s linear infinite;
 }
@@ -263,13 +278,24 @@ button[aria-selected='true'] {
   min-height: 32px;
   padding: 0 8px;
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+/* Room for two digits, so the count never resizes the button. */
+.count {
+  min-width: 2.5ch;
+  padding: 1px 5px;
+  border-radius: 999px;
+  text-align: center;
+  background: color-mix(in srgb, var(--framework) 30%, var(--paper));
 }
 .check input {
   margin: 0;
 }
+/* A spinner's 12px footprint, so swapping them moves nothing. */
 .dot {
   width: 8px;
   height: 8px;
+  margin: 2px;
   border-radius: 50%;
   background: var(--sky);
   flex: none;
@@ -286,18 +312,21 @@ button[aria-selected='true'] {
 }
 /* The rest of the switch's status, on hover, focus or tap, so it never wraps the bar. */
 .tip {
-  position: relative;
+  anchor-name: --tip;
   display: inline-flex;
   padding: 4px;
   margin: -4px;
   border-radius: 50%;
   cursor: help;
 }
+/* Fixed, so it never widens the page, even hidden in RTL. */
 .tip::after {
   content: attr(data-tip);
-  position: absolute;
-  inset-block-start: calc(100% + 10px);
-  inset-inline-start: -8px;
+  position: fixed;
+  position-anchor: --tip;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-inline;
+  margin: 10px -8px 0;
   width: max-content;
   max-width: min(280px, 100vw - 32px);
   padding: 8px 10px;
@@ -319,7 +348,11 @@ button[aria-selected='true'] {
   visibility: visible;
   opacity: 1;
 }
+/* From zero, not from the element's own transform, so it turns in place. */
 @keyframes spin {
+  from {
+    transform: rotate(0);
+  }
   to {
     transform: rotate(360deg);
   }

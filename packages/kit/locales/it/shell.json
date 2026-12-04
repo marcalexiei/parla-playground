@@ -61,9 +61,8 @@
   "lab": {
     "delay": "Ritardo chunk",
     "showing": "Lingua: {locale}",
-    "switching": "Caricamento di {locale}…",
-    "waiting": "La pagina resta in {current} finché ogni chunk non è pronto.",
-    "chunks": "{count, plural, =0 {Nessun chunk} one {# chunk} other {# chunk}}",
+    "waiting": "Caricamento di {locale}. La pagina resta in {current} finché ogni chunk non è pronto.",
+    "chunks": "Chunk",
     "log": "Chunk scaricati",
     "close": "Chiudi",
     "clear": "Svuota",

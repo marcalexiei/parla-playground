@@ -32,6 +32,7 @@ const { t } = await useParla([common]);
           type="button"
           :lang="option"
           :aria-current="option === locale ? 'true' : undefined"
+          :aria-busy="option === pending ? 'true' : undefined"
           popovertarget="locales"
           popovertargetaction="hide"
           @click="emit('select', option)">
