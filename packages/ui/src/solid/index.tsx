@@ -16,7 +16,7 @@ export function LocaleSwitcher(props: {
   const { locale, locales } = useLocale();
   const busy = (): boolean => (props.pending ?? null) !== null;
   return (
-    <div class="locale-switcher">
+    <div class="picker locale-switcher">
       <button
         type="button"
         popovertarget="locales"

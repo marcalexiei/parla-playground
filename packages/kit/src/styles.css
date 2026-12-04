@@ -105,13 +105,13 @@ button[aria-selected='true'] {
   justify-content: space-between;
   padding: 16px 24px;
 }
-/* The adapter and language dropdowns, as small as the lab's controls. */
-:is(.adapters, .locale-switcher) > button {
+/* The lab's dropdowns: adapter, language and chunk delay. */
+.picker > button {
   min-height: 32px;
   padding-inline: 8px;
   gap: 6px;
 }
-:is(.adapters, .locale-switcher) > button::after {
+.picker > button::after {
   content: '';
   width: 8px;
   height: 8px;
@@ -119,21 +119,24 @@ button[aria-selected='true'] {
   border-width: 0 2px 2px 0;
   transform: translateY(-2px) rotate(45deg);
 }
-:is(.adapters, .locale-switcher) > button::before {
+.picker > button::before {
   content: '';
   width: 20px;
   height: 20px;
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
-.locale-switcher > button::before {
+:is(.locale-switcher, .delay) > button::before {
   width: 18px;
   height: 18px;
   background: currentColor;
   mask-image: url('./icons/languages.svg');
 }
+.delay > button::before {
+  mask-image: url('./icons/timer.svg');
+}
 /* Anchored to its button; without anchors, `inset: auto` leaves it below. */
-:is(.adapters, .locale-switcher) [popover] {
+.picker [popover] {
   position-area: block-end span-inline-end;
   position-try-fallbacks: flip-inline;
   inset: auto;
@@ -147,7 +150,7 @@ button[aria-selected='true'] {
   background: var(--surface);
   box-shadow: 0 8px 24px #0008;
 }
-:is(.adapters, .locale-switcher) [popover] :is(a, button) {
+.picker [popover] :is(a, button) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -160,7 +163,7 @@ button[aria-selected='true'] {
   color: inherit;
   background: none;
 }
-:is(.adapters, .locale-switcher) [popover] :is(a, button):hover {
+.picker [popover] :is(a, button):hover {
   background: color-mix(in srgb, var(--framework) 25%, var(--surface));
 }
 .adapters a::before {
@@ -210,7 +213,7 @@ button[aria-selected='true'] {
   background: color-mix(in srgb, var(--framework) 40%, var(--paper));
 }
 /* Darker than the bar, which is as tinted. */
-.lab-bar :is(button, select) {
+.lab-bar button {
   background: color-mix(in srgb, var(--framework) 10%, var(--paper));
 }
 .lab-pickers {
@@ -218,24 +221,24 @@ button[aria-selected='true'] {
   gap: 8px;
 }
 .lab-status {
+  /* Pushes the controls to the end, but not once they wrap. */
+  flex-grow: 1;
   margin: 0;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 .lab-controls {
-  margin-inline-start: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 12px;
   align-items: center;
 }
-.lab-controls label {
+:is(.lab-controls label, .delay) {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.lab-controls select,
 .lab-controls button {
   min-height: 32px;
   padding: 0 8px;
@@ -260,6 +263,41 @@ button[aria-selected='true'] {
   border: 2px solid currentColor;
   border-inline-end-color: transparent;
   animation: spin 0.8s linear infinite;
+}
+/* The rest of the switch's status, on hover, focus or tap, so it never wraps the bar. */
+.tip {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 50%;
+  cursor: help;
+}
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-block-start: calc(100% + 10px);
+  inset-inline-start: -8px;
+  width: max-content;
+  max-width: min(280px, 100vw - 32px);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 8px 24px #0008;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+.tip:is(:hover, :focus)::after {
+  visibility: visible;
+  opacity: 1;
 }
 @keyframes spin {
   to {

@@ -19,38 +19,48 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
   const chunks = useStore(lab, (state) => state.chunks);
   const [open, setOpen] = useState(false);
   const loading = chunks.filter((chunk) => chunk.ms === undefined).length;
+  const waiting = t.shell.lab.waiting({ current: localeName(locale, locale) });
 
   return (
     <div className="lab-bar" data-switching={switching ? '' : undefined}>
       <div className="lab-pickers">{children}</div>
       <p className="lab-status" role="status">
         {switching ? (
-          <span className="spinner" aria-hidden="true" />
+          <span className="tip" tabIndex={0} role="img" aria-label={waiting} data-tip={waiting}>
+            <span className="spinner" />
+          </span>
         ) : (
           <span className="dot" aria-hidden="true" />
         )}
         {switching
-          ? t.shell.lab.switching({
-              locale: localeName(switching, locale),
-              current: localeName(locale, locale),
-            })
+          ? t.shell.lab.switching({ locale: localeName(switching, locale) })
           : t.shell.lab.showing({ locale: localeName(locale, locale) })}
       </p>
       <div className="lab-controls">
-        <label>
+        <div className="picker delay">
           {t.shell.lab.delay()}
-          <select
-            value={delay}
-            onChange={(event) => {
-              updateLab({ delay: Number(event.target.value) });
-            }}>
-            {DELAYS.map((value) => (
-              <option key={value} value={value}>
-                {seconds(locale, value)}
-              </option>
+          <button
+            type="button"
+            popoverTarget="delays"
+            aria-label={`${seconds(locale, delay)}, ${t.shell.lab.delay()}`}>
+            {seconds(locale, delay)}
+          </button>
+          <ul id="delays" popover="auto">
+            {DELAYS.filter((value) => value !== delay).map((value) => (
+              <li key={value}>
+                <button
+                  type="button"
+                  popoverTarget="delays"
+                  popoverTargetAction="hide"
+                  onClick={() => {
+                    updateLab({ delay: value });
+                  }}>
+                  {seconds(locale, value)}
+                </button>
+              </li>
             ))}
-          </select>
-        </label>
+          </ul>
+        </div>
         <label className="check">
           <input
             type="checkbox"

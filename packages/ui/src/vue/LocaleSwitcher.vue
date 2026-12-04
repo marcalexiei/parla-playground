@@ -16,7 +16,7 @@ const { t } = await useParla([common]);
 </script>
 
 <template>
-  <div class="locale-switcher">
+  <div class="picker locale-switcher">
     <button
       type="button"
       popovertarget="locales"

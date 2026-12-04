@@ -17,6 +17,7 @@
   const labState = fromStore(lab);
   const { switching, delay, highlight, chunks } = $derived(labState.current);
   const loading = $derived(chunks.some((chunk) => chunk.ms === undefined));
+  const waiting = $derived(t.shell.lab.waiting({ current: localeName(locale, locale) }));
   let open = $state(false);
 </script>
 
@@ -24,23 +25,40 @@
 <div class="lab-bar" data-switching={switching ? '' : undefined}>
   <div class="lab-pickers">{@render children()}</div>
   <p class="lab-status" role="status">
-    <span class={switching ? 'spinner' : 'dot'} aria-hidden="true"></span>
+    {#if switching}
+      <span class="tip" tabindex="0" role="img" aria-label={waiting} data-tip={waiting}>
+        <span class="spinner"></span>
+      </span>
+    {:else}
+      <span class="dot" aria-hidden="true"></span>
+    {/if}
     {switching
-      ? t.shell.lab.switching({
-          locale: localeName(switching, locale),
-          current: localeName(locale, locale),
-        })
+      ? t.shell.lab.switching({ locale: localeName(switching, locale) })
       : t.shell.lab.showing({ locale: localeName(locale, locale) })}
   </p>
   <div class="lab-controls">
-    <label>
+    <div class="picker delay">
       {t.shell.lab.delay()}
-      <select bind:value={() => delay, (value) => updateLab({ delay: value })}>
-        {#each DELAYS as value (value)}
-          <option {value}>{seconds(locale, value)}</option>
+      <button
+        type="button"
+        popovertarget="delays"
+        aria-label={`${seconds(locale, delay)}, ${t.shell.lab.delay()}`}>
+        {seconds(locale, delay)}
+      </button>
+      <ul id="delays" popover="auto">
+        {#each DELAYS.filter((value) => value !== delay) as value (value)}
+          <li>
+            <button
+              type="button"
+              popovertarget="delays"
+              popovertargetaction="hide"
+              onclick={() => updateLab({ delay: value })}>
+              {seconds(locale, value)}
+            </button>
+          </li>
         {/each}
-      </select>
-    </label>
+      </ul>
+    </div>
     <label class="check">
       <input
         type="checkbox"

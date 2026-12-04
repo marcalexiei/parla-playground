@@ -61,7 +61,8 @@
   "lab": {
     "delay": "Chunk delay",
     "showing": "Showing {locale}",
-    "switching": "Loading {locale}. The page stays in {current} until every chunk is ready.",
+    "switching": "Loading {locale}…",
+    "waiting": "The page stays in {current} until every chunk is ready.",
     "chunks": "{count, plural, =0 {No chunks} one {# chunk} other {# chunks}}",
     "log": "Chunks fetched",
     "close": "Close",

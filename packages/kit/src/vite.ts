@@ -34,5 +34,5 @@ export const appConfig = (id: AdapterId, framework: PluginOption): UserConfig =>
   publicDir,
   build: { outDir: `../../dist/${id}`, emptyOutDir: true },
   plugins: [parla(), chunkLog(), framework],
-  server: { port: adapters[id].port, strictPort: true },
+  server: { host: true, port: adapters[id].port, strictPort: true },
 });
