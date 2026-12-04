@@ -26,7 +26,7 @@ function chunkLog(): Plugin {
 
 const DOCS = 'https://parlajs.github.io/parla/';
 
-/** The site's bar, in the docs header's order, on the index and every app: `app` is unset on the index. */
+/** The site's bar, on the index and on every app: `app` is unset on the index. */
 export function siteBar(app?: AdapterId): Plugin {
   let dev = false;
   const index = (): string => {
@@ -51,10 +51,8 @@ export function siteBar(app?: AdapterId): Plugin {
         injectTo: 'body-prepend',
         children: `<a class="logo" href="${DOCS}">${logo}</a>
 <nav aria-label="Parla">
-  <a href="https://github.com/parlajs/parla">GitHub</a>
   <a href="${DOCS}">Docs</a>
   <a href="${index()}" aria-current="${app ? 'true' : 'page'}">Showcase</a>
-  <a href="${DOCS}blog/">Blog</a>
 </nav>`,
       },
     ],
