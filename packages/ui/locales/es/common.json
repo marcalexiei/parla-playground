@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Parla, el escaparate",
-    "tagline": "i18n con tipos, cargada cuando hace falta."
+    "title": "Parla, el escaparate"
   },
   "locale": {
     "label": "Idioma"

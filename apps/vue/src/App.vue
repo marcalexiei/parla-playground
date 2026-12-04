@@ -2,7 +2,7 @@
 import { useParla } from '@parlajs/vue';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -18,6 +18,7 @@ import { router } from './router.ts';
 
 const { name } = adapters.vue;
 const others = adapterIds.filter((adapter) => adapter !== 'vue');
+const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
 
 const state = fromStore(lab);
 const route = fromStore(router);
@@ -45,11 +46,8 @@ watchEffect(() => {
 <template>
   <div class="app">
     <header class="header">
-      <a class="brand" :href="pageHref('home')">
-        <span class="brand-text">
-          <span class="brand-title">{{ t.common.app.title() }}</span>
-          <span class="brand-tagline">{{ t.common.app.tagline() }}</span>
-        </span>
+      <a class="logo" :href="docsHref">
+        <img :src="logo" alt="Parla" width="81" height="32" />
       </a>
       <div class="adapters">
         <button
@@ -72,6 +70,10 @@ watchEffect(() => {
       <LocaleSwitcher
         :pending="state.switching"
         @select="(locale) => void switchLocale(parla, locale)" />
+      <nav class="site-nav" aria-label="Parla">
+        <a :href="docsHref">Docs</a>
+        <a :href="indexHref" aria-current="true">Showcase</a>
+      </nav>
     </header>
     <LabBar />
     <div class="layout">

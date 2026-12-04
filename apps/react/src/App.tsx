@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/react';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -45,11 +45,13 @@ export function App(): ReactNode {
   return (
     <div className="app">
       <header className="header">
-        <a className="brand" href={pageHref('home')}>
-          <span className="brand-text">
-            <span className="brand-title">{t.common.app.title()}</span>
-            <span className="brand-tagline">{t.common.app.tagline()}</span>
-          </span>
+        <a className="logo" href={docsHref}>
+          <img
+            src={`${import.meta.env.BASE_URL}logo-dark.svg`}
+            alt="Parla"
+            width={81}
+            height={32}
+          />
         </a>
         <div className="adapters">
           <button
@@ -77,6 +79,12 @@ export function App(): ReactNode {
             void switchLocale(parla, locale);
           }}
         />
+        <nav className="site-nav" aria-label="Parla">
+          <a href={docsHref}>Docs</a>
+          <a href={indexHref} aria-current="true">
+            Showcase
+          </a>
+        </nav>
       </header>
       <LabBar />
       <div className="layout">

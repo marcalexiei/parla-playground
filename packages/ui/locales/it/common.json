@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Parla, la vetrina",
-    "tagline": "i18n tipizzata, caricata quando serve."
+    "title": "Parla, la vetrina"
   },
   "locale": {
     "label": "Lingua"

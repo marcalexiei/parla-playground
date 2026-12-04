@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Parla ショーケース",
-    "tagline": "型安全なi18nを、必要なときに読み込み。"
+    "title": "Parla ショーケース"
   },
   "locale": {
     "label": "言語"

@@ -14,6 +14,18 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
+    <header class="site-bar">
+      <a class="logo" href="https://parlajs.github.io/parla/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg" />
+          <img src="/logo.svg" alt="Parla" width="81" height="32" />
+        </picture>
+      </a>
+      <nav class="site-nav" aria-label="Parla">
+        <a href="https://parlajs.github.io/parla/">Docs</a>
+        <a href="./" aria-current="page">Showcase</a>
+      </nav>
+    </header>
     <main>
       <section aria-labelledby="title">
         <div class="hero">

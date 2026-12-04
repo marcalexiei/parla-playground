@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/solid';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -49,11 +49,13 @@ export function App(): Element {
   return (
     <div class="app">
       <header class="header">
-        <a class="brand" href={pageHref('home')}>
-          <span class="brand-text">
-            <span class="brand-title">{t().common.app.title()}</span>
-            <span class="brand-tagline">{t().common.app.tagline()}</span>
-          </span>
+        <a class="logo" href={docsHref}>
+          <img
+            src={`${import.meta.env.BASE_URL}logo-dark.svg`}
+            alt="Parla"
+            width={81}
+            height={32}
+          />
         </a>
         <div class="adapters">
           <button
@@ -83,6 +85,12 @@ export function App(): Element {
             void switchLocale(parla, locale);
           }}
         />
+        <nav class="site-nav" aria-label="Parla">
+          <a href={docsHref}>Docs</a>
+          <a href={indexHref} aria-current="true">
+            Showcase
+          </a>
+        </nav>
       </header>
       <LabBar />
       <div class="layout">
