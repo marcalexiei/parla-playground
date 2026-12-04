@@ -46,12 +46,15 @@
         {seconds(locale, delay)}
       </button>
       <ul id="delays" popover="auto">
-        {#each DELAYS.filter((value) => value !== delay) as value (value)}
+        {#each DELAYS as value (value)}
           <li>
             <button
               type="button"
               popovertarget="delays"
+
               popovertargetaction="hide"
+
+              aria-current={value === delay ? 'true' : undefined}
               onclick={() => updateLab({ delay: value })}>
               {seconds(locale, value)}
             </button>

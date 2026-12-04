@@ -17,7 +17,6 @@ import { shell } from './parla/namespaces/shell.js';
 import { router } from './router.ts';
 
 const { name } = adapters.vue;
-const others = adapterIds.filter((adapter) => adapter !== 'vue');
 const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
 
 const state = fromStore(lab);
@@ -63,8 +62,11 @@ watchEffect(() => {
           {{ name }}
         </button>
         <ul id="adapters" popover="auto">
-          <li v-for="adapter in others" :key="adapter">
-            <a :href="adapterHref(adapter, route.id)" :data-framework="adapter">
+          <li v-for="adapter in adapterIds" :key="adapter">
+            <a
+              :href="adapterHref(adapter, route.id)"
+              :data-framework="adapter"
+              :aria-current="adapter === 'vue' ? 'page' : undefined">
               {{ adapters[adapter].name }}
             </a>
           </li>

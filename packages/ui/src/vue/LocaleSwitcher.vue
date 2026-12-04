@@ -27,10 +27,11 @@ const { t } = await useParla([common]);
       {{ ownName(locale) }}
     </button>
     <ul id="locales" popover="auto">
-      <li v-for="option in locales.filter((other) => other !== locale)" :key="option">
+      <li v-for="option in locales" :key="option">
         <button
           type="button"
           :lang="option"
+          :aria-current="option === locale ? 'true' : undefined"
           popovertarget="locales"
           popovertargetaction="hide"
           @click="emit('select', option)">

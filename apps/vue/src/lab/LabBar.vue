@@ -56,11 +56,12 @@ const waiting = computed(() =>
           {{ seconds(locale, state.delay) }}
         </button>
         <ul id="delays" popover="auto">
-          <li v-for="value in DELAYS.filter((other) => other !== state.delay)" :key="value">
+          <li v-for="value in DELAYS" :key="value">
             <button
               type="button"
               popovertarget="delays"
               popovertargetaction="hide"
+              :aria-current="value === state.delay ? 'true' : undefined"
               @click="updateLab({ delay: value })">
               {{ seconds(locale, value) }}
             </button>

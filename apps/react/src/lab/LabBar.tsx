@@ -46,12 +46,15 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
             {seconds(locale, delay)}
           </button>
           <ul id="delays" popover="auto">
-            {DELAYS.filter((value) => value !== delay).map((value) => (
+            {DELAYS.map((value) => (
               <li key={value}>
                 <button
                   type="button"
                   popoverTarget="delays"
+
                   popoverTargetAction="hide"
+
+                  aria-current={value === delay ? 'true' : undefined}
                   onClick={() => {
                     updateLab({ delay: value });
                   }}>

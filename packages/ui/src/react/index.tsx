@@ -28,22 +28,21 @@ export function LocaleSwitcher({
         {ownName(locale)}
       </button>
       <ul id="locales" popover="auto">
-        {locales
-          .filter((option) => option !== locale)
-          .map((option) => (
-            <li key={option}>
-              <button
-                type="button"
-                lang={option}
-                popoverTarget="locales"
-                popoverTargetAction="hide"
-                onClick={() => {
-                  onSelect(option);
-                }}>
-                {ownName(option)}
-              </button>
-            </li>
-          ))}
+        {locales.map((option) => (
+          <li key={option}>
+            <button
+              type="button"
+              lang={option}
+              aria-current={option === locale ? 'true' : undefined}
+              popoverTarget="locales"
+              popoverTargetAction="hide"
+              onClick={() => {
+                onSelect(option);
+              }}>
+              {ownName(option)}
+            </button>
+          </li>
+        ))}
       </ul>
     </div>
   );

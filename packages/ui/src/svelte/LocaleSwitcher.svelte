@@ -28,11 +28,13 @@
     {ownName(locales.locale)}
   </button>
   <ul id="locales" popover="auto">
-    {#each locales.locales.filter((option) => option !== locales.locale) as option (option)}
+    {#each locales.locales as option (option)}
       <li>
         <button
           type="button"
           lang={option}
+
+          aria-current={option === locales.locale ? 'true' : undefined}
           popovertarget="locales"
           popovertargetaction="hide"
           onclick={() => onselect(option)}>
