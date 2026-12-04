@@ -14,6 +14,7 @@
   --error-soft: #4a1b2e;
   --tok-comment: #8fa2d8;
   --tok-key: #c9b5ff;
+  --tok-number: #f5d38a;
   --tok-string: #7ae0b8;
   --tok-keyword: #ffb199;
   --tok-t: #7dd3fc;
@@ -750,8 +751,12 @@ button[aria-selected='true'] {
   color: var(--tok-comment);
   font-style: italic;
 }
-.tok-key {
+.tok-key,
+.tok-prop {
   color: var(--tok-key);
+}
+.tok-number {
+  color: var(--tok-number);
 }
 .tok-string {
   color: var(--tok-string);

@@ -16,14 +16,22 @@ export interface Line {
 
 /** A `t.ns.key` call, also `t().…` in Solid and `t.value.…` in Vue scripts. */
 const T_CALL = /\bt(?:\(\)|\.value)?(?:\.\w+)+/;
+/** An object's key, `{ amount: 1 }`, or shorthand in a call's argument, `f({ amount, currency })`. */
+const PROP =
+  /(?<![\w$.])(?<!\?\s*)[A-Za-z_$][\w$]*(?=\??\s*:(?![:=]))|(?<=\(\{\s*(?:[\w$]+\s*(?::[^,{}]*)?,\s*)*)[A-Za-z_$][\w$]*(?=\s*[,}])/;
 const TOKEN = new RegExp(
-  `${
-    /(?<comment>\/\/.*|<!--.*?-->)|(?<key>"(?:[^"\\]|\\.)*"(?=\s*:))|(?<string>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(?<keyword>import|from|export|const|let|function|return|type|interface|extends|typeof|as|await|async|if|new|default|satisfies|declare|readonly)\b/
-      .source
-  }|(?<t>${T_CALL.source})`,
+  [
+    /(?<comment>\/\/.*|<!--.*?-->)|(?<key>"(?:[^"\\]|\\.)*"(?=\s*:))|(?<string>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/
+      .source,
+    `(?<prop>${PROP.source})`,
+    /\b(?<keyword>import|from|export|const|let|function|return|type|interface|extends|typeof|as|await|async|if|new|default|satisfies|declare|readonly)\b/
+      .source,
+    /(?<number>\b\d[\d_]*(?:\.\d+)?\b)/.source,
+    `(?<t>${T_CALL.source})`,
+  ].join('|'),
   'g',
 );
-const KINDS = ['comment', 'key', 'string', 'keyword', 't'] as const;
+const KINDS = ['comment', 'key', 'string', 'prop', 'keyword', 'number', 't'] as const;
 
 function tokenize(line: string): Array<Token> {
   const out: Array<Token> = [];
@@ -89,7 +97,7 @@ const INTERPOLATION = /\$\{[^}]*\}/g;
 
 /** The code in a token: a Vue binding's `"…"`, also read as a key, and a template literal's `${…}`. */
 function code({ kind, text }: Token): string {
-  if (kind === undefined) {
+  if (kind === undefined || kind === 'prop') {
     return text;
   }
   if (kind === 'string' && text.startsWith('`')) {
