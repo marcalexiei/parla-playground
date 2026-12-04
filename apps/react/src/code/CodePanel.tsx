@@ -1,5 +1,6 @@
 import { useParla } from '@parlajs/react';
 import { adapters } from '@showcase/kit/adapters.ts';
+import { isParlaFile } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { useEffect, useEffectEvent, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -46,7 +47,7 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
               type="button"
               role="tab"
               aria-selected={source === active}
-              className="tab"
+              className={isParlaFile(source.label) ? 'tab parla-file' : 'tab'}
               onClick={() => {
                 setTab(index);
               }}>

@@ -73,6 +73,6 @@
   },
   "code": {
     "label": "Codice",
-    "parla": "Le righe evidenziate usano Parla; il resto è solo {framework}."
+    "parla": "Le righe evidenziate usano Parla; il resto è solo {framework}. Le schede con il logo di Parla contengono file che sono tutti Parla."
   }
 }

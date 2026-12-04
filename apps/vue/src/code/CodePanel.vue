@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
 import { adapters } from '@showcase/kit/adapters.ts';
+import { isParlaFile } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { computed, ref, watch } from 'vue';
 
@@ -44,7 +45,7 @@ const { t } = await useParla([shell]);
         type="button"
         role="tab"
         :aria-selected="source === active"
-        class="tab"
+        :class="['tab', { 'parla-file': isParlaFile(source.label) }]"
         @click="tab = index">
         {{ source.label }}
       </button>

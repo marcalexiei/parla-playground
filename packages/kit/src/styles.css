@@ -682,6 +682,20 @@ button[aria-selected='true'] {
   background: none;
   white-space: nowrap;
 }
+.tab.parla-file {
+  gap: 6px;
+}
+.tab.parla-file::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: url('/mark.svg') center / contain no-repeat;
+}
+/* The logo's blue fades on the framework's color. */
+.tab.parla-file[aria-selected='true']::before {
+  background: currentColor;
+  mask: url('/mark.svg') center / contain no-repeat;
+}
 .code {
   margin: 0;
   padding: 16px;

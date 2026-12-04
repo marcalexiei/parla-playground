@@ -1,5 +1,6 @@
 import { useParla } from '@parlajs/solid';
 import { adapters } from '@showcase/kit/adapters.ts';
+import { isParlaFile } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
@@ -45,7 +46,7 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
                 type="button"
                 role="tab"
                 aria-selected={source().label === active().label ? 'true' : 'false'}
-                class="tab"
+                class={isParlaFile(source().label) ? 'tab parla-file' : 'tab'}
                 onClick={() => {
                   setTab(index());
                 }}>

@@ -108,16 +108,19 @@ const usesParla = (tokens: ReadonlyArray<Token>, names: Set<string>): boolean =>
     );
   });
 
-/** Parla's config, the app's instance, the routes' namespaces and the types `parla build` writes. */
-const SETUP = /(?:^|\/)(?:parla\.config\.ts|parla\.[jt]sx?|routes\.ts|[^/]+\.d\.ts)$/;
+const PARLA_FILE =
+  /(?:^|\/)(?:parla\.config\.ts|parla\.[jt]sx?|routes\.ts|[^/]+\.d\.ts|[^/]+\.json)$|^parla /;
+
+/** Parla's config, instance, routes' namespaces, catalogs, the types and output of `parla build`. */
+export const isParlaFile = (label: string): boolean => PARLA_FILE.test(label);
 
 /**
  * Highlighted source; a `// @ts-expect-error <message>` line marks the next line as an error.
- * A setup file is all Parla, so its lines are not marked.
+ * A Parla file is all Parla, so its lines are not marked.
  */
 export function highlight(source: string, label: string): Array<Line> {
   const out: Array<Line> = [];
-  const setup = SETUP.test(label);
+  const setup = isParlaFile(label);
   const { lines, names } = imports(source);
   let error: string | undefined;
   for (const [index, line] of source.replace(/\n$/, '').split('\n').entries()) {

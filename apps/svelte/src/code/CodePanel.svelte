@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
   import { adapters } from '@showcase/kit/adapters.ts';
+  import { isParlaFile } from '@showcase/kit/highlight.ts';
   import type { Source } from '@showcase/kit/sources.ts';
 
   import { shell } from '../parla/namespaces/shell.js';
@@ -40,7 +41,7 @@
         type="button"
         role="tab"
         aria-selected={source.label === label}
-        class="tab"
+        class={['tab', { 'parla-file': isParlaFile(source.label) }]}
         onclick={() => (tab = index)}>
         {source.label}
       </button>

@@ -73,6 +73,6 @@
   },
   "code": {
     "label": "Code",
-    "parla": "Highlighted lines use Parla; the rest is plain {framework}."
+    "parla": "Highlighted lines use Parla; the rest is plain {framework}. Tabs with the Parla logo hold files that are all Parla."
   }
 }

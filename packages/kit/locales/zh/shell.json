@@ -73,6 +73,6 @@
   },
   "code": {
     "label": "代码",
-    "parla": "高亮的行使用 Parla，其余是纯 {framework} 代码。"
+    "parla": "高亮的行使用 Parla，其余是纯 {framework} 代码。带有 Parla 标志的标签页是完全属于 Parla 的文件。"
   }
 }
