@@ -14,7 +14,8 @@
     "lint:ci": "oxlint --format=github",
     "lint:fix": "oxlint --fix",
     "lint:knip": "knip",
-    "preview": "pnpm --filter index preview"
+    "preview": "pnpm --filter index preview",
+    "test:e2e": "pnpm --filter e2e test"
   },
   "devDependencies": {
     "@marcalexiei/oxfmt-config": "2.0.1",
