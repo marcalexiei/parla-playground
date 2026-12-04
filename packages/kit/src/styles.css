@@ -639,6 +639,22 @@ button[aria-selected='true'] {
 }
 
 /* Code */
+/* What the CLI printed, under the demo it explains. */
+.terminal {
+  margin: 0;
+  padding: 12px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+  background: var(--code-bg);
+  color: var(--warn);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+.terminal .prompt {
+  color: var(--muted);
+}
 /* Tinted and barred like a Parla line, so it shows what it describes. */
 .code-note {
   display: flex;

@@ -109,9 +109,9 @@ const usesParla = (tokens: ReadonlyArray<Token>, names: Set<string>): boolean =>
   });
 
 const PARLA_FILE =
-  /(?:^|\/)(?:parla\.config\.ts|parla\.[jt]sx?|routes\.ts|[^/]+\.d\.ts|[^/]+\.json)$|^parla /;
+  /(?:^|\/)(?:parla\.config\.ts|parla\.[jt]sx?|routes\.ts|[^/]+\.d\.ts|[^/]+\.json)$/;
 
-/** Parla's config, instance, routes' namespaces, catalogs, the types and output of `parla build`. */
+/** Parla's config, instance, routes' namespaces, catalogs and the types `parla build` writes. */
 export const isParlaFile = (label: string): boolean => PARLA_FILE.test(label);
 
 /**

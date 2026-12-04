@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
 import { FALLBACKS_BUILD } from '@showcase/kit/catalogs.ts';
-import { catalogSources, fileSource, textSource } from '@showcase/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { Element } from 'solid-js';
 
 import { shell } from '../../parla/namespaces/shell.js';
@@ -18,9 +18,13 @@ export function Page(): Element {
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         ...catalogSources('fallbacks', locale() === 'en' ? 'de' : locale()),
-        textSource('parla build', FALLBACKS_BUILD),
       ]}>
       <FallbacksDemo />
+      <pre class="terminal" dir="ltr" translate="no">
+        <span class="prompt">$ parla build</span>
+        {'\n'}
+        {FALLBACKS_BUILD}
+      </pre>
     </Scenario>
   );
 }

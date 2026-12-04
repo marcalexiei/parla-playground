@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/react';
 import { FALLBACKS_BUILD } from '@showcase/kit/catalogs.ts';
-import { catalogSources, fileSource, textSource } from '@showcase/kit/sources.ts';
+import { catalogSources, fileSource } from '@showcase/kit/sources.ts';
 import type { ReactNode } from 'react';
 
 import { shell } from '../../parla/namespaces/shell.js';
@@ -18,9 +18,13 @@ export function Page(): ReactNode {
       sources={[
         fileSource('Demo.tsx', async () => import('./Demo.tsx?raw')),
         ...catalogSources('fallbacks', locale === 'en' ? 'de' : locale),
-        textSource('parla build', FALLBACKS_BUILD),
       ]}>
       <FallbacksDemo />
+      <pre className="terminal" dir="ltr" translate="no">
+        <span className="prompt">$ parla build</span>
+        {'\n'}
+        {FALLBACKS_BUILD}
+      </pre>
     </Scenario>
   );
 }
