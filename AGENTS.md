@@ -21,7 +21,7 @@ Rules for agents in the [Parla](https://github.com/parlajs/parla) showcase.
 | `e2e`                           | Playwright, on the built `dist/`: one spec runs every adapter    |
 | `x18n.config.ts`                | [x18n](https://x18n.dev) checks, via `@parlajs/x18n-plugin`      |
 | `oxlint.config.ts`              | oxlint, type-aware: lint after `parla build`                     |
-| `.github/workflows`             | `pages.yml` builds and deploys to GitHub Pages                   |
+| `.github/workflows`             | `ci.yml` gates on `CI OK`, then calls `pages.yml` on `main`      |
 
 - **Parla comes from npm**: `pnpm update '@parlajs/*' --latest` takes a release.
 - **A new adapter needs an entry in `packages/kit/src/adapters.ts` and its app in `apps/`.**
