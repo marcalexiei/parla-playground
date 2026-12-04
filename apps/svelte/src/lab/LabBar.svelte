@@ -2,12 +2,14 @@
   import { useLocale, useParla } from '@parlajs/svelte';
   import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
   import { localeName, seconds } from '@showcase/kit/locale.ts';
+  import type { Snippet } from 'svelte';
 
   import { fromStore } from '../fromStore.ts';
   import { shell } from '../parla/namespaces/shell.js';
 
   import ChunkLog from './ChunkLog.svelte';
 
+  const { children }: { children: Snippet } = $props();
   const messages = useParla([shell]);
   const t = $derived(await messages.t);
   const locales = useLocale();
@@ -18,8 +20,9 @@
   let open = $state(false);
 </script>
 
-<!-- The locale switch, made visible: its status, a chunk delay, and the chunk log. -->
+<!-- The locale switch, made visible: the pickers, its status, a chunk delay, and the chunk log. -->
 <div class="lab-bar" data-switching={switching ? '' : undefined}>
+  <div class="lab-pickers">{@render children()}</div>
   <p class="lab-status" role="status">
     <span class={switching ? 'spinner' : 'dot'} aria-hidden="true"></span>
     {switching

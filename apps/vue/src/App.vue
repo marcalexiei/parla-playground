@@ -49,6 +49,12 @@ watchEffect(() => {
       <a class="logo" :href="docsHref">
         <img :src="logo" alt="Parla" width="101" height="40" />
       </a>
+      <nav class="site-nav" aria-label="Parla">
+        <a :href="docsHref">Docs</a>
+        <a :href="indexHref" aria-current="true">Showcase</a>
+      </nav>
+    </header>
+    <LabBar>
       <div class="adapters">
         <button
           type="button"
@@ -70,12 +76,7 @@ watchEffect(() => {
       <LocaleSwitcher
         :pending="state.switching"
         @select="(locale) => void switchLocale(parla, locale)" />
-      <nav class="site-nav" aria-label="Parla">
-        <a :href="docsHref">Docs</a>
-        <a :href="indexHref" aria-current="true">Showcase</a>
-      </nav>
-    </header>
-    <LabBar />
+    </LabBar>
     <div class="layout">
       <nav class="nav" :aria-label="t.shell.nav.label()">
         <ul>

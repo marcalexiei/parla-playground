@@ -53,6 +53,14 @@ export function App(): ReactNode {
             height={40}
           />
         </a>
+        <nav className="site-nav" aria-label="Parla">
+          <a href={docsHref}>Docs</a>
+          <a href={indexHref} aria-current="true">
+            Showcase
+          </a>
+        </nav>
+      </header>
+      <LabBar>
         <div className="adapters">
           <button
             type="button"
@@ -79,14 +87,7 @@ export function App(): ReactNode {
             void switchLocale(parla, locale);
           }}
         />
-        <nav className="site-nav" aria-label="Parla">
-          <a href={docsHref}>Docs</a>
-          <a href={indexHref} aria-current="true">
-            Showcase
-          </a>
-        </nav>
-      </header>
-      <LabBar />
+      </LabBar>
       <div className="layout">
         <nav className="nav" aria-label={t.shell.nav.label()}>
           <ul>

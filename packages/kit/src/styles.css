@@ -68,10 +68,6 @@ input[type='number'] {
   background: color-mix(in srgb, var(--framework) 35%, var(--paper));
   color: var(--ink);
 }
-/* Darker than the header, which is as tinted. */
-.header button {
-  background: color-mix(in srgb, var(--framework) 12%, var(--paper));
-}
 button {
   cursor: pointer;
   /* Fast taps on − and + would zoom on iOS Safari. */
@@ -110,15 +106,11 @@ button[aria-selected='true'] {
   background: color-mix(in srgb, var(--framework) 30%, var(--paper));
   border-block-end: 3px solid var(--framework);
 }
-.adapters {
-  margin-inline-end: auto;
-}
-/* The adapter and language dropdowns. */
+/* The adapter and language dropdowns, as small as the lab's controls. */
 :is(.adapters, .locale-switcher) > button {
-  min-height: 34px;
-  padding-inline: 10px;
+  min-height: 32px;
+  padding-inline: 8px;
   gap: 6px;
-  font-size: 15px;
 }
 :is(.adapters, .locale-switcher) > button::after {
   content: '';
@@ -155,9 +147,6 @@ button[aria-selected='true'] {
   color: var(--ink);
   background: var(--surface);
   box-shadow: 0 8px 24px #0008;
-}
-.locale-switcher [popover] {
-  position-area: block-end span-inline-start;
 }
 :is(.adapters, .locale-switcher) [popover] :is(a, button) {
   display: flex;
@@ -212,7 +201,6 @@ button[aria-selected='true'] {
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
-  justify-content: space-between;
   padding: 8px 24px;
   background: var(--paper);
   border-block-end: 1px solid var(--line);
@@ -221,6 +209,10 @@ button[aria-selected='true'] {
 .lab-bar[data-switching] {
   background: var(--accent-soft);
 }
+.lab-pickers {
+  display: flex;
+  gap: 8px;
+}
 .lab-status {
   margin: 0;
   display: flex;
@@ -228,6 +220,7 @@ button[aria-selected='true'] {
   gap: 8px;
 }
 .lab-controls {
+  margin-inline-start: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 12px;

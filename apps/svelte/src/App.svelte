@@ -48,31 +48,32 @@
     <a class="logo" href={docsHref}>
       <img src={`${import.meta.env.BASE_URL}logo-dark.svg`} alt="Parla" width={101} height={40} />
     </a>
-    <div class="adapters">
-      <button
-        type="button"
-        popovertarget="adapters"
-        aria-label={`${name}, ${t.shell.adapters()}`}>
-        {name}
-      </button>
-      <ul id="adapters" popover="auto">
-        {#each others as adapter (adapter)}
-          <li>
-            <a href={adapterHref(adapter, id)} data-framework={adapter}>{adapters[adapter].name}</a>
-          </li>
-        {/each}
-        <li><a href={indexHref}>{t.shell.index()}</a></li>
-      </ul>
-    </div>
-    <LocaleSwitcher
-      pending={labState.current.switching}
-      onselect={(locale) => void switchLocale(parla, locale)} />
     <nav class="site-nav" aria-label="Parla">
       <a href={docsHref}>Docs</a>
       <a href={indexHref} aria-current="true">Showcase</a>
     </nav>
   </header>
-  <LabBar />
+  <LabBar>
+      <div class="adapters">
+        <button
+          type="button"
+          popovertarget="adapters"
+          aria-label={`${name}, ${t.shell.adapters()}`}>
+          {name}
+        </button>
+        <ul id="adapters" popover="auto">
+          {#each others as adapter (adapter)}
+            <li>
+              <a href={adapterHref(adapter, id)} data-framework={adapter}>{adapters[adapter].name}</a>
+            </li>
+          {/each}
+          <li><a href={indexHref}>{t.shell.index()}</a></li>
+        </ul>
+      </div>
+      <LocaleSwitcher
+        pending={labState.current.switching}
+        onselect={(locale) => void switchLocale(parla, locale)} />
+  </LabBar>
   <div class="layout">
     <nav class="nav" aria-label={t.shell.nav.label()}>
       <ul>

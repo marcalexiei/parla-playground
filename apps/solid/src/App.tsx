@@ -57,6 +57,14 @@ export function App(): Element {
             height={40}
           />
         </a>
+        <nav class="site-nav" aria-label="Parla">
+          <a href={docsHref}>Docs</a>
+          <a href={indexHref} aria-current="true">
+            Showcase
+          </a>
+        </nav>
+      </header>
+      <LabBar>
         <div class="adapters">
           <button
             type="button"
@@ -85,14 +93,7 @@ export function App(): Element {
             void switchLocale(parla, locale);
           }}
         />
-        <nav class="site-nav" aria-label="Parla">
-          <a href={docsHref}>Docs</a>
-          <a href={indexHref} aria-current="true">
-            Showcase
-          </a>
-        </nav>
-      </header>
-      <LabBar />
+      </LabBar>
       <div class="layout">
         <nav class="nav" aria-label={t().shell.nav.label()}>
           <ul>

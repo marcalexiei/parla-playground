@@ -29,8 +29,9 @@ const { t } = await useParla([shell]);
 </script>
 
 <template>
-  <!-- The locale switch, made visible: its status, a chunk delay, and the chunk log. -->
+  <!-- The locale switch, made visible: the pickers, its status, a chunk delay, and the chunk log. -->
   <div class="lab-bar" :data-switching="state.switching ? '' : undefined">
+    <div class="lab-pickers"><slot /></div>
     <p class="lab-status" role="status">
       <span :class="state.switching ? 'spinner' : 'dot'" aria-hidden="true"></span>
       {{
