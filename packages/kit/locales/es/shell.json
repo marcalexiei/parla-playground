@@ -71,6 +71,6 @@
   },
   "code": {
     "label": "Código",
-    "parla": "Las líneas resaltadas usan Parla; el resto es solo {framework}. Las pestañas con el logo de Parla contienen archivos que son todo Parla."
+    "parla": "Las líneas resaltadas usan Parla; el resto es solo {framework}. Las pestañas con el logo de Parla muestran archivos que existen solo para Parla, como su configuración, los catálogos y los tipos generados."
   }
 }
