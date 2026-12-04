@@ -17,8 +17,10 @@ const icon = (name: string): string =>
 /** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
   let dev = false;
+  // The host the page was asked on, so a phone on the network follows the links too.
+  let hostname = 'localhost';
   const href = (id: AdapterId): string =>
-    dev ? `http://localhost:${adapters[id].port}/` : `./${id}/`;
+    dev ? `http://${hostname}:${adapters[id].port}/` : `./${id}/`;
   const radios = (): string =>
     adapterIds
       .map(
@@ -38,6 +40,12 @@ function adapterLinks(): Plugin {
     configResolved({ command }): void {
       dev = command === 'serve';
     },
+    configureServer(server): void {
+      server.middlewares.use((request: { headers: { host?: string } }, _response, next) => {
+        ({ hostname } = new URL(`http://${request.headers.host ?? 'localhost'}`));
+        next();
+      });
+    },
     transformIndexHtml: (html) =>
       html
         .replace('<!-- adapters -->', radios)
@@ -52,5 +60,5 @@ export default defineConfig({
   // The other apps build into folders of it.
   build: { outDir: '../../dist', emptyOutDir: false },
   plugins: [parla(), adapterLinks()],
-  server: { port: INDEX_PORT, strictPort: true },
+  server: { host: true, port: INDEX_PORT, strictPort: true },
 });
