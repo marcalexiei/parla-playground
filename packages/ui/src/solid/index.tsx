@@ -27,12 +27,14 @@ export function LocaleSwitcher(props: {
         {ownName(locale())}
       </button>
       <ul id="locales" popover="auto">
-        <For each={locales().filter((option) => option !== locale())}>
+        <For each={locales()}>
           {(option) => (
             <li>
               <button
                 type="button"
                 lang={option}
+
+                aria-current={option === locale() ? 'true' : undefined}
                 popovertarget="locales"
                 popovertargetaction="hide"
                 onClick={() => {

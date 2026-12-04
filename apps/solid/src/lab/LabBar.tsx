@@ -47,13 +47,16 @@ export function LabBar(props: { readonly children: Element }): Element {
             {seconds(locale(), state().delay)}
           </button>
           <ul id="delays" popover="auto">
-            <For each={DELAYS.filter((value) => value !== state().delay)}>
+            <For each={DELAYS}>
               {(value) => (
                 <li>
                   <button
                     type="button"
                     popovertarget="delays"
+
                     popovertargetaction="hide"
+
+                    aria-current={value === state().delay ? 'true' : undefined}
                     onClick={() => {
                       updateLab({ delay: value });
                     }}>
