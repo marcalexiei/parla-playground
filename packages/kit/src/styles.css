@@ -105,7 +105,8 @@ button[aria-selected='true'] {
   gap: 12px 24px;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
+  /* As tall as the index's bar, the border included. */
+  padding: 14.5px 24px;
   background: color-mix(in srgb, var(--framework) 30%, var(--paper));
   border-block-end: 3px solid var(--framework);
 }
@@ -113,6 +114,12 @@ button[aria-selected='true'] {
   margin-inline-end: auto;
 }
 /* The adapter and language dropdowns. */
+:is(.adapters, .locale-switcher) > button {
+  min-height: 34px;
+  padding-inline: 10px;
+  gap: 6px;
+  font-size: 15px;
+}
 :is(.adapters, .locale-switcher) > button::after {
   content: '';
   width: 8px;
@@ -123,14 +130,14 @@ button[aria-selected='true'] {
 }
 :is(.adapters, .locale-switcher) > button::before {
   content: '';
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
 .locale-switcher > button::before {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   background: currentColor;
   mask-image: url('./icons/languages.svg');
 }

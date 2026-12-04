@@ -53,8 +53,8 @@ export function App(): Element {
           <img
             src={`${import.meta.env.BASE_URL}logo-dark.svg`}
             alt="Parla"
-            width={81}
-            height={32}
+            width={101}
+            height={40}
           />
         </a>
         <div class="adapters">

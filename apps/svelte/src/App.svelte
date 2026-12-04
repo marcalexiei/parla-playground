@@ -46,7 +46,7 @@
 <div class="app">
   <header class="header">
     <a class="logo" href={docsHref}>
-      <img src={`${import.meta.env.BASE_URL}logo-dark.svg`} alt="Parla" width={81} height={32} />
+      <img src={`${import.meta.env.BASE_URL}logo-dark.svg`} alt="Parla" width={101} height={40} />
     </a>
     <div class="adapters">
       <button
