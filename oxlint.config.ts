@@ -63,6 +63,11 @@ export default defineConfig({
       },
     },
     {
+      // A test's steps run in order.
+      files: ['e2e/**'],
+      rules: { 'eslint/no-await-in-loop': 'off' },
+    },
+    {
       // Only these run on Node; the rest runs in the browser.
       files: ['**/*.config.{js,ts}', 'packages/kit/src/{parla-config,vite}.ts'],
       ...nodeConfig,

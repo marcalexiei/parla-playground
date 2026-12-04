@@ -25,6 +25,7 @@ pnpm install
 pnpm dev       # the index at http://localhost:5173, the apps on 5174 to 5177
 pnpm build     # dist/
 pnpm preview   # serves dist/
+pnpm test:e2e  # Playwright, every page in every adapter, on dist/
 ```
 
 Catalogs and usages are checked by [x18n](https://x18n.dev), through

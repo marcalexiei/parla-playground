@@ -4,3 +4,6 @@ dist
 **/src/parla/
 .DS_Store
 *.tsbuildinfo
+# Playwright
+test-results
+playwright-report
