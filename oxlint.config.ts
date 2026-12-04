@@ -1,11 +1,12 @@
 import { baseConfig } from '@marcalexiei/oxlint-config/base';
+import { domConfig } from '@marcalexiei/oxlint-config/dom';
 import { nodeConfig } from '@marcalexiei/oxlint-config/node';
 import { reactConfig } from '@marcalexiei/oxlint-config/react';
 import { typescriptConfig } from '@marcalexiei/oxlint-config/typescript';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  extends: [baseConfig, typescriptConfig],
+  extends: [baseConfig, domConfig, typescriptConfig],
 
   // `parla build` writes `src/parla/`.
   ignorePatterns: ['**/src/parla/**'],
