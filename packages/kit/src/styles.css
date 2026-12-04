@@ -684,6 +684,20 @@ button[aria-selected='true'] {
 .tok-t {
   color: var(--tok-t);
 }
+/* As wide as the longest line, so a Parla line's background spans it when scrolled. */
+.code code {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+/* The library's lines, against the framework's own code. */
+.parla-line {
+  display: block;
+  margin-inline: -16px;
+  padding-inline: 13px 16px;
+  border-inline-start: 3px solid var(--sky);
+  background: color-mix(in srgb, var(--sky) 10%, var(--code-bg));
+}
 .error-line {
   display: inline;
   text-decoration: underline wavy var(--error);

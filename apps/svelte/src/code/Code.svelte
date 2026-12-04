@@ -13,8 +13,10 @@
 
 <pre class="code" dir="ltr" translate="no"><code
     >{#each highlight(source) as line (line.number)}<span
+        class={line.parla ? 'parla-line' : undefined}
         >{#if line.error === undefined}{@render tokens(line)}{:else}<span class="error-line"
             >{@render tokens(line)}</span
-          >{'\n'}<span class="error-message">{line.error}</span>{/if}{'\n'}</span
-      >{/each}</code
+          >{/if}{'\n'}</span
+      >{#if line.error !== undefined}<span class="error-message">{line.error}</span
+        >{'\n'}{/if}{/each}</code
   ></pre>

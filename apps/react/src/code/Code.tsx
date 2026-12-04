@@ -1,5 +1,6 @@
 import { highlight } from '@showcase/kit/highlight.ts';
 import type { Line } from '@showcase/kit/highlight.ts';
+import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 
 function Tokens({ line }: { line: Line }): ReactNode {
@@ -19,20 +20,24 @@ export function Code({ source }: { source: string }): ReactNode {
     <pre className="code" dir="ltr" translate="no">
       <code>
         {highlight(source).map((line) => (
-          <span key={line.number}>
-            {line.error === undefined ? (
-              <Tokens line={line} />
-            ) : (
-              <>
+          <Fragment key={line.number}>
+            <span className={line.parla ? 'parla-line' : undefined}>
+              {line.error === undefined ? (
+                <Tokens line={line} />
+              ) : (
                 <span className="error-line">
                   <Tokens line={line} />
                 </span>
-                {'\n'}
+              )}
+              {'\n'}
+            </span>
+            {line.error !== undefined && (
+              <>
                 <span className="error-message">{line.error}</span>
+                {'\n'}
               </>
             )}
-            {'\n'}
-          </span>
+          </Fragment>
         ))}
       </code>
     </pre>
