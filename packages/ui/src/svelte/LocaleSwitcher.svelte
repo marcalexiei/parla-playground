@@ -17,7 +17,7 @@
   const t = $derived(await messages.t);
 </script>
 
-<div class="locale-switcher">
+<div class="picker locale-switcher">
   <button
     type="button"
     popovertarget="locales"

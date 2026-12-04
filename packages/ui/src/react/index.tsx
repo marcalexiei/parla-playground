@@ -17,7 +17,7 @@ export function LocaleSwitcher({
   const { t } = useParla([common]);
   const { locale, locales } = useLocale();
   return (
-    <div className="locale-switcher">
+    <div className="picker locale-switcher">
       <button
         type="button"
         popoverTarget="locales"

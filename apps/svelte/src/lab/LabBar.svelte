@@ -33,14 +33,28 @@
       : t.shell.lab.showing({ locale: localeName(locale, locale) })}
   </p>
   <div class="lab-controls">
-    <label>
+    <div class="picker delay">
       {t.shell.lab.delay()}
-      <select bind:value={() => delay, (value) => updateLab({ delay: value })}>
-        {#each DELAYS as value (value)}
-          <option {value}>{seconds(locale, value)}</option>
+      <button
+        type="button"
+        popovertarget="delays"
+        aria-label={`${seconds(locale, delay)}, ${t.shell.lab.delay()}`}>
+        {seconds(locale, delay)}
+      </button>
+      <ul id="delays" popover="auto">
+        {#each DELAYS.filter((value) => value !== delay) as value (value)}
+          <li>
+            <button
+              type="button"
+              popovertarget="delays"
+              popovertargetaction="hide"
+              onclick={() => updateLab({ delay: value })}>
+              {seconds(locale, value)}
+            </button>
+          </li>
         {/each}
-      </select>
-    </label>
+      </ul>
+    </div>
     <label class="check">
       <input
         type="checkbox"

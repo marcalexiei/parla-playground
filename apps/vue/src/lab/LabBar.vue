@@ -13,12 +13,6 @@ const { locale } = useLocale();
 const state = fromStore(lab);
 const open = ref(false);
 const loading = computed(() => state.value.chunks.some((chunk) => chunk.ms === undefined));
-const delay = computed({
-  get: () => state.value.delay,
-  set: (value) => {
-    updateLab({ delay: value });
-  },
-});
 const highlight = computed({
   get: () => state.value.highlight,
   set: (checked) => {
@@ -44,14 +38,26 @@ const { t } = await useParla([shell]);
       }}
     </p>
     <div class="lab-controls">
-      <label>
+      <div class="picker delay">
         {{ t.shell.lab.delay() }}
-        <select v-model="delay">
-          <option v-for="value in DELAYS" :key="value" :value="value">
-            {{ seconds(locale, value) }}
-          </option>
-        </select>
-      </label>
+        <button
+          type="button"
+          popovertarget="delays"
+          :aria-label="`${seconds(locale, state.delay)}, ${t.shell.lab.delay()}`">
+          {{ seconds(locale, state.delay) }}
+        </button>
+        <ul id="delays" popover="auto">
+          <li v-for="value in DELAYS.filter((other) => other !== state.delay)" :key="value">
+            <button
+              type="button"
+              popovertarget="delays"
+              popovertargetaction="hide"
+              @click="updateLab({ delay: value })">
+              {{ seconds(locale, value) }}
+            </button>
+          </li>
+        </ul>
+      </div>
       <label class="check">
         <input v-model="highlight" type="checkbox" />
         {{ t.shell.lab.highlight() }}

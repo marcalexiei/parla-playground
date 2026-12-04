@@ -65,7 +65,7 @@ export function App(): Element {
         </nav>
       </header>
       <LabBar>
-        <div class="adapters">
+        <div class="picker adapters">
           <button
             type="button"
             popovertarget="adapters"

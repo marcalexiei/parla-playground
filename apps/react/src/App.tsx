@@ -61,7 +61,7 @@ export function App(): ReactNode {
         </nav>
       </header>
       <LabBar>
-        <div className="adapters">
+        <div className="picker adapters">
           <button
             type="button"
             popoverTarget="adapters"

@@ -33,21 +33,32 @@ export function LabBar(props: { readonly children: Element }): Element {
         {status()}
       </p>
       <div class="lab-controls">
-        <label>
+        <div class="picker delay">
           {t().shell.lab.delay()}
-          <select
-            onChange={(event) => {
-              updateLab({ delay: Number(event.currentTarget.value) });
-            }}>
-            <For each={DELAYS}>
+          <button
+            type="button"
+            popovertarget="delays"
+            aria-label={`${seconds(locale(), state().delay)}, ${t().shell.lab.delay()}`}>
+            {seconds(locale(), state().delay)}
+          </button>
+          <ul id="delays" popover="auto">
+            <For each={DELAYS.filter((value) => value !== state().delay)}>
               {(value) => (
-                <option value={value} selected={value === state().delay}>
-                  {seconds(locale(), value)}
-                </option>
+                <li>
+                  <button
+                    type="button"
+                    popovertarget="delays"
+                    popovertargetaction="hide"
+                    onClick={() => {
+                      updateLab({ delay: value });
+                    }}>
+                    {seconds(locale(), value)}
+                  </button>
+                </li>
               )}
             </For>
-          </select>
-        </label>
+          </ul>
+        </div>
         <label class="check">
           <input
             type="checkbox"
