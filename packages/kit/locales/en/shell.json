@@ -72,6 +72,7 @@
     "highlight": "Highlight changes"
   },
   "code": {
-    "label": "Code"
+    "label": "Code",
+    "parla": "Highlighted lines use Parla; the rest is plain {framework}."
   }
 }

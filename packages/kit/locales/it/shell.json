@@ -72,6 +72,7 @@
     "highlight": "Evidenzia le modifiche"
   },
   "code": {
-    "label": "Codice"
+    "label": "Codice",
+    "parla": "Le righe evidenziate usano Parla; il resto è solo {framework}."
   }
 }

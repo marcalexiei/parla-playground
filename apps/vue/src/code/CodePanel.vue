@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
+import { adapters } from '@showcase/kit/adapters.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { computed, ref, watch } from 'vue';
 
@@ -34,6 +35,7 @@ const { t } = await useParla([shell]);
 </script>
 
 <template>
+  <p class="code-note">{{ t.shell.code.parla({ framework: adapters.vue.name }) }}</p>
   <section class="code-panel" :aria-label="t.shell.code.label()" data-no-flash>
     <div class="tabs" role="tablist" dir="ltr">
       <button

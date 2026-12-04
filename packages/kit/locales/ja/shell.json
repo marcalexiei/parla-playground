@@ -72,6 +72,7 @@
     "highlight": "変更をハイライト"
   },
   "code": {
-    "label": "コード"
+    "label": "コード",
+    "parla": "ハイライトされた行は Parla を使います。残りは {framework} だけのコードです。"
   }
 }

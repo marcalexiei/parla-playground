@@ -72,6 +72,7 @@
     "highlight": "高亮变化"
   },
   "code": {
-    "label": "代码"
+    "label": "代码",
+    "parla": "高亮的行使用 Parla，其余是纯 {framework} 代码。"
   }
 }

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
+  import { adapters } from '@showcase/kit/adapters.ts';
   import type { Source } from '@showcase/kit/sources.ts';
 
   import { shell } from '../parla/namespaces/shell.js';
@@ -31,6 +32,7 @@
   });
 </script>
 
+<p class="code-note">{t.shell.code.parla({ framework: adapters.svelte.name })}</p>
 <section class="code-panel" aria-label={t.shell.code.label()} data-no-flash>
   <div class="tabs" role="tablist" dir="ltr">
     {#each sources as source, index (source.label)}

@@ -1,4 +1,5 @@
 import { useParla } from '@parlajs/react';
+import { adapters } from '@showcase/kit/adapters.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { useEffect, useEffectEvent, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -33,23 +34,30 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
   }, [label]);
 
   return (
-    <section className="code-panel" aria-label={t.shell.code.label()} data-no-flash>
-      <div className="tabs" role="tablist" dir="ltr">
-        {sources.map((source, index) => (
-          <button
-            key={source.label}
-            type="button"
-            role="tab"
-            aria-selected={source === active}
-            className="tab"
-            onClick={() => {
-              setTab(index);
-            }}>
-            {source.label}
-          </button>
-        ))}
-      </div>
-      {shown === null ? <pre className="code" /> : <Code label={shown.label} source={shown.text} />}
-    </section>
+    <>
+      <p className="code-note">{t.shell.code.parla({ framework: adapters.react.name })}</p>
+      <section className="code-panel" aria-label={t.shell.code.label()} data-no-flash>
+        <div className="tabs" role="tablist" dir="ltr">
+          {sources.map((source, index) => (
+            <button
+              key={source.label}
+              type="button"
+              role="tab"
+              aria-selected={source === active}
+              className="tab"
+              onClick={() => {
+                setTab(index);
+              }}>
+              {source.label}
+            </button>
+          ))}
+        </div>
+        {shown === null ? (
+          <pre className="code" />
+        ) : (
+          <Code label={shown.label} source={shown.text} />
+        )}
+      </section>
+    </>
   );
 }

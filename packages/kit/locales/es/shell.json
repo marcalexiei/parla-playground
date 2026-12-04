@@ -70,6 +70,7 @@
     "highlight": "Resaltar los cambios"
   },
   "code": {
-    "label": "Código"
+    "label": "Código",
+    "parla": "Las líneas resaltadas usan Parla; el resto es solo {framework}."
   }
 }
