@@ -20,6 +20,9 @@ const highlight = computed({
   },
 });
 const { t } = await useParla([shell]);
+const waiting = computed(() =>
+  t.value.shell.lab.waiting({ current: localeName(locale.value, locale.value) }),
+);
 </script>
 
 <template>
@@ -27,13 +30,19 @@ const { t } = await useParla([shell]);
   <div class="lab-bar" :data-switching="state.switching ? '' : undefined">
     <div class="lab-pickers"><slot /></div>
     <p class="lab-status" role="status">
-      <span :class="state.switching ? 'spinner' : 'dot'" aria-hidden="true"></span>
+      <span
+        v-if="state.switching"
+        class="tip"
+        tabindex="0"
+        role="img"
+        :aria-label="waiting"
+        :data-tip="waiting">
+        <span class="spinner"></span>
+      </span>
+      <span v-else class="dot" aria-hidden="true"></span>
       {{
         state.switching
-          ? t.shell.lab.switching({
-              locale: localeName(state.switching, locale),
-              current: localeName(locale, locale),
-            })
+          ? t.shell.lab.switching({ locale: localeName(state.switching, locale) })
           : t.shell.lab.showing({ locale: localeName(locale, locale) })
       }}
     </p>

@@ -61,7 +61,8 @@
   "lab": {
     "delay": "分块延迟",
     "showing": "正在显示{locale}",
-    "switching": "正在加载{locale}。所有分块就绪前，页面保持{current}。",
+    "switching": "正在加载{locale}…",
+    "waiting": "所有分块就绪前，页面保持{current}。",
     "chunks": "{count, plural, =0 {没有分块} other {# 个分块}}",
     "log": "已获取的分块",
     "close": "关闭",
