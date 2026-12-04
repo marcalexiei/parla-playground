@@ -15,11 +15,11 @@ function Tokens({ line }: { line: Line }): ReactNode {
   );
 }
 
-export function Code({ source }: { source: string }): ReactNode {
+export function Code({ label, source }: { label: string; source: string }): ReactNode {
   return (
     <pre className="code" dir="ltr" translate="no">
       <code>
-        {highlight(source).map((line) => (
+        {highlight(source, label).map((line) => (
           <Fragment key={line.number}>
             <span className={line.parla ? 'parla-line' : undefined}>
               {line.error === undefined ? (

@@ -11,11 +11,11 @@ function Tokens(props: { readonly line: Line }): Element {
   );
 }
 
-export function Code(props: { readonly source: string }): Element {
+export function Code(props: { readonly label: string; readonly source: string }): Element {
   return (
     <pre class="code" dir="ltr" translate="no">
       <code>
-        <For each={highlight(props.source)}>
+        <For each={highlight(props.source, props.label)}>
           {(line) => (
             <>
               <span class={line.parla ? 'parla-line' : undefined}>

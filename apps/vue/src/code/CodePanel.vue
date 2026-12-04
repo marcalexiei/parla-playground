@@ -11,7 +11,7 @@ import Code from './Code.vue';
 const props = defineProps<{ sources: ReadonlyArray<Source> }>();
 
 const tab = ref(0);
-const text = ref<string | null>(null);
+const shown = ref<{ label: string; text: string } | null>(null);
 const active = computed(() => props.sources[Math.min(tab.value, props.sources.length - 1)]);
 
 // The label: a locale switch passes new source objects for the same files.
@@ -22,9 +22,9 @@ watch(
     onCleanup(() => {
       live = false;
     });
-    const loaded = await active.value?.load();
+    const text = await active.value?.load();
     if (live) {
-      text.value = loaded ?? null;
+      shown.value = label !== undefined && text !== undefined ? { label, text } : null;
     }
   },
   { immediate: true },
@@ -47,7 +47,7 @@ const { t } = await useParla([shell]);
         {{ source.label }}
       </button>
     </div>
-    <pre v-if="text === null" class="code"></pre>
-    <Code v-else :source="text" />
+    <pre v-if="shown === null" class="code"></pre>
+    <Code v-else :label="shown.label" :source="shown.text" />
   </section>
 </template>

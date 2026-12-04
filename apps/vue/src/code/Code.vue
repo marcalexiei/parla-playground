@@ -4,8 +4,8 @@ import { computed } from 'vue';
 
 import Tokens from './Tokens.vue';
 
-const props = defineProps<{ source: string }>();
-const lines = computed(() => highlight(props.source));
+const props = defineProps<{ label: string; source: string }>();
+const lines = computed(() => highlight(props.source, props.label));
 </script>
 
 <template>

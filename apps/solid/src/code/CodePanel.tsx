@@ -11,7 +11,7 @@ import { Code } from './Code.jsx';
 export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): Element {
   const { t } = useParla([shell]);
   const [tab, setTab] = createSignal(0);
-  const [text, setText] = createSignal<string | null>(null);
+  const [shown, setShown] = createSignal<{ label: string; text: string } | null>(null);
   const active = createMemo(() => props.sources[Math.min(tab(), props.sources.length - 1)], {
     // A locale switch passes new source objects for the same files.
     equals: (before, after) => before.label === after.label,
@@ -20,9 +20,9 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
   createEffect(active, (source) => {
     let live = true;
     const show = async (): Promise<void> => {
-      const loaded = await source.load();
+      const text = await source.load();
       if (live) {
-        setText(loaded);
+        setShown({ label: source.label, text });
       }
     };
     void show();
@@ -49,8 +49,8 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
           )}
         </For>
       </div>
-      <Show when={text()} fallback={<pre class="code" />}>
-        {(source) => <Code source={source()} />}
+      <Show when={shown()} fallback={<pre class="code" />}>
+        {(file) => <Code label={file().label} source={file().text} />}
       </Show>
     </section>
   );

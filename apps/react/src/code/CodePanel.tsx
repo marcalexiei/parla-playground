@@ -11,7 +11,7 @@ import { Code } from './Code.js';
 export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): ReactNode {
   const { t } = useParla([shell]);
   const [tab, setTab] = useState(0);
-  const [text, setText] = useState<string | null>(null);
+  const [shown, setShown] = useState<{ label: string; text: string } | null>(null);
   const active = sources[Math.min(tab, sources.length - 1)];
 
   const { label } = active;
@@ -21,9 +21,9 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
   useEffect(() => {
     let live = true;
     const show = async (): Promise<void> => {
-      const source = await loadActive();
+      const text = await loadActive();
       if (live) {
-        setText(source);
+        setShown({ label, text });
       }
     };
     void show();
@@ -49,7 +49,7 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
           </button>
         ))}
       </div>
-      {text === null ? <pre className="code" /> : <Code source={text} />}
+      {shown === null ? <pre className="code" /> : <Code label={shown.label} source={shown.text} />}
     </section>
   );
 }
