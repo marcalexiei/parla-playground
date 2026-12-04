@@ -72,6 +72,12 @@
     "highlight": "高亮变化"
   },
   "code": {
-    "label": "代码"
+    "label": "代码",
+    "legend": {
+      "lines": "使用 Parla 的行",
+      "framework": "使用 Parla 的 {framework} 代码",
+      "typescript": "不依赖框架、使用 Parla 的 TypeScript",
+      "parla": "仅为 Parla 而存在的文件：配置、消息目录、生成的类型"
+    }
   }
 }

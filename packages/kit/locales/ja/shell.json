@@ -72,6 +72,12 @@
     "highlight": "変更をハイライト"
   },
   "code": {
-    "label": "コード"
+    "label": "コード",
+    "legend": {
+      "lines": "Parla を使う行",
+      "framework": "Parla を使う {framework} のコード",
+      "typescript": "フレームワークなしで Parla を使う TypeScript",
+      "parla": "Parla のためだけにあるファイル：設定、カタログ、生成された型"
+    }
   }
 }

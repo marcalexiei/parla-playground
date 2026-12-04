@@ -14,9 +14,11 @@
   --error-soft: #4a1b2e;
   --tok-comment: #8fa2d8;
   --tok-key: #c9b5ff;
+  --tok-number: #f5d38a;
   --tok-string: #7ae0b8;
   --tok-keyword: #ffb199;
   --tok-t: #7dd3fc;
+  --typescript: #4a90e2;
   line-height: 1.5;
   accent-color: var(--accent);
 }
@@ -639,6 +641,52 @@ button[aria-selected='true'] {
 }
 
 /* Code */
+/* What the CLI printed, under the demo it explains. */
+.terminal {
+  margin: 0;
+  padding: 12px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+  background: var(--code-bg);
+  color: var(--warn);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+.terminal .prompt {
+  color: var(--muted);
+}
+/* What the markers on the lines and tabs below mean. */
+.code-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--sky) 45%, var(--code-bg));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sky) 10%, var(--code-bg));
+  color: var(--ink);
+  font-size: 14px;
+}
+.code-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend-key {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+  min-width: 32px;
+}
+.legend-key.line {
+  height: 16px;
+  border-inline-start: 3px solid var(--sky);
+  background: color-mix(in srgb, var(--sky) 25%, var(--code-bg));
+}
 .code-panel {
   overflow: hidden;
   border-radius: 20px;
@@ -658,6 +706,37 @@ button[aria-selected='true'] {
   border-color: transparent;
   background: none;
   white-space: nowrap;
+  gap: 6px;
+}
+/* Every file's kind: the framework's or TypeScript's logo, then Parla's, before the name. */
+:is(.framework-file, .ts-file, .parla-file)::before,
+:is(.framework-file, .ts-file)::after {
+  content: '';
+  flex: none;
+  order: -1;
+  width: 14px;
+  height: 14px;
+}
+.framework-file::before {
+  background: var(--framework);
+  mask: var(--icon) center / contain no-repeat;
+}
+.ts-file::before {
+  background: var(--typescript);
+  mask: url('./icons/typescript.svg') center / contain no-repeat;
+}
+.parla-file::before,
+:is(.framework-file, .ts-file)::after {
+  background: url('/mark.svg') center / contain no-repeat;
+}
+/* A selected tab is the framework's color: its logos take the text's. */
+.tab[aria-selected='true']:is(.framework-file, .ts-file, .parla-file)::before,
+.tab[aria-selected='true']:is(.framework-file, .ts-file)::after {
+  background: currentColor;
+}
+.tab[aria-selected='true'].parla-file::before,
+.tab[aria-selected='true']:is(.framework-file, .ts-file)::after {
+  mask: url('/mark.svg') center / contain no-repeat;
 }
 .code {
   margin: 0;
@@ -672,8 +751,12 @@ button[aria-selected='true'] {
   color: var(--tok-comment);
   font-style: italic;
 }
-.tok-key {
+.tok-key,
+.tok-prop {
   color: var(--tok-key);
+}
+.tok-number {
+  color: var(--tok-number);
 }
 .tok-string {
   color: var(--tok-string);
@@ -683,6 +766,20 @@ button[aria-selected='true'] {
 }
 .tok-t {
   color: var(--tok-t);
+}
+/* As wide as the longest line, so a Parla line's background spans it when scrolled. */
+.code code {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+/* The library's lines, against the framework's own code. */
+.parla-line {
+  display: block;
+  margin-inline: -16px;
+  padding-inline: 13px 16px;
+  border-inline-start: 3px solid var(--sky);
+  background: color-mix(in srgb, var(--sky) 10%, var(--code-bg));
 }
 .error-line {
   display: inline;

@@ -11,22 +11,26 @@ function Tokens(props: { readonly line: Line }): Element {
   );
 }
 
-export function Code(props: { readonly source: string }): Element {
+export function Code(props: { readonly label: string; readonly source: string }): Element {
   return (
     <pre class="code" dir="ltr" translate="no">
       <code>
-        <For each={highlight(props.source)}>
+        <For each={highlight(props.source, props.label)}>
           {(line) => (
-            <span>
-              <Show when={line.error} fallback={<Tokens line={line} />}>
-                <span class="error-line">
-                  <Tokens line={line} />
-                </span>
+            <>
+              <span class={line.parla ? 'parla-line' : undefined}>
+                <Show when={line.error} fallback={<Tokens line={line} />}>
+                  <span class="error-line">
+                    <Tokens line={line} />
+                  </span>
+                </Show>
                 {'\n'}
+              </span>
+              <Show when={line.error}>
                 <span class="error-message">{line.error}</span>
+                {'\n'}
               </Show>
-              {'\n'}
-            </span>
+            </>
           )}
         </For>
       </code>

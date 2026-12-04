@@ -14,8 +14,8 @@ const uiCatalogs: Raw = import.meta.glob<string>('../../ui/locales/*/*.json', {
   import: 'default',
 });
 
-/** A fixed text, such as command output. */
-export const textSource = (label: string, text: string): Source => ({ label, load: () => text });
+/** A fixed text, such as a note that a file is missing. */
+const textSource = (label: string, text: string): Source => ({ label, load: () => text });
 
 /** A file of this repo, imported as text when its tab opens. */
 export const fileSource = (label: string, load: () => Promise<{ default: string }>): Source => ({

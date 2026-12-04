@@ -1,4 +1,6 @@
 import { useParla } from '@parlajs/react';
+import { adapters } from '@showcase/kit/adapters.ts';
+import { fileClass } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { useEffect, useEffectEvent, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -11,7 +13,7 @@ import { Code } from './Code.js';
 export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): ReactNode {
   const { t } = useParla([shell]);
   const [tab, setTab] = useState(0);
-  const [text, setText] = useState<string | null>(null);
+  const [shown, setShown] = useState<{ label: string; text: string } | null>(null);
   const active = sources[Math.min(tab, sources.length - 1)];
 
   const { label } = active;
@@ -21,9 +23,9 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
   useEffect(() => {
     let live = true;
     const show = async (): Promise<void> => {
-      const source = await loadActive();
+      const text = await loadActive();
       if (live) {
-        setText(source);
+        setShown({ label, text });
       }
     };
     void show();
@@ -33,23 +35,47 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
   }, [label]);
 
   return (
-    <section className="code-panel" aria-label={t.shell.code.label()} data-no-flash>
-      <div className="tabs" role="tablist" dir="ltr">
-        {sources.map((source, index) => (
-          <button
-            key={source.label}
-            type="button"
-            role="tab"
-            aria-selected={source === active}
-            className="tab"
-            onClick={() => {
-              setTab(index);
-            }}>
-            {source.label}
-          </button>
-        ))}
-      </div>
-      {text === null ? <pre className="code" /> : <Code source={text} />}
-    </section>
+    <>
+      <ul className="code-legend">
+        <li>
+          <span className="legend-key line" />
+          {t.shell.code.legend.lines()}
+        </li>
+        <li>
+          <span className="legend-key framework-file" />
+          {t.shell.code.legend.framework({ framework: adapters.react.name })}
+        </li>
+        <li>
+          <span className="legend-key ts-file" />
+          {t.shell.code.legend.typescript()}
+        </li>
+        <li>
+          <span className="legend-key parla-file" />
+          {t.shell.code.legend.parla()}
+        </li>
+      </ul>
+      <section className="code-panel" aria-label={t.shell.code.label()} data-no-flash>
+        <div className="tabs" role="tablist" dir="ltr">
+          {sources.map((source, index) => (
+            <button
+              key={source.label}
+              type="button"
+              role="tab"
+              aria-selected={source === active}
+              className={`tab ${fileClass(source.label)}`}
+              onClick={() => {
+                setTab(index);
+              }}>
+              {source.label}
+            </button>
+          ))}
+        </div>
+        {shown === null ? (
+          <pre className="code" />
+        ) : (
+          <Code label={shown.label} source={shown.text} />
+        )}
+      </section>
+    </>
   );
 }

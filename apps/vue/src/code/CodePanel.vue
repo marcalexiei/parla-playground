@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
+import { adapters } from '@showcase/kit/adapters.ts';
+import { fileClass } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { computed, ref, watch } from 'vue';
 
@@ -11,7 +13,7 @@ import Code from './Code.vue';
 const props = defineProps<{ sources: ReadonlyArray<Source> }>();
 
 const tab = ref(0);
-const text = ref<string | null>(null);
+const shown = ref<{ label: string; text: string } | null>(null);
 const active = computed(() => props.sources[Math.min(tab.value, props.sources.length - 1)]);
 
 // The label: a locale switch passes new source objects for the same files.
@@ -22,9 +24,9 @@ watch(
     onCleanup(() => {
       live = false;
     });
-    const loaded = await active.value?.load();
+    const text = await active.value?.load();
     if (live) {
-      text.value = loaded ?? null;
+      shown.value = label !== undefined && text !== undefined ? { label, text } : null;
     }
   },
   { immediate: true },
@@ -34,6 +36,15 @@ const { t } = await useParla([shell]);
 </script>
 
 <template>
+  <ul class="code-legend">
+    <li><span class="legend-key line"></span>{{ t.shell.code.legend.lines() }}</li>
+    <li>
+      <span class="legend-key framework-file"></span
+      >{{ t.shell.code.legend.framework({ framework: adapters.vue.name }) }}
+    </li>
+    <li><span class="legend-key ts-file"></span>{{ t.shell.code.legend.typescript() }}</li>
+    <li><span class="legend-key parla-file"></span>{{ t.shell.code.legend.parla() }}</li>
+  </ul>
   <section class="code-panel" :aria-label="t.shell.code.label()" data-no-flash>
     <div class="tabs" role="tablist" dir="ltr">
       <button
@@ -42,12 +53,12 @@ const { t } = await useParla([shell]);
         type="button"
         role="tab"
         :aria-selected="source === active"
-        class="tab"
+        :class="['tab', fileClass(source.label)]"
         @click="tab = index">
         {{ source.label }}
       </button>
     </div>
-    <pre v-if="text === null" class="code"></pre>
-    <Code v-else :source="text" />
+    <pre v-if="shown === null" class="code"></pre>
+    <Code v-else :label="shown.label" :source="shown.text" />
   </section>
 </template>
