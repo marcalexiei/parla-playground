@@ -73,6 +73,8 @@ input[type='number'] {
 }
 button {
   cursor: pointer;
+  /* Fast taps on − and + would zoom on iOS Safari. */
+  touch-action: manipulation;
   display: inline-flex;
   align-items: center;
   gap: 8px;

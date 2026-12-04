@@ -113,6 +113,8 @@ h1 {
 }
 button {
   min-height: 2.5rem;
+  /* Fast taps on − and + would zoom on iOS Safari. */
+  touch-action: manipulation;
   border: 0;
   border-radius: 0.55rem;
   padding: 0.4rem 0.75rem;
