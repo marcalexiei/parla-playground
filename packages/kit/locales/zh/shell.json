@@ -75,6 +75,7 @@
   "code": {
     "label": "代码",
     "legend": {
+      "title": "图例",
       "lines": "使用 Parla 的行",
       "framework": "使用 Parla 的 {framework} 代码",
       "typescript": "不依赖框架、使用 Parla 的 TypeScript",

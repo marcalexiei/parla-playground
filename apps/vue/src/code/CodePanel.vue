@@ -2,6 +2,7 @@
 import { useParla } from '@parlajs/vue';
 import { adapters } from '@showcase/kit/adapters.ts';
 import { fileClass } from '@showcase/kit/highlight.ts';
+import { legendOpen, saveLegendOpen } from '@showcase/kit/legend.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { computed, ref, watch } from 'vue';
 
@@ -33,18 +34,27 @@ watch(
 );
 
 const { t } = await useParla([shell]);
+
+function toggle(event: Event): void {
+  if (event.currentTarget instanceof HTMLDetailsElement) {
+    saveLegendOpen(event.currentTarget.open);
+  }
+}
 </script>
 
 <template>
-  <ul class="code-legend">
-    <li><span class="legend-key line"></span>{{ t.shell.code.legend.lines() }}</li>
-    <li>
-      <span class="legend-key framework-file"></span
-      >{{ t.shell.code.legend.framework({ framework: adapters.vue.name }) }}
-    </li>
-    <li><span class="legend-key ts-file"></span>{{ t.shell.code.legend.typescript() }}</li>
-    <li><span class="legend-key parla-file"></span>{{ t.shell.code.legend.parla() }}</li>
-  </ul>
+  <details class="code-legend" :open="legendOpen()" @toggle="toggle">
+    <summary>{{ t.shell.code.legend.title() }}</summary>
+    <ul>
+      <li><span class="legend-key line"></span>{{ t.shell.code.legend.lines() }}</li>
+      <li>
+        <span class="legend-key framework-file"></span
+        >{{ t.shell.code.legend.framework({ framework: adapters.vue.name }) }}
+      </li>
+      <li><span class="legend-key ts-file"></span>{{ t.shell.code.legend.typescript() }}</li>
+      <li><span class="legend-key parla-file"></span>{{ t.shell.code.legend.parla() }}</li>
+    </ul>
+  </details>
   <section class="code-panel" :aria-label="t.shell.code.label()" data-no-flash>
     <div class="tabs" role="tablist" dir="ltr">
       <button

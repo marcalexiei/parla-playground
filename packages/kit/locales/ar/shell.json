@@ -75,6 +75,7 @@
   "code": {
     "label": "الشيفرة",
     "legend": {
+      "title": "دليل الرموز",
       "lines": "سطر يستخدم Parla",
       "framework": "شيفرة {framework} تستخدم Parla",
       "typescript": "TypeScript بلا إطار عمل يستخدم Parla",

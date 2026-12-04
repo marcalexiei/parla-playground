@@ -75,6 +75,7 @@
   "code": {
     "label": "Код",
     "legend": {
+      "title": "Легенда",
       "lines": "Строка, использующая Parla",
       "framework": "Код на {framework}, использующий Parla",
       "typescript": "TypeScript без фреймворка, использующий Parla",

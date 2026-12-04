@@ -1,6 +1,7 @@
 import { useParla } from '@parlajs/solid';
 import { adapters } from '@showcase/kit/adapters.ts';
 import { fileClass } from '@showcase/kit/highlight.ts';
+import { legendOpen, saveLegendOpen } from '@showcase/kit/legend.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
@@ -35,24 +36,32 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
 
   return (
     <>
-      <ul class="code-legend">
-        <li>
-          <span class="legend-key line" />
-          {t().shell.code.legend.lines()}
-        </li>
-        <li>
-          <span class="legend-key framework-file" />
-          {t().shell.code.legend.framework({ framework: adapters.solid.name })}
-        </li>
-        <li>
-          <span class="legend-key ts-file" />
-          {t().shell.code.legend.typescript()}
-        </li>
-        <li>
-          <span class="legend-key parla-file" />
-          {t().shell.code.legend.parla()}
-        </li>
-      </ul>
+      <details
+        class="code-legend"
+        open={legendOpen()}
+        onToggle={(event) => {
+          saveLegendOpen(event.currentTarget.open);
+        }}>
+        <summary>{t().shell.code.legend.title()}</summary>
+        <ul>
+          <li>
+            <span class="legend-key line" />
+            {t().shell.code.legend.lines()}
+          </li>
+          <li>
+            <span class="legend-key framework-file" />
+            {t().shell.code.legend.framework({ framework: adapters.solid.name })}
+          </li>
+          <li>
+            <span class="legend-key ts-file" />
+            {t().shell.code.legend.typescript()}
+          </li>
+          <li>
+            <span class="legend-key parla-file" />
+            {t().shell.code.legend.parla()}
+          </li>
+        </ul>
+      </details>
       <section class="code-panel" aria-label={t().shell.code.label()} data-no-flash>
         <div class="tabs" role="tablist" dir="ltr">
           <For each={props.sources} keyed={(source) => source.label}>
