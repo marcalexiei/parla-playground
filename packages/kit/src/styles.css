@@ -67,7 +67,7 @@ input[type='number'] {
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--framework) 55%, var(--paper));
-  background: color-mix(in srgb, var(--framework) 35%, var(--paper));
+  background: var(--button-bg, color-mix(in srgb, var(--framework) 35%, var(--paper)));
   color: var(--ink);
 }
 button {
@@ -96,22 +96,17 @@ button[aria-selected='true'] {
   flex-direction: column;
 }
 
-/* Header and lab bar */
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-}
 /* The lab's dropdowns: adapter, language and chunk delay. */
-.picker > button {
+:is(.picker, .lab-controls) > button {
   min-height: 32px;
-  padding-inline: 8px;
+  padding: 0 8px;
+}
+.picker > button {
   gap: 6px;
 }
-.picker > button::after {
+/* The chevron, and the selected item's check. */
+.picker > button::after,
+.picker [popover] [aria-current]::after {
   content: '';
   width: 8px;
   height: 8px;
@@ -121,34 +116,43 @@ button[aria-selected='true'] {
 }
 .picker > button::before {
   content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--picker-icon) center / contain no-repeat;
+}
+.locale-switcher {
+  --picker-icon: url('./icons/languages.svg');
+}
+.delay {
+  --picker-icon: url('./icons/timer.svg');
+}
+.adapters > button::before,
+.adapters a::before {
+  content: '';
   width: 20px;
   height: 20px;
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
-:is(.locale-switcher, .delay) > button::before {
-  width: 18px;
-  height: 18px;
-  background: currentColor;
-  mask-image: url('./icons/languages.svg');
-}
-.delay > button::before {
-  mask-image: url('./icons/timer.svg');
-}
-/* Anchored to its button; without anchors, `inset: auto` leaves it below. */
-.picker [popover] {
+/* Panels anchored to their trigger. */
+.picker [popover],
+.tip::after {
   position-area: block-end span-inline-end;
   position-try-fallbacks: flip-inline;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 8px 24px #0008;
+}
+/* Without anchors, `inset: auto` leaves it below its button. */
+.picker [popover] {
   inset: auto;
   min-width: 176px;
   margin: 6px 0 0;
   padding: 6px;
-  border: 1px solid var(--line);
   border-radius: 10px;
   list-style: none;
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: 0 8px 24px #0008;
 }
 .picker [popover] :is(a, button) {
   display: flex;
@@ -163,7 +167,7 @@ button[aria-selected='true'] {
   color: inherit;
   background: none;
 }
-.picker [popover] :is(a, button):hover {
+.picker [popover] :is(a, button):not([aria-current]):hover {
   background: color-mix(in srgb, var(--framework) 25%, var(--surface));
 }
 /* The selected item speaks, like Parla's mark: a bubble whose tail fits inside the item. */
@@ -197,27 +201,16 @@ button[aria-selected='true'] {
 .picker [popover] li:has(> [aria-current]):dir(rtl)::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.picker [popover] :is(a, button)[aria-current] {
+.picker [popover] [aria-current] {
   /* Centres the label in the bubble, not the item; the item keeps its height. */
   padding-block-end: 6px;
   font-weight: 600;
-  background: none;
 }
 .picker [popover] [aria-current]::after {
-  content: '';
   width: 6px;
   height: 11px;
   margin-inline-start: auto;
-  border: solid var(--framework);
-  border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-.adapters a::before {
-  content: '';
-  width: 20px;
-  height: 20px;
-  background: var(--framework);
-  mask: var(--icon) center / contain no-repeat;
+  border-color: var(--framework);
 }
 .adapters li:last-child {
   margin-block-start: 6px;
@@ -229,31 +222,20 @@ button[aria-selected='true'] {
   background: url('/mark.svg') center / contain no-repeat;
   mask: none;
 }
-.locale-switcher > button.pending {
+.locale-switcher > button[aria-busy='true'] {
   border-color: var(--accent);
 }
 /* The chevron's 10px footprint, so the button keeps its width while it loads. */
-.locale-switcher > button.pending::after {
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
+.locale-switcher > button[aria-busy='true']::after {
   margin-inline: -1px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  border-inline-end-color: transparent;
-  animation: spin 0.8s linear infinite;
 }
 /* The locale on its way, in the open list; the loaded one keeps its check. */
 .locale-switcher [popover] [aria-busy='true']::after {
   content: '';
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
   margin-inline-start: auto;
-  border-radius: 50%;
-  border: 2px solid var(--framework);
-  border-inline-end-color: transparent;
-  animation: spin 0.8s linear infinite;
+}
+.locale-switcher [aria-busy='true']::after {
+  color: var(--framework);
 }
 
 .lab-bar {
@@ -269,13 +251,11 @@ button[aria-selected='true'] {
   background: color-mix(in srgb, var(--framework) 22%, var(--paper));
   border-block-end: 3px solid var(--framework);
   font-size: 14px;
+  /* Its buttons darker than the bar, which is as tinted. */
+  --button-bg: color-mix(in srgb, var(--framework) 10%, var(--paper));
 }
 .lab-bar[data-switching] {
   background: color-mix(in srgb, var(--framework) 40%, var(--paper));
-}
-/* Darker than the bar, which is as tinted. */
-.lab-bar button {
-  background: color-mix(in srgb, var(--framework) 10%, var(--paper));
 }
 .lab-pickers {
   display: flex;
@@ -295,15 +275,13 @@ button[aria-selected='true'] {
   gap: 8px 12px;
   align-items: center;
 }
-:is(.lab-controls label, .delay) {
+.lab-controls label,
+.delay {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .lab-controls button {
-  min-height: 32px;
-  padding: 0 8px;
-  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 /* Room for two digits, so the count never resizes the button. */
@@ -327,7 +305,9 @@ button[aria-selected='true'] {
   flex: none;
 }
 
-.spinner {
+.spinner,
+.locale-switcher [aria-busy='true']::after {
+  box-sizing: border-box;
   width: 12px;
   height: 12px;
   flex: none;
@@ -347,20 +327,14 @@ button[aria-selected='true'] {
 }
 /* Fixed, so it never widens the page, even hidden in RTL. */
 .tip::after {
-  content: attr(data-tip);
+  content: attr(aria-label);
   position: fixed;
   position-anchor: --tip;
-  position-area: block-end span-inline-end;
-  position-try-fallbacks: flip-inline;
   margin: 10px -8px 0;
   width: max-content;
   max-width: min(280px, 100vw - 32px);
   padding: 8px 10px;
-  border: 1px solid var(--line);
   border-radius: 8px;
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: 0 8px 24px #0008;
   font-size: 13px;
   line-height: 1.4;
   white-space: normal;
@@ -476,7 +450,6 @@ button[aria-selected='true'] {
 }
 
 @media (max-width: 760px) {
-  .header,
   .lab-bar {
     padding-inline: 16px;
   }
@@ -855,12 +828,12 @@ button[aria-selected='true'] {
   background: url('/mark.svg') center / contain no-repeat;
 }
 /* A selected tab is the framework's color: its logos take the text's. */
-.tab[aria-selected='true']:is(.framework-file, .ts-file, .parla-file)::before,
-.tab[aria-selected='true']:is(.framework-file, .ts-file)::after {
+.tab[aria-selected='true']::before,
+.tab[aria-selected='true']::after {
   background: currentColor;
 }
 .tab[aria-selected='true'].parla-file::before,
-.tab[aria-selected='true']:is(.framework-file, .ts-file)::after {
+.tab[aria-selected='true']::after {
   mask: url('/mark.svg') center / contain no-repeat;
 }
 .code {

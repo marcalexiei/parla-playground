@@ -43,7 +43,7 @@
 </svelte:head>
 
 <div class="app">
-  <header class="header">
+  <header class="site-bar">
     <a class="logo" href={docsHref}>
       <img src={`${import.meta.env.BASE_URL}logo-dark.svg`} alt="Parla" width={101} height={40} />
     </a>

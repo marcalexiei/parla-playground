@@ -23,8 +23,7 @@
     popovertarget="locales"
     lang={locales.locale}
     aria-label={`${ownName(locales.locale)}, ${t.common.locale.label()}`}
-    aria-busy={pending !== null}
-    class={{ pending: pending !== null }}>
+    aria-busy={pending !== null}>
     {ownName(locales.locale)}
   </button>
   <ul id="locales" popover="auto">

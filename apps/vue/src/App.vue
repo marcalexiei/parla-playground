@@ -44,7 +44,7 @@ watchEffect(() => {
 
 <template>
   <div class="app">
-    <header class="header">
+    <header class="site-bar">
       <a class="logo" :href="docsHref">
         <img :src="logo" alt="Parla" width="101" height="40" />
       </a>

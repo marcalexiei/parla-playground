@@ -25,15 +25,6 @@
 [data-framework='vue'] {
   --tint: light-dark(#34a36f, var(--framework));
 }
-/* As each app's header: the bar spans the page, the content does not. */
-.site-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-}
 main {
   max-width: 73rem;
   margin-inline: auto;
@@ -467,11 +458,5 @@ input[type='radio'] {
     to {
       box-shadow: 0 0 0 0.75rem #38bdf800;
     }
-  }
-}
-
-@media (max-width: 760px) {
-  .site-bar {
-    padding-inline: 16px;
   }
 }

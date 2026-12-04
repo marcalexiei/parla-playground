@@ -23,8 +23,7 @@ export function LocaleSwitcher({
         popoverTarget="locales"
         lang={locale}
         aria-label={`${ownName(locale)}, ${t.common.locale.label()}`}
-        aria-busy={pending !== null}
-        className={pending === null ? undefined : 'pending'}>
+        aria-busy={pending !== null}>
         {ownName(locale)}
       </button>
       <ul id="locales" popover="auto">
