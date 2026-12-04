@@ -115,12 +115,12 @@ const PARLA_FILE =
 const isParlaFile = (label: string): boolean => PARLA_FILE.test(label);
 const FRAMEWORK_FILE = /\.(?:[jt]sx|svelte|vue)$/;
 
-/** A tab's marker class: a file only Parla needs, or the framework's code that uses it. */
-export function fileClass(label: string): string {
+/** A tab's marker class: a file only Parla needs, the framework's code or plain TypeScript. */
+export function fileClass(label: string): 'parla-file' | 'framework-file' | 'ts-file' {
   if (isParlaFile(label)) {
     return 'parla-file';
   }
-  return FRAMEWORK_FILE.test(label) ? 'framework-file' : '';
+  return FRAMEWORK_FILE.test(label) ? 'framework-file' : 'ts-file';
 }
 
 /**

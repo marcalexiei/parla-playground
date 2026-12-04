@@ -76,6 +76,7 @@
     "legend": {
       "lines": "سطر يستخدم Parla",
       "framework": "شيفرة {framework} تستخدم Parla",
+      "typescript": "TypeScript بلا إطار عمل يستخدم Parla",
       "parla": "ملف موجود من أجل Parla وحدها: الإعدادات والفهارس والأنواع المولّدة"
     }
   }

@@ -46,6 +46,10 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
           {t.shell.code.legend.framework({ framework: adapters.react.name })}
         </li>
         <li>
+          <span className="legend-key ts-file" />
+          {t.shell.code.legend.typescript()}
+        </li>
+        <li>
           <span className="legend-key parla-file" />
           {t.shell.code.legend.parla()}
         </li>

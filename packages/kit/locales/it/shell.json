@@ -76,6 +76,7 @@
     "legend": {
       "lines": "Una riga che usa Parla",
       "framework": "Codice {framework} che usa Parla",
+      "typescript": "TypeScript senza framework che usa Parla",
       "parla": "Un file che esiste solo per Parla: configurazione, cataloghi, tipi generati"
     }
   }

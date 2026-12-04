@@ -76,6 +76,7 @@
     "legend": {
       "lines": "A line that uses Parla",
       "framework": "{framework} code that uses Parla",
+      "typescript": "Framework-free TypeScript that uses Parla",
       "parla": "A file that exists only for Parla: config, catalogs, generated types"
     }
   }

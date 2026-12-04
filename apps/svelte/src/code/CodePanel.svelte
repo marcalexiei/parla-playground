@@ -40,6 +40,7 @@
       framework: adapters.svelte.name,
     })}
   </li>
+  <li><span class="legend-key ts-file"></span>{t.shell.code.legend.typescript()}</li>
   <li><span class="legend-key parla-file"></span>{t.shell.code.legend.parla()}</li>
 </ul>
 <section class="code-panel" aria-label={t.shell.code.label()} data-no-flash>

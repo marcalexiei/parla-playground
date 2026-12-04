@@ -17,6 +17,7 @@
   --tok-string: #7ae0b8;
   --tok-keyword: #ffb199;
   --tok-t: #7dd3fc;
+  --typescript: #4a90e2;
   line-height: 1.5;
   accent-color: var(--accent);
 }
@@ -704,13 +705,11 @@ button[aria-selected='true'] {
   border-color: transparent;
   background: none;
   white-space: nowrap;
-}
-.tab:is(.framework-file, .parla-file) {
   gap: 6px;
 }
-/* The framework's logo then Parla's, before the name. */
-:is(.framework-file, .parla-file)::before,
-.framework-file::after {
+/* Every file's kind: the framework's or TypeScript's logo, then Parla's, before the name. */
+:is(.framework-file, .ts-file, .parla-file)::before,
+:is(.framework-file, .ts-file)::after {
   content: '';
   flex: none;
   order: -1;
@@ -721,17 +720,21 @@ button[aria-selected='true'] {
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
+.ts-file::before {
+  background: var(--typescript);
+  mask: url('./icons/typescript.svg') center / contain no-repeat;
+}
 .parla-file::before,
-.framework-file::after {
+:is(.framework-file, .ts-file)::after {
   background: url('/mark.svg') center / contain no-repeat;
 }
 /* A selected tab is the framework's color: its logos take the text's. */
-.tab[aria-selected='true']:is(.framework-file, .parla-file)::before,
-.tab[aria-selected='true'].framework-file::after {
+.tab[aria-selected='true']:is(.framework-file, .ts-file, .parla-file)::before,
+.tab[aria-selected='true']:is(.framework-file, .ts-file)::after {
   background: currentColor;
 }
 .tab[aria-selected='true'].parla-file::before,
-.tab[aria-selected='true'].framework-file::after {
+.tab[aria-selected='true']:is(.framework-file, .ts-file)::after {
   mask: url('/mark.svg') center / contain no-repeat;
 }
 .code {

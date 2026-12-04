@@ -76,6 +76,7 @@
     "legend": {
       "lines": "Строка, использующая Parla",
       "framework": "Код на {framework}, использующий Parla",
+      "typescript": "TypeScript без фреймворка, использующий Parla",
       "parla": "Файл, нужный только для Parla: конфигурация, каталоги, сгенерированные типы"
     }
   }
