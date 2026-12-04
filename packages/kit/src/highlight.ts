@@ -112,7 +112,16 @@ const PARLA_FILE =
   /(?:^|\/)(?:parla\.config\.ts|parla\.[jt]sx?|routes\.ts|[^/]+\.d\.ts|[^/]+\.json)$/;
 
 /** Parla's config, instance, routes' namespaces, catalogs and the types `parla build` writes. */
-export const isParlaFile = (label: string): boolean => PARLA_FILE.test(label);
+const isParlaFile = (label: string): boolean => PARLA_FILE.test(label);
+const FRAMEWORK_FILE = /\.(?:[jt]sx|svelte|vue)$/;
+
+/** A tab's marker class: a file only Parla needs, or the framework's code that uses it. */
+export function fileClass(label: string): string {
+  if (isParlaFile(label)) {
+    return 'parla-file';
+  }
+  return FRAMEWORK_FILE.test(label) ? 'framework-file' : '';
+}
 
 /**
  * Highlighted source; a `// @ts-expect-error <message>` line marks the next line as an error.

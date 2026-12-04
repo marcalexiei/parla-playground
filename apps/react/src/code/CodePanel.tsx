@@ -1,6 +1,6 @@
 import { useParla } from '@parlajs/react';
 import { adapters } from '@showcase/kit/adapters.ts';
-import { isParlaFile } from '@showcase/kit/highlight.ts';
+import { fileClass } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { useEffect, useEffectEvent, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -36,9 +36,20 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
 
   return (
     <>
-      <p className="code-note" role="note">
-        {t.shell.code.parla({ framework: adapters.react.name })}
-      </p>
+      <ul className="code-legend">
+        <li>
+          <span className="legend-key line" />
+          {t.shell.code.legend.lines()}
+        </li>
+        <li>
+          <span className="legend-key framework-file" />
+          {t.shell.code.legend.framework({ framework: adapters.react.name })}
+        </li>
+        <li>
+          <span className="legend-key parla-file" />
+          {t.shell.code.legend.parla()}
+        </li>
+      </ul>
       <section className="code-panel" aria-label={t.shell.code.label()} data-no-flash>
         <div className="tabs" role="tablist" dir="ltr">
           {sources.map((source, index) => (
@@ -47,7 +58,7 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
               type="button"
               role="tab"
               aria-selected={source === active}
-              className={isParlaFile(source.label) ? 'tab parla-file' : 'tab'}
+              className={`tab ${fileClass(source.label)}`}
               onClick={() => {
                 setTab(index);
               }}>

@@ -73,6 +73,10 @@
   },
   "code": {
     "label": "Codice",
-    "parla": "Le righe evidenziate usano Parla; il resto è solo {framework}. Le schede con il logo di Parla mostrano file che esistono solo per Parla, come la sua configurazione, i cataloghi e i tipi generati."
+    "legend": {
+      "lines": "Una riga che usa Parla",
+      "framework": "Codice {framework} che usa Parla",
+      "parla": "Un file che esiste solo per Parla: configurazione, cataloghi, tipi generati"
+    }
   }
 }

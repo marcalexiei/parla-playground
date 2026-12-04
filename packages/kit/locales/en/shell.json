@@ -73,6 +73,10 @@
   },
   "code": {
     "label": "Code",
-    "parla": "Highlighted lines use Parla; the rest is plain {framework}. Tabs with the Parla logo show files that exist only for Parla, such as its config, catalogs and generated types."
+    "legend": {
+      "lines": "A line that uses Parla",
+      "framework": "{framework} code that uses Parla",
+      "parla": "A file that exists only for Parla: config, catalogs, generated types"
+    }
   }
 }

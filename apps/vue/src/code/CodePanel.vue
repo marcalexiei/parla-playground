@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useParla } from '@parlajs/vue';
 import { adapters } from '@showcase/kit/adapters.ts';
-import { isParlaFile } from '@showcase/kit/highlight.ts';
+import { fileClass } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { computed, ref, watch } from 'vue';
 
@@ -36,7 +36,14 @@ const { t } = await useParla([shell]);
 </script>
 
 <template>
-  <p class="code-note" role="note">{{ t.shell.code.parla({ framework: adapters.vue.name }) }}</p>
+  <ul class="code-legend">
+    <li><span class="legend-key line"></span>{{ t.shell.code.legend.lines() }}</li>
+    <li>
+      <span class="legend-key framework-file"></span
+      >{{ t.shell.code.legend.framework({ framework: adapters.vue.name }) }}
+    </li>
+    <li><span class="legend-key parla-file"></span>{{ t.shell.code.legend.parla() }}</li>
+  </ul>
   <section class="code-panel" :aria-label="t.shell.code.label()" data-no-flash>
     <div class="tabs" role="tablist" dir="ltr">
       <button
@@ -45,7 +52,7 @@ const { t } = await useParla([shell]);
         type="button"
         role="tab"
         :aria-selected="source === active"
-        :class="['tab', { 'parla-file': isParlaFile(source.label) }]"
+        :class="['tab', fileClass(source.label)]"
         @click="tab = index">
         {{ source.label }}
       </button>

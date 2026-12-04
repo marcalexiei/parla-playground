@@ -1,6 +1,6 @@
 import { useParla } from '@parlajs/solid';
 import { adapters } from '@showcase/kit/adapters.ts';
-import { isParlaFile } from '@showcase/kit/highlight.ts';
+import { fileClass } from '@showcase/kit/highlight.ts';
 import type { Source } from '@showcase/kit/sources.ts';
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
@@ -35,9 +35,20 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
 
   return (
     <>
-      <p class="code-note" role="note">
-        {t().shell.code.parla({ framework: adapters.solid.name })}
-      </p>
+      <ul class="code-legend">
+        <li>
+          <span class="legend-key line" />
+          {t().shell.code.legend.lines()}
+        </li>
+        <li>
+          <span class="legend-key framework-file" />
+          {t().shell.code.legend.framework({ framework: adapters.solid.name })}
+        </li>
+        <li>
+          <span class="legend-key parla-file" />
+          {t().shell.code.legend.parla()}
+        </li>
+      </ul>
       <section class="code-panel" aria-label={t().shell.code.label()} data-no-flash>
         <div class="tabs" role="tablist" dir="ltr">
           <For each={props.sources} keyed={(source) => source.label}>
@@ -46,7 +57,7 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
                 type="button"
                 role="tab"
                 aria-selected={source().label === active().label ? 'true' : 'false'}
-                class={isParlaFile(source().label) ? 'tab parla-file' : 'tab'}
+                class={`tab ${fileClass(source().label)}`}
                 onClick={() => {
                   setTab(index());
                 }}>

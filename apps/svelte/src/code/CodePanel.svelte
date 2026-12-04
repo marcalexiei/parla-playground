@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useParla } from '@parlajs/svelte';
   import { adapters } from '@showcase/kit/adapters.ts';
-  import { isParlaFile } from '@showcase/kit/highlight.ts';
+  import { fileClass } from '@showcase/kit/highlight.ts';
   import type { Source } from '@showcase/kit/sources.ts';
 
   import { shell } from '../parla/namespaces/shell.js';
@@ -33,7 +33,15 @@
   });
 </script>
 
-<p class="code-note" role="note">{t.shell.code.parla({ framework: adapters.svelte.name })}</p>
+<ul class="code-legend">
+  <li><span class="legend-key line"></span>{t.shell.code.legend.lines()}</li>
+  <li>
+    <span class="legend-key framework-file"></span>{t.shell.code.legend.framework({
+      framework: adapters.svelte.name,
+    })}
+  </li>
+  <li><span class="legend-key parla-file"></span>{t.shell.code.legend.parla()}</li>
+</ul>
 <section class="code-panel" aria-label={t.shell.code.label()} data-no-flash>
   <div class="tabs" role="tablist" dir="ltr">
     {#each sources as source, index (source.label)}
@@ -41,7 +49,7 @@
         type="button"
         role="tab"
         aria-selected={source.label === label}
-        class={['tab', { 'parla-file': isParlaFile(source.label) }]}
+        class={['tab', fileClass(source.label)]}
         onclick={() => (tab = index)}>
         {source.label}
       </button>
