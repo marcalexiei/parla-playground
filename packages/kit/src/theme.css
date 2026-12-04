@@ -5,7 +5,8 @@
   --sky: #38bdf8;
   --ink: #eef3ff;
   --muted: #a9b8e0;
-  --paper: #0a1128;
+  /* The index's dark page, so the two read as one site. */
+  --paper: #151515;
   --surface: #141f47;
   --line: #2b3b74;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
