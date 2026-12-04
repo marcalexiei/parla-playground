@@ -75,6 +75,7 @@
   "code": {
     "label": "Codice",
     "legend": {
+      "title": "Legenda",
       "lines": "Una riga che usa Parla",
       "framework": "Codice {framework} che usa Parla",
       "typescript": "TypeScript senza framework che usa Parla",

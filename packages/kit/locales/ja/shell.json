@@ -75,6 +75,7 @@
   "code": {
     "label": "コード",
     "legend": {
+      "title": "凡例",
       "lines": "Parla を使う行",
       "framework": "Parla を使う {framework} のコード",
       "typescript": "フレームワークなしで Parla を使う TypeScript",
