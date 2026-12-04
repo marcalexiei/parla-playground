@@ -3,6 +3,8 @@ import type { AdapterId } from './adapters.ts';
 import { pageHref } from './pages.ts';
 import type { PageId } from './pages.ts';
 
+export const docsHref = 'https://parlajs.github.io/parla/';
+
 /** The index: the folder above a built app's, but another server in dev. */
 export const indexHref = import.meta.env.DEV ? `http://localhost:${INDEX_PORT}/` : '../';
 

@@ -1,7 +1,7 @@
 import { useParla } from '@parlajs/react';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -45,20 +45,22 @@ export function App(): ReactNode {
   return (
     <div className="app">
       <header className="header">
-        <a className="brand" href={pageHref('home')}>
-          {/* The mark only: the title beside it is translated, the logo's wordmark is not. */}
+        <a className="logo" href={docsHref}>
           <img
-            className="brand-mark"
-            src={`${import.meta.env.BASE_URL}mark.svg`}
-            alt=""
-            width={40}
+            src={`${import.meta.env.BASE_URL}logo-dark.svg`}
+            alt="Parla"
+            width={101}
             height={40}
           />
-          <span className="brand-text">
-            <span className="brand-title">{t.common.app.title()}</span>
-            <span className="brand-tagline">{t.common.app.tagline()}</span>
-          </span>
         </a>
+        <nav className="site-nav" aria-label="Parla">
+          <a href={docsHref}>Docs</a>
+          <a href={indexHref} aria-current="true">
+            Showcase
+          </a>
+        </nav>
+      </header>
+      <LabBar>
         <div className="adapters">
           <button
             type="button"
@@ -85,8 +87,7 @@ export function App(): ReactNode {
             void switchLocale(parla, locale);
           }}
         />
-      </header>
-      <LabBar />
+      </LabBar>
       <div className="layout">
         <nav className="nav" aria-label={t.shell.nav.label()}>
           <ul>

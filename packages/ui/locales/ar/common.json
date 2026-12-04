@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "معرض Parla",
-    "tagline": "ترجمة آمنة النوع، تُحمَّل عند الحاجة."
+    "title": "معرض Parla"
   },
   "locale": {
     "label": "اللغة"

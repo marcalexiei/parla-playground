@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Parla showcase",
-    "tagline": "Type-safe i18n, loaded as you go."
+    "title": "Parla showcase"
   },
   "locale": {
     "label": "Language"

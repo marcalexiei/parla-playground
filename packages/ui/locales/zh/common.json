@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Parla 展示",
-    "tagline": "类型安全的 i18n，按需加载。"
+    "title": "Parla 展示"
   },
   "locale": {
     "label": "语言"

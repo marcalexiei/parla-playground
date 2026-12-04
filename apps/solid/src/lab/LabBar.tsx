@@ -9,8 +9,8 @@ import { shell } from '../parla/namespaces/shell.js';
 
 import { ChunkLog } from './ChunkLog.jsx';
 
-/** The locale switch, made visible: its status, a chunk delay, and the chunk log. */
-export function LabBar(): Element {
+/** The locale switch, made visible: the pickers, its status, a chunk delay, and the chunk log. */
+export function LabBar(props: { readonly children: Element }): Element {
   const { t } = useParla([shell]);
   const { locale } = useLocale();
   const state = fromStore(lab);
@@ -27,6 +27,7 @@ export function LabBar(): Element {
 
   return (
     <div class="lab-bar" data-switching={state().switching ? '' : undefined}>
+      <div class="lab-pickers">{props.children}</div>
       <p class="lab-status" role="status">
         <span class={state().switching ? 'spinner' : 'dot'} aria-hidden="true" />
         {status()}

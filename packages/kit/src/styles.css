@@ -1,4 +1,5 @@
 @import './theme.css';
+@import './site-bar.css';
 
 :root {
   --accent: var(--framework);
@@ -67,10 +68,6 @@ input[type='number'] {
   background: color-mix(in srgb, var(--framework) 35%, var(--paper));
   color: var(--ink);
 }
-/* Darker than the header, which is as tinted. */
-.header button {
-  background: color-mix(in srgb, var(--framework) 12%, var(--paper));
-}
 button {
   cursor: pointer;
   /* Fast taps on − and + would zoom on iOS Safari. */
@@ -105,38 +102,13 @@ button[aria-selected='true'] {
   align-items: center;
   justify-content: space-between;
   padding: 16px 24px;
-  background: color-mix(in srgb, var(--framework) 30%, var(--paper));
-  border-block-end: 3px solid var(--framework);
 }
-.header .brand-tagline {
-  color: var(--ink);
+/* The adapter and language dropdowns, as small as the lab's controls. */
+:is(.adapters, .locale-switcher) > button {
+  min-height: 32px;
+  padding-inline: 8px;
+  gap: 6px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-}
-.brand-mark {
-  flex: none;
-}
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-.brand-title {
-  font-weight: 700;
-  font-size: 20px;
-}
-.brand-tagline {
-  color: var(--muted);
-  font-size: 14px;
-}
-.adapters {
-  margin-inline-end: auto;
-}
-/* The adapter and language dropdowns. */
 :is(.adapters, .locale-switcher) > button::after {
   content: '';
   width: 8px;
@@ -147,14 +119,14 @@ button[aria-selected='true'] {
 }
 :is(.adapters, .locale-switcher) > button::before {
   content: '';
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   background: var(--framework);
   mask: var(--icon) center / contain no-repeat;
 }
 .locale-switcher > button::before {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   background: currentColor;
   mask-image: url('./icons/languages.svg');
 }
@@ -172,9 +144,6 @@ button[aria-selected='true'] {
   color: var(--ink);
   background: var(--surface);
   box-shadow: 0 8px 24px #0008;
-}
-.locale-switcher [popover] {
-  position-area: block-end span-inline-start;
 }
 :is(.adapters, .locale-switcher) [popover] :is(a, button) {
   display: flex;
@@ -229,14 +198,22 @@ button[aria-selected='true'] {
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 24px;
-  background: var(--paper);
-  border-block-end: 1px solid var(--line);
+  /* Its content lines up with the page's, at most 1180px wide. */
+  padding: 8px max(24px, (100% - 1180px) / 2 + 24px);
+  background: color-mix(in srgb, var(--framework) 22%, var(--paper));
+  border-block-end: 3px solid var(--framework);
   font-size: 14px;
 }
 .lab-bar[data-switching] {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--framework) 40%, var(--paper));
+}
+/* Darker than the bar, which is as tinted. */
+.lab-bar :is(button, select) {
+  background: color-mix(in srgb, var(--framework) 10%, var(--paper));
+}
+.lab-pickers {
+  display: flex;
+  gap: 8px;
 }
 .lab-status {
   margin: 0;
@@ -245,6 +222,7 @@ button[aria-selected='true'] {
   gap: 8px;
 }
 .lab-controls {
+  margin-inline-start: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 12px;

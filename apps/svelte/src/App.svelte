@@ -2,7 +2,7 @@
   import { useParla } from '@parlajs/svelte';
   import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
   import { lab } from '@showcase/kit/lab.ts';
-  import { adapterHref, indexHref } from '@showcase/kit/links.ts';
+  import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
   import { switchLocale } from '@showcase/kit/locale.ts';
   import { pageHref, pageIds } from '@showcase/kit/pages.ts';
   import type { PageId } from '@showcase/kit/pages.ts';
@@ -45,40 +45,35 @@
 
 <div class="app">
   <header class="header">
-    <a class="brand" href={pageHref('home')}>
-      <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
-      <img
-        class="brand-mark"
-        src={`${import.meta.env.BASE_URL}mark.svg`}
-        alt=""
-        width={40}
-        height={40} />
-      <span class="brand-text">
-        <span class="brand-title">{t.common.app.title()}</span>
-        <span class="brand-tagline">{t.common.app.tagline()}</span>
-      </span>
+    <a class="logo" href={docsHref}>
+      <img src={`${import.meta.env.BASE_URL}logo-dark.svg`} alt="Parla" width={101} height={40} />
     </a>
-    <div class="adapters">
-      <button
-        type="button"
-        popovertarget="adapters"
-        aria-label={`${name}, ${t.shell.adapters()}`}>
-        {name}
-      </button>
-      <ul id="adapters" popover="auto">
-        {#each others as adapter (adapter)}
-          <li>
-            <a href={adapterHref(adapter, id)} data-framework={adapter}>{adapters[adapter].name}</a>
-          </li>
-        {/each}
-        <li><a href={indexHref}>{t.shell.index()}</a></li>
-      </ul>
-    </div>
-    <LocaleSwitcher
-      pending={labState.current.switching}
-      onselect={(locale) => void switchLocale(parla, locale)} />
+    <nav class="site-nav" aria-label="Parla">
+      <a href={docsHref}>Docs</a>
+      <a href={indexHref} aria-current="true">Showcase</a>
+    </nav>
   </header>
-  <LabBar />
+  <LabBar>
+      <div class="adapters">
+        <button
+          type="button"
+          popovertarget="adapters"
+          aria-label={`${name}, ${t.shell.adapters()}`}>
+          {name}
+        </button>
+        <ul id="adapters" popover="auto">
+          {#each others as adapter (adapter)}
+            <li>
+              <a href={adapterHref(adapter, id)} data-framework={adapter}>{adapters[adapter].name}</a>
+            </li>
+          {/each}
+          <li><a href={indexHref}>{t.shell.index()}</a></li>
+        </ul>
+      </div>
+      <LocaleSwitcher
+        pending={labState.current.switching}
+        onselect={(locale) => void switchLocale(parla, locale)} />
+  </LabBar>
   <div class="layout">
     <nav class="nav" aria-label={t.shell.nav.label()}>
       <ul>

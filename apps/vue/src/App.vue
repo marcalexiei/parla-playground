@@ -2,7 +2,7 @@
 import { useParla } from '@parlajs/vue';
 import { adapterIds, adapters } from '@showcase/kit/adapters.ts';
 import { lab } from '@showcase/kit/lab.ts';
-import { adapterHref, indexHref } from '@showcase/kit/links.ts';
+import { adapterHref, docsHref, indexHref } from '@showcase/kit/links.ts';
 import { switchLocale } from '@showcase/kit/locale.ts';
 import { pageHref, pageIds } from '@showcase/kit/pages.ts';
 import type { PageId } from '@showcase/kit/pages.ts';
@@ -18,7 +18,7 @@ import { router } from './router.ts';
 
 const { name } = adapters.vue;
 const others = adapterIds.filter((adapter) => adapter !== 'vue');
-const mark = `${import.meta.env.BASE_URL}mark.svg`;
+const logo = `${import.meta.env.BASE_URL}logo-dark.svg`;
 
 const state = fromStore(lab);
 const route = fromStore(router);
@@ -46,14 +46,15 @@ watchEffect(() => {
 <template>
   <div class="app">
     <header class="header">
-      <a class="brand" :href="pageHref('home')">
-        <!-- The mark only: the title beside it is translated, the logo's wordmark is not. -->
-        <img class="brand-mark" :src="mark" alt="" width="40" height="40" />
-        <span class="brand-text">
-          <span class="brand-title">{{ t.common.app.title() }}</span>
-          <span class="brand-tagline">{{ t.common.app.tagline() }}</span>
-        </span>
+      <a class="logo" :href="docsHref">
+        <img :src="logo" alt="Parla" width="101" height="40" />
       </a>
+      <nav class="site-nav" aria-label="Parla">
+        <a :href="docsHref">Docs</a>
+        <a :href="indexHref" aria-current="true">Showcase</a>
+      </nav>
+    </header>
+    <LabBar>
       <div class="adapters">
         <button
           type="button"
@@ -75,8 +76,7 @@ watchEffect(() => {
       <LocaleSwitcher
         :pending="state.switching"
         @select="(locale) => void switchLocale(parla, locale)" />
-    </header>
-    <LabBar />
+    </LabBar>
     <div class="layout">
       <nav class="nav" :aria-label="t.shell.nav.label()">
         <ul>

@@ -1,0 +1,23 @@
+/* The logo and the site's links, in the index's bar and in each app's header. */
+.logo img {
+  display: block;
+}
+.site-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.site-nav a {
+  padding: 0.6rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: inherit;
+}
+.site-nav a:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.site-nav [aria-current] {
+  font-weight: 650;
+  text-decoration: underline 2px var(--sky);
+  text-underline-offset: 0.45em;
+}

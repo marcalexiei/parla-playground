@@ -9,8 +9,8 @@ import { useStore } from '../useStore.js';
 
 import { ChunkLog } from './ChunkLog.js';
 
-/** The locale switch, made visible: its status, a chunk delay, and the chunk log. */
-export function LabBar(): ReactNode {
+/** The locale switch, made visible: the pickers, its status, a chunk delay, and the chunk log. */
+export function LabBar({ children }: { readonly children: ReactNode }): ReactNode {
   const { t } = useParla([shell]);
   const { locale } = useLocale();
   const switching = useStore(lab, (state) => state.switching);
@@ -22,6 +22,7 @@ export function LabBar(): ReactNode {
 
   return (
     <div className="lab-bar" data-switching={switching ? '' : undefined}>
+      <div className="lab-pickers">{children}</div>
       <p className="lab-status" role="status">
         {switching ? (
           <span className="spinner" aria-hidden="true" />

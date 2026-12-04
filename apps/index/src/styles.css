@@ -1,4 +1,5 @@
 @import '@showcase/kit/theme.css';
+@import '@showcase/kit/site-bar.css';
 
 /* The docs' neutrals: the index opens from there. */
 :root {
@@ -24,46 +25,24 @@
 [data-framework='vue'] {
   --tint: light-dark(#34a36f, var(--framework));
 }
-body {
+/* As each app's header: the bar spans the page, the content does not. */
+.site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+main {
   max-width: 73rem;
   margin-inline: auto;
-  padding: 1rem 1.5rem 4rem;
+  padding: 0 1.5rem 4rem;
 }
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  align-items: center;
-  justify-content: space-between;
-}
-.logo img {
-  display: block;
-}
-nav {
-  display: flex;
-  gap: 0.25rem;
-  margin-inline: -0.65rem;
-}
-nav a {
-  padding: 0.6rem 0.65rem;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  text-decoration: none;
-  color: inherit;
-}
-nav a:hover {
-  background: color-mix(in srgb, currentColor 9%, transparent);
-}
-nav [aria-current] {
-  font-weight: 650;
-  text-decoration: underline 2px var(--sky);
-  text-underline-offset: 0.45em;
 }
 
 .hero {
@@ -488,5 +467,11 @@ input[type='radio'] {
     to {
       box-shadow: 0 0 0 0.75rem #38bdf800;
     }
+  }
+}
+
+@media (max-width: 760px) {
+  .site-bar {
+    padding-inline: 16px;
   }
 }
