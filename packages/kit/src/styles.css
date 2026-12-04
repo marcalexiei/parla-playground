@@ -642,12 +642,16 @@ button[aria-selected='true'] {
 /* Drawn as a Parla line, so it shows what it describes. */
 .code-note {
   inline-size: fit-content;
-  margin: 0 0 8px;
-  padding: 2px 10px;
-  border-inline-start: 3px solid var(--sky);
-  background: color-mix(in srgb, var(--sky) 10%, var(--code-bg));
-  color: var(--muted);
-  font-size: 14px;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--sky) 45%, var(--code-bg));
+  border-inline-start: 4px solid var(--sky);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+  background: color-mix(in srgb, var(--sky) 18%, var(--code-bg));
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
 }
 .code-panel {
   overflow: hidden;
