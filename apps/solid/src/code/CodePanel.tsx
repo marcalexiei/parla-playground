@@ -34,7 +34,9 @@ export function CodePanel(props: { readonly sources: ReadonlyArray<Source> }): E
 
   return (
     <>
-      <p class="code-note">{t().shell.code.parla({ framework: adapters.solid.name })}</p>
+      <p class="code-note" role="note">
+        {t().shell.code.parla({ framework: adapters.solid.name })}
+      </p>
       <section class="code-panel" aria-label={t().shell.code.label()} data-no-flash>
         <div class="tabs" role="tablist" dir="ltr">
           <For each={props.sources} keyed={(source) => source.label}>

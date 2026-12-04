@@ -35,7 +35,9 @@ export function CodePanel({ sources }: { sources: ReadonlyArray<Source> }): Reac
 
   return (
     <>
-      <p className="code-note">{t.shell.code.parla({ framework: adapters.react.name })}</p>
+      <p className="code-note" role="note">
+        {t.shell.code.parla({ framework: adapters.react.name })}
+      </p>
       <section className="code-panel" aria-label={t.shell.code.label()} data-no-flash>
         <div className="tabs" role="tablist" dir="ltr">
           {sources.map((source, index) => (

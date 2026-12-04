@@ -35,7 +35,7 @@ const { t } = await useParla([shell]);
 </script>
 
 <template>
-  <p class="code-note">{{ t.shell.code.parla({ framework: adapters.vue.name }) }}</p>
+  <p class="code-note" role="note">{{ t.shell.code.parla({ framework: adapters.vue.name }) }}</p>
   <section class="code-panel" :aria-label="t.shell.code.label()" data-no-flash>
     <div class="tabs" role="tablist" dir="ltr">
       <button
