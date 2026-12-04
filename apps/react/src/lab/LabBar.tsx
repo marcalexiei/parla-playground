@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/react';
 import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-import { localeName, seconds } from '@showcase/kit/locale.ts';
+import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -18,23 +18,23 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
   const highlight = useStore(lab, (state) => state.highlight);
   const chunks = useStore(lab, (state) => state.chunks);
   const [open, setOpen] = useState(false);
-  const loading = chunks.filter((chunk) => chunk.ms === undefined).length;
-  const waiting = t.shell.lab.waiting({ current: localeName(locale, locale) });
+  const loading = chunks.some((chunk) => chunk.ms === undefined);
+  const current = localeName(locale, locale);
+  const waiting =
+    switching && t.shell.lab.waiting({ locale: localeName(switching, locale), current });
 
   return (
     <div className="lab-bar" data-switching={switching ? '' : undefined}>
       <div className="lab-pickers">{children}</div>
       <p className="lab-status" role="status">
-        {switching ? (
+        {waiting ? (
           <span className="tip" tabIndex={0} role="img" aria-label={waiting} data-tip={waiting}>
             <span className="spinner" />
           </span>
         ) : (
           <span className="dot" aria-hidden="true" />
         )}
-        {switching
-          ? t.shell.lab.switching({ locale: localeName(switching, locale) })
-          : t.shell.lab.showing({ locale: localeName(locale, locale) })}
+        {t.shell.lab.showing({ locale: current })}
       </p>
       <div className="lab-controls">
         <div className="picker delay">
@@ -80,8 +80,9 @@ export function LabBar({ children }: { readonly children: ReactNode }): ReactNod
           onClick={() => {
             setOpen((wasOpen) => !wasOpen);
           }}>
-          {loading > 0 && <span className="spinner" aria-hidden="true" />}
-          {t.shell.lab.chunks({ count: chunks.length })}
+          <span className={loading ? 'spinner' : 'dot'} aria-hidden="true" />
+          {t.shell.lab.chunks()}
+          <span className="count">{integer(locale, chunks.length)}</span>
         </button>
       </div>
       {open && (

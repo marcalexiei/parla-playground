@@ -1,6 +1,7 @@
 import { useLocale, useParla } from '@parlajs/solid';
+import type { Locale } from '@parlajs/solid';
 import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-import { localeName, seconds } from '@showcase/kit/locale.ts';
+import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
 
@@ -17,25 +18,27 @@ export function LabBar(props: { readonly children: Element }): Element {
   const [open, setOpen] = createSignal(false);
   const loading = (): boolean => state().chunks.some((chunk) => chunk.ms === undefined);
 
-  const status = (): string => {
-    const { switching } = state();
-    const current = localeName(locale(), locale());
-    return switching
-      ? t().shell.lab.switching({ locale: localeName(switching, locale()) })
-      : t().shell.lab.showing({ locale: current });
-  };
-  const waiting = (): string => t().shell.lab.waiting({ current: localeName(locale(), locale()) });
+  const current = (): string => localeName(locale(), locale());
+  const waiting = (switching: Locale): string =>
+    t().shell.lab.waiting({ locale: localeName(switching, locale()), current: current() });
 
   return (
     <div class="lab-bar" data-switching={state().switching ? '' : undefined}>
       <div class="lab-pickers">{props.children}</div>
       <p class="lab-status" role="status">
         <Show when={state().switching} fallback={<span class="dot" aria-hidden="true" />}>
-          <span class="tip" tabindex="0" role="img" aria-label={waiting()} data-tip={waiting()}>
-            <span class="spinner" />
-          </span>
+          {(switching) => (
+            <span
+              class="tip"
+              tabindex="0"
+              role="img"
+              aria-label={waiting(switching())}
+              data-tip={waiting(switching())}>
+              <span class="spinner" />
+            </span>
+          )}
         </Show>
-        {status()}
+        {t().shell.lab.showing({ locale: current() })}
       </p>
       <div class="lab-controls">
         <div class="picker delay">
@@ -83,10 +86,9 @@ export function LabBar(props: { readonly children: Element }): Element {
           onClick={() => {
             setOpen((wasOpen) => !wasOpen);
           }}>
-          <Show when={loading()}>
-            <span class="spinner" aria-hidden="true" />
-          </Show>
-          {t().shell.lab.chunks({ count: state().chunks.length })}
+          <span class={loading() ? 'spinner' : 'dot'} aria-hidden="true" />
+          {t().shell.lab.chunks()}
+          <span class="count">{integer(locale(), state().chunks.length)}</span>
         </button>
       </div>
       <Show when={open()}>

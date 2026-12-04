@@ -35,6 +35,7 @@ export function LocaleSwitcher(props: {
                 lang={option}
 
                 aria-current={option === locale() ? 'true' : undefined}
+                aria-busy={option === props.pending ? 'true' : undefined}
                 popovertarget="locales"
                 popovertargetaction="hide"
                 onClick={() => {

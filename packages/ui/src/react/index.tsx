@@ -34,6 +34,7 @@ export function LocaleSwitcher({
               type="button"
               lang={option}
               aria-current={option === locale ? 'true' : undefined}
+              aria-busy={option === pending ? 'true' : undefined}
               popoverTarget="locales"
               popoverTargetAction="hide"
               onClick={() => {

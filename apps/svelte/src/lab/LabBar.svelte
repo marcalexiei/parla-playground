@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useLocale, useParla } from '@parlajs/svelte';
   import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
-  import { localeName, seconds } from '@showcase/kit/locale.ts';
+  import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
   import type { Snippet } from 'svelte';
 
   import { fromStore } from '../fromStore.ts';
@@ -17,7 +17,10 @@
   const labState = fromStore(lab);
   const { switching, delay, highlight, chunks } = $derived(labState.current);
   const loading = $derived(chunks.some((chunk) => chunk.ms === undefined));
-  const waiting = $derived(t.shell.lab.waiting({ current: localeName(locale, locale) }));
+  const current = $derived(localeName(locale, locale));
+  const waiting = $derived(
+    switching && t.shell.lab.waiting({ locale: localeName(switching, locale), current }),
+  );
   let open = $state(false);
 </script>
 
@@ -25,16 +28,14 @@
 <div class="lab-bar" data-switching={switching ? '' : undefined}>
   <div class="lab-pickers">{@render children()}</div>
   <p class="lab-status" role="status">
-    {#if switching}
+    {#if waiting}
       <span class="tip" tabindex="0" role="img" aria-label={waiting} data-tip={waiting}>
         <span class="spinner"></span>
       </span>
     {:else}
       <span class="dot" aria-hidden="true"></span>
     {/if}
-    {switching
-      ? t.shell.lab.switching({ locale: localeName(switching, locale) })
-      : t.shell.lab.showing({ locale: localeName(locale, locale) })}
+    {t.shell.lab.showing({ locale: current })}
   </p>
   <div class="lab-controls">
     <div class="picker delay">
@@ -69,8 +70,9 @@
       {t.shell.lab.highlight()}
     </label>
     <button type="button" aria-expanded={open} onclick={() => (open = !open)}>
-      {#if loading}<span class="spinner" aria-hidden="true"></span>{/if}
-      {t.shell.lab.chunks({ count: chunks.length })}
+      <span class={loading ? 'spinner' : 'dot'} aria-hidden="true"></span>
+      {t.shell.lab.chunks()}
+      <span class="count">{integer(locale, chunks.length)}</span>
     </button>
   </div>
   {#if open}
