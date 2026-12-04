@@ -21,3 +21,17 @@
   text-decoration: underline 2px var(--sky);
   text-underline-offset: 0.45em;
 }
+/* The bar spans the page, its content does not. */
+.site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+@media (max-width: 760px) {
+  .site-bar {
+    padding-inline: 16px;
+  }
+}

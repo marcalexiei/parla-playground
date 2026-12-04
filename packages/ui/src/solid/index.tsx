@@ -14,7 +14,6 @@ export function LocaleSwitcher(props: {
 }): Element {
   const { t } = useParla([common]);
   const { locale, locales } = useLocale();
-  const busy = (): boolean => (props.pending ?? null) !== null;
   return (
     <div class="picker locale-switcher">
       <button
@@ -22,8 +21,7 @@ export function LocaleSwitcher(props: {
         popovertarget="locales"
         lang={locale()}
         aria-label={`${ownName(locale())}, ${t().common.locale.label()}`}
-        aria-busy={busy() ? 'true' : 'false'}
-        class={{ pending: busy() }}>
+        aria-busy={props.pending ? 'true' : 'false'}>
         {ownName(locale())}
       </button>
       <ul id="locales" popover="auto">

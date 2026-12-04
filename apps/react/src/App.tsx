@@ -43,7 +43,7 @@ export function App(): ReactNode {
 
   return (
     <div className="app">
-      <header className="header">
+      <header className="site-bar">
         <a className="logo" href={docsHref}>
           <img
             src={`${import.meta.env.BASE_URL}logo-dark.svg`}

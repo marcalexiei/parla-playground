@@ -47,7 +47,7 @@ export function App(): Element {
 
   return (
     <div class="app">
-      <header class="header">
+      <header class="site-bar">
         <a class="logo" href={docsHref}>
           <img
             src={`${import.meta.env.BASE_URL}logo-dark.svg`}

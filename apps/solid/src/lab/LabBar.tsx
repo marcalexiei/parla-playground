@@ -1,6 +1,6 @@
 import { useLocale, useParla } from '@parlajs/solid';
 import type { Locale } from '@parlajs/solid';
-import { DELAYS, lab, updateLab } from '@showcase/kit/lab.ts';
+import { DELAYS, isLoading, lab, updateLab } from '@showcase/kit/lab.ts';
 import { integer, localeName, seconds } from '@showcase/kit/locale.ts';
 import { createSignal, For, Show } from 'solid-js';
 import type { Element } from 'solid-js';
@@ -16,9 +16,8 @@ export function LabBar(props: { readonly children: Element }): Element {
   const { locale } = useLocale();
   const state = fromStore(lab);
   const [open, setOpen] = createSignal(false);
-  const loading = (): boolean => state().chunks.some((chunk) => chunk.ms === undefined);
 
-  const current = (): string => localeName(locale(), locale());
+  const current = (): string => localeName(locale());
   const waiting = (switching: Locale): string =>
     t().shell.lab.waiting({ locale: localeName(switching, locale()), current: current() });
 
@@ -28,12 +27,7 @@ export function LabBar(props: { readonly children: Element }): Element {
       <p class="lab-status" role="status">
         <Show when={state().switching} fallback={<span class="dot" aria-hidden="true" />}>
           {(switching) => (
-            <span
-              class="tip"
-              tabindex="0"
-              role="img"
-              aria-label={waiting(switching())}
-              data-tip={waiting(switching())}>
+            <span class="tip" tabindex="0" role="img" aria-label={waiting(switching())}>
               <span class="spinner" />
             </span>
           )}
@@ -86,7 +80,7 @@ export function LabBar(props: { readonly children: Element }): Element {
           onClick={() => {
             setOpen((wasOpen) => !wasOpen);
           }}>
-          <span class={loading() ? 'spinner' : 'dot'} aria-hidden="true" />
+          <span class={isLoading(state().chunks) ? 'spinner' : 'dot'} aria-hidden="true" />
           {t().shell.lab.chunks()}
           <span class="count">{integer(locale(), state().chunks.length)}</span>
         </button>

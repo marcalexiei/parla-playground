@@ -22,8 +22,7 @@ const { t } = await useParla([common]);
       popovertarget="locales"
       :lang="locale"
       :aria-label="`${ownName(locale)}, ${t.common.locale.label()}`"
-      :aria-busy="pending !== null"
-      :class="{ pending: pending !== null }">
+      :aria-busy="pending !== null">
       {{ ownName(locale) }}
     </button>
     <ul id="locales" popover="auto">
