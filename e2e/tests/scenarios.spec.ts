@@ -64,13 +64,19 @@ for (const adapter of adapterIds) {
 
     test('a partial locale falls back key by key', async ({ demo, open, page }) => {
       await open(adapter, 'fallbacks');
-      await expect(demo.getByText('translated')).toHaveCount(5);
+      const badges = demo.locator('.fallback-row .badge');
+      await expect(badges).toHaveText(Array.from({ length: 5 }, () => 'translated'));
       await switchLocale(page, 'de');
-      await expect(demo.getByText('übersetzt')).toHaveCount(2);
-      await expect(demo.getByText('aus Englisch')).toHaveCount(3);
+      await expect(badges).toHaveText([
+        'übersetzt',
+        'übersetzt',
+        'aus Englisch',
+        'aus Englisch',
+        'aus Englisch',
+      ]);
       await expect(demo.getByText('Free shipping on orders over 50 euros')).toBeVisible();
       await switchLocale(page, 'es');
-      await expect(demo.getByText('en italiano')).toHaveCount(3);
+      await expect(badges.filter({ hasText: 'en italiano' })).toHaveCount(3);
       await expect(demo.getByText('Spedizione gratuita sopra i 50 euro')).toBeVisible();
     });
 

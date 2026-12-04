@@ -28,7 +28,8 @@ for (const adapter of adapterIds) {
 
     test('a slow switch keeps the old text until every chunk is ready', async ({ page, open }) => {
       await open(adapter, 'components');
-      await page.getByLabel(en.lab.delay).selectOption('1');
+      await page.getByRole('button', { name: `0 sec, ${en.lab.delay}` }).click();
+      await page.locator('#delays').getByRole('button', { name: '1 sec' }).click();
       await switchLocale(page, 'ja');
       const heading = page.getByRole('heading', { level: 1 });
       await expect(page.locator('.lab-bar')).toHaveAttribute('data-switching');
