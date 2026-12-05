@@ -1,0 +1,56 @@
+/* As the docs' feature cards: a head with the page's icon and title, then the text; `--card-accent` tints them. */
+/* A row's heads share a height, so a wrapped title leaves the bodies aligned. */
+.cards li,
+.cards a {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.cards a {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: var(--surface);
+  text-decoration: none;
+}
+.cards a:is(:hover, :focus-visible) {
+  border-color: var(--card-accent);
+}
+.cards .head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  font-weight: 620;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+.cards .head::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--card-accent);
+  mask: var(--page-icon) center / contain no-repeat;
+}
+.cards .head > * {
+  font-weight: inherit;
+}
+.cards .body {
+  padding: 0.875rem 1rem 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cards a {
+    transition:
+      border-color 0.15s,
+      translate 0.15s;
+  }
+  .cards a:hover {
+    translate: 0 -2px;
+  }
+}

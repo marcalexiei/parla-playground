@@ -97,6 +97,7 @@ export function App(): ReactNode {
               <li key={route}>
                 <a
                   href={pageHref(route)}
+                  data-page={route}
                   aria-current={route === id ? 'page' : undefined}
                   aria-busy={route === pending}>
                   {labels[route]}

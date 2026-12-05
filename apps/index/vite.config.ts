@@ -1,4 +1,3 @@
-import { icons } from '@iconify-json/lucide';
 import { parla } from '@parlajs/compiler/vite';
 import { adapterIds, adapters, INDEX_PORT } from '@showcase/kit/adapters.ts';
 import type { AdapterId } from '@showcase/kit/adapters.ts';
@@ -10,9 +9,6 @@ import type { Plugin } from 'vite';
 import shell from '../../packages/kit/locales/en/shell.json' with { type: 'json' };
 
 import { cards } from './src/cards.ts';
-
-const icon = (name: string): string =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true">${icons.icons[name].body}</svg>`;
 
 /** Fills the page with the adapters and their pages: folders beside it once built, each on its own server in dev. */
 function adapterLinks(): Plugin {
@@ -32,7 +28,7 @@ function adapterLinks(): Plugin {
     pageIds
       .map(
         (page) =>
-          `<li><a href="${href('react')}${pageHref(page)}">${icon(cards[page].icon)}<b>${shell.nav[page]}</b><span>${cards[page].text}</span></a></li>`,
+          `<li><a href="${href('react')}${pageHref(page)}"><span class="head" data-page="${page}"><b>${shell.nav[page]}</b></span><span class="body">${cards[page]}</span></a></li>`,
       )
       .join('');
   return {

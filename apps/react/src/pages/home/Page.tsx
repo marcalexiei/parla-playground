@@ -33,8 +33,10 @@ export function Page(): ReactNode {
         {cards.map(([id, title, intro]) => (
           <li key={id}>
             <a href={pageHref(id)}>
-              <strong>{title}</strong>
-              <span>{intro}</span>
+              <span className="head" data-page={id}>
+                <strong>{title}</strong>
+              </span>
+              <span className="body">{intro}</span>
             </a>
           </li>
         ))}

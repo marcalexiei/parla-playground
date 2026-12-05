@@ -1,5 +1,6 @@
 @import '@showcase/kit/theme.css';
 @import '@showcase/kit/site-bar.css';
+@import '@showcase/kit/cards.css';
 
 /* The docs' neutrals: the index opens from there. */
 :root {
@@ -353,34 +354,15 @@ input[type='radio'] {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   padding: 1.75rem 1rem 1rem;
+  --card-accent: var(--tint);
 }
 #pages a {
-  display: grid;
-  align-content: start;
-  gap: 0.4rem;
-  height: 100%;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
   line-height: 1.45;
-  text-decoration: none;
   overflow-wrap: anywhere;
-  color: var(--muted);
-  background: var(--surface);
 }
-#pages a:hover {
-  border-color: var(--tint);
-}
-#pages svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  color: var(--tint);
-}
-#pages b {
+/* Five columns are narrow: the longest title fits on one line. */
+#pages .head {
   font-size: 0.95rem;
-  font-weight: 620;
-  color: var(--ink);
 }
 #pages code {
   font: 0.92em var(--mono);
@@ -429,25 +411,8 @@ input[type='radio'] {
     gap: 0.5rem;
     padding: 1.5rem 0.6rem 0.6rem;
   }
-  #pages a {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.8rem;
-    padding: 0.8rem 1rem;
-  }
-  #pages svg {
-    grid-row: span 2;
-    margin-top: 0.15rem;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #pages a {
-    transition:
-      border-color 0.15s,
-      translate 0.15s;
-  }
-  #pages a:hover {
-    translate: 0 -2px;
-  }
   .forms b {
     animation: lit 0.6s ease-out;
   }

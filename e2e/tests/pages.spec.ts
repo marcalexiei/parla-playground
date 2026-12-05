@@ -14,11 +14,15 @@ for (const adapter of adapterIds) {
       test(`${paths[id]} renders`, async ({ page, open }) => {
         await open(adapter, id);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(title(id));
-        await expect(
-          page
-            .getByRole('navigation', { name: shell.nav.label })
-            .getByRole('link', { name: shell.nav[id], exact: true }),
-        ).toHaveAttribute('aria-current', 'page');
+        const link = page
+          .getByRole('navigation', { name: shell.nav.label })
+          .getByRole('link', { name: shell.nav[id], exact: true });
+        await expect(link).toHaveAttribute('aria-current', 'page');
+        // A page without a `[data-page]` rule in theme.css shows a blank icon.
+        const icon = await link.evaluate(
+          (anchor) => getComputedStyle(anchor, '::before').maskImage,
+        );
+        expect(icon).not.toBe('none');
       });
     }
 
