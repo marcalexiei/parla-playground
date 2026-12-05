@@ -1,5 +1,6 @@
 @import '@showcase/kit/theme.css';
 @import '@showcase/kit/site-bar.css';
+@import '@showcase/kit/cards.css';
 
 /* The docs' neutrals: the index opens from there. */
 :root {
@@ -353,53 +354,15 @@ input[type='radio'] {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   padding: 1.75rem 1rem 1rem;
+  --card-accent: var(--tint);
 }
-/* A row's heads share a height, so a wrapped title leaves the bodies aligned. */
-#pages li,
 #pages a {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-}
-/* As the docs' feature cards: a head with the icon and title, then the text. */
-#pages a {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
   line-height: 1.45;
-  text-decoration: none;
   overflow-wrap: anywhere;
-  color: var(--muted);
-  background: var(--surface);
 }
-#pages a:hover {
-  border-color: var(--tint);
-}
+/* Five columns are narrow: the longest title fits on one line. */
 #pages .head {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in oklab, var(--ink) 5%, transparent);
   font-size: 0.95rem;
-  color: var(--ink);
-}
-#pages .head::before {
-  content: '';
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  background: var(--tint);
-  mask: var(--page-icon) center / contain no-repeat;
-}
-#pages b {
-  font-weight: 620;
-}
-#pages .body {
-  padding: 0.85rem 1rem 1rem;
 }
 #pages code {
   font: 0.92em var(--mono);
@@ -450,14 +413,6 @@ input[type='radio'] {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #pages a {
-    transition:
-      border-color 0.15s,
-      translate 0.15s;
-  }
-  #pages a:hover {
-    translate: 0 -2px;
-  }
   .forms b {
     animation: lit 0.6s ease-out;
   }

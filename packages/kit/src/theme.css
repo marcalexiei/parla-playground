@@ -31,7 +31,7 @@
   --framework: #42d392;
   --icon: url('./icons/vue.svg');
 }
-/* Each page's icon (Lucide, ISC), on its card in the index and the overview. */
+/* Each page's icon (Lucide, ISC), on its cards and in the nav. */
 [data-page='home'] {
   --page-icon: url('./icons/pages/home.svg');
 }
