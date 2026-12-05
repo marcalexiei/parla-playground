@@ -37,8 +37,8 @@ const cards = computed((): Array<[PageId, string, VNodeChild]> => {
     <ul class="cards">
       <li v-for="[id, title, intro] in cards" :key="id">
         <a :href="pageHref(id)">
-          <strong>{{ title }}</strong>
-          <span><Rich :value="intro" /></span>
+          <span class="head" :data-page="id"><strong>{{ title }}</strong></span>
+          <span class="body"><Rich :value="intro" /></span>
         </a>
       </li>
     </ul>

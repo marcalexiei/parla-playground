@@ -34,8 +34,8 @@
     {#each cards as [id, title, intro] (id)}
       <li>
         <a href={pageHref(id)}>
-          <strong>{title}</strong>
-          <span><Rich value={intro} /></span>
+          <span class="head" data-page={id}><strong>{title}</strong></span>
+          <span class="body"><Rich value={intro} /></span>
         </a>
       </li>
     {/each}

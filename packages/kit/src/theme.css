@@ -31,6 +31,37 @@
   --framework: #42d392;
   --icon: url('./icons/vue.svg');
 }
+/* Each page's icon (Lucide, ISC), on its card in the index and the overview. */
+[data-page='home'] {
+  --page-icon: url('./icons/pages/home.svg');
+}
+[data-page='plurals'] {
+  --page-icon: url('./icons/pages/plurals.svg');
+}
+[data-page='select'] {
+  --page-icon: url('./icons/pages/select.svg');
+}
+[data-page='formatting'] {
+  --page-icon: url('./icons/pages/formatting.svg');
+}
+[data-page='richText'] {
+  --page-icon: url('./icons/pages/richText.svg');
+}
+[data-page='lazy'] {
+  --page-icon: url('./icons/pages/lazy.svg');
+}
+[data-page='fallbacks'] {
+  --page-icon: url('./icons/pages/fallbacks.svg');
+}
+[data-page='components'] {
+  --page-icon: url('./icons/pages/components.svg');
+}
+[data-page='sharedPackage'] {
+  --page-icon: url('./icons/pages/sharedPackage.svg');
+}
+[data-page='typeErrors'] {
+  --page-icon: url('./icons/pages/typeErrors.svg');
+}
 * {
   box-sizing: border-box;
 }

@@ -387,11 +387,13 @@ input[type='radio'] {
   font-size: 0.95rem;
   color: var(--ink);
 }
-#pages svg {
+#pages .head::before {
+  content: '';
   flex-shrink: 0;
   width: 1.125rem;
   height: 1.125rem;
-  color: var(--tint);
+  background: var(--tint);
+  mask: var(--page-icon) center / contain no-repeat;
 }
 #pages b {
   font-weight: 620;

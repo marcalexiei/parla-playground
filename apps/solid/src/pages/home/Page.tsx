@@ -36,8 +36,10 @@ export function Page(): Element {
           {(card) => (
             <li>
               <a href={pageHref(card()[0])}>
-                <strong>{card()[1]}</strong>
-                <span>{card()[2]}</span>
+                <span class="head" data-page={card()[0]}>
+                  <strong>{card()[1]}</strong>
+                </span>
+                <span class="body">{card()[2]}</span>
               </a>
             </li>
           )}
