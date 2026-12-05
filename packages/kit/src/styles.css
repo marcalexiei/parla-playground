@@ -225,16 +225,10 @@ button[aria-selected='true'] {
 .locale-switcher > button[aria-busy='true'] {
   border-color: var(--accent);
 }
-/* The chevron's 10px footprint, so the button keeps its width while it loads. */
-.locale-switcher > button[aria-busy='true']::after {
-  margin-inline: -1px;
-}
 /* The locale on its way, in the open list; the loaded one keeps its check. */
 .locale-switcher [popover] [aria-busy='true']::after {
   content: '';
   margin-inline-start: auto;
-}
-.locale-switcher [aria-busy='true']::after {
   color: var(--framework);
 }
 
@@ -306,7 +300,7 @@ button[aria-selected='true'] {
 }
 
 .spinner,
-.locale-switcher [aria-busy='true']::after {
+.locale-switcher [popover] [aria-busy='true']::after {
   box-sizing: border-box;
   width: 12px;
   height: 12px;
