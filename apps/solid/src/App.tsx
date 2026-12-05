@@ -106,6 +106,7 @@ export function App(): Element {
                 <li>
                   <a
                     href={pageHref(id)}
+                    data-page={id}
                     aria-current={id === route().id ? 'page' : undefined}
                     aria-busy={id === route().pending ? 'true' : 'false'}>
                     {labels()[id]}

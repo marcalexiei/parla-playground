@@ -85,6 +85,7 @@ watchEffect(() => {
           <li v-for="id in pageIds" :key="id">
             <a
               :href="pageHref(id)"
+              :data-page="id"
               :aria-current="id === route.id ? 'page' : undefined"
               :aria-busy="id === route.pending">
               {{ labels[id] }}

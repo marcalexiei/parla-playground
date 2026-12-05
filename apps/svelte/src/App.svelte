@@ -85,6 +85,7 @@
           <li>
             <a
               href={pageHref(each)}
+              data-page={each}
               aria-current={each === id ? 'page' : undefined}
               aria-busy={each === pending}>
               {labels[each]}
